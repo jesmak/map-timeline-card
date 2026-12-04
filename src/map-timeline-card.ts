@@ -21,6 +21,7 @@ import { isFeatureSource, MIN_MAP_HEIGHT, parseOptions, type CardOptions, type S
 import { fillLimit, filledHeight, filledStyle, validRowStep, type RowStepConfig } from "./rows";
 import { advanced, loadSource, readKey, type LoadedSource } from "./sources";
 import { clock, defaultWindow, frameAt, frameFor, isStale, MIN_STEP, sourcesTimeline, type Timeline } from "./time";
+import { whenVisible } from "./visibility";
 
 /** Replaced at build time with the version in package.json. */
 declare const __CARD_VERSION__: string;
@@ -84,6 +85,9 @@ export class MapTimelineCard extends LitElement {
     private config: RowStepConfig = {};
     private map?: TimelineMap;
     private mapStarting = false;
+    /** Whether the card has come into view since it was connected: the map starts only then. */
+    private seen = false;
+    private stopWatching?: () => void;
     private ticker?: ReturnType<typeof setInterval>;
     private player?: ReturnType<typeof setInterval>;
     private theme?: { key: string; colors: Record<string, string> | null };
@@ -140,11 +144,17 @@ export class MapTimelineCard extends LitElement {
         super.connectedCallback();
         this.ticker = setInterval(() => this.requestUpdate(), TICK_MS);
         if (this.hass && this.options) this.startSources();
+        this.stopWatching = whenVisible(this, () => {
+            this.seen = true;
+            this.requestUpdate();
+        });
     }
 
     public disconnectedCallback(): void {
         super.disconnectedCallback();
         clearInterval(this.ticker);
+        this.stopWatching?.();
+        this.seen = false;
         this.stopSources();
         this.pause();
         this.map?.destroy();
@@ -153,7 +163,9 @@ export class MapTimelineCard extends LitElement {
 
     protected updated(changed: PropertyValues): void {
         if (changed.has("hass") && this.hass && !changed.get("hass")) this.startSources();
-        if (this.hass && !this.map && !this.mapStarting && !this.mapError && this.renderRoot.querySelector(".map")) void this.startMap();
+        if (this.hass && this.seen && !this.map && !this.mapStarting && !this.mapError && this.renderRoot.querySelector(".map")) {
+            void this.startMap();
+        }
         if (changed.has("hass") && this.map) void this.map.setStyle(this.options!.mapStyle, this.dark(), this.themeColors());
         this.draw();
     }

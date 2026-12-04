@@ -34450,6 +34450,26 @@ async function fetchText(url, cache = "default") {
   return response.text();
 }
 
+// src/visibility.ts
+var AHEAD_MARGIN = "200px";
+function whenVisible(element, onVisible) {
+  if (typeof IntersectionObserver === "undefined") {
+    onVisible();
+    return () => {
+    };
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      onVisible();
+    },
+    { rootMargin: AHEAD_MARGIN }
+  );
+  observer.observe(element);
+  return () => observer.disconnect();
+}
+
 // src/map-timeline-card.ts
 var DEFAULT_PRIMARY = "#03a9f4";
 var BORDER_PX = 2;
@@ -34487,6 +34507,8 @@ var MapTimelineCard = class extends i4 {
     this.updatedAt = 0;
     this.config = {};
     this.mapStarting = false;
+    /** Whether the card has come into view since it was connected: the map starts only then. */
+    this.seen = false;
     this.sourcesKey = "";
     /** The next read of each source, by its place, and the sources being read now. Replaced when the sources change. */
     this.timers = /* @__PURE__ */ new Map();
@@ -34585,10 +34607,16 @@ var MapTimelineCard = class extends i4 {
     super.connectedCallback();
     this.ticker = setInterval(() => this.requestUpdate(), TICK_MS);
     if (this.hass && this.options) this.startSources();
+    this.stopWatching = whenVisible(this, () => {
+      this.seen = true;
+      this.requestUpdate();
+    });
   }
   disconnectedCallback() {
     super.disconnectedCallback();
     clearInterval(this.ticker);
+    this.stopWatching?.();
+    this.seen = false;
     this.stopSources();
     this.pause();
     this.map?.destroy();
@@ -34596,7 +34624,9 @@ var MapTimelineCard = class extends i4 {
   }
   updated(changed) {
     if (changed.has("hass") && this.hass && !changed.get("hass")) this.startSources();
-    if (this.hass && !this.map && !this.mapStarting && !this.mapError && this.renderRoot.querySelector(".map")) void this.startMap();
+    if (this.hass && this.seen && !this.map && !this.mapStarting && !this.mapError && this.renderRoot.querySelector(".map")) {
+      void this.startMap();
+    }
     if (changed.has("hass") && this.map) void this.map.setStyle(this.options.mapStyle, this.dark(), this.themeColors());
     this.draw();
   }
