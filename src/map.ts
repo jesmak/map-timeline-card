@@ -122,6 +122,8 @@ export class TimelineMap {
         /** MapLibre's UI strings by its own IDs, read once when the map is made. */
         private readonly locale: Record<string, string>,
         private readonly start: MapView,
+        /** How much of the map's bottom the card's own player covers, so the map's middle is that of what is left. */
+        private covered: number,
     ) {
         this.style = style;
         this.dark = dark;
@@ -153,6 +155,7 @@ export class TimelineMap {
             trackResize: false,
         });
         this.map = map;
+        map.setPadding({ top: 0, left: 0, right: 0, bottom: this.covered });
         this.resizer = new ResizeObserver(() => map.resize());
         this.resizer.observe(this.container);
         map.touchZoomRotate.disableRotation();
@@ -356,7 +359,7 @@ export class TimelineMap {
         this.attributionText = text;
         if (this.attribution) this.map.removeControl(this.attribution);
         this.attribution = new AttributionControl({ compact: true, customAttribution: text || undefined });
-        this.map.addControl(this.attribution, "top-right");
+        this.map.addControl(this.attribution, "bottom-right");
         // MapLibre opens a compact attribution once its sources have loaded, and on a small card that hides much of the
         // map. It starts closed instead, behind its button. Closed is what MapLibre's own toggle leaves: `open` set,
         // `maplibregl-compact-show` gone.
@@ -371,6 +374,18 @@ export class TimelineMap {
         if (close()) return;
         const observer = new MutationObserver(() => close() && observer.disconnect());
         observer.observe(element, { attributes: true, attributeFilter: ["class"] });
+    }
+
+    /** Keeps the middle of the map in the middle of what the player leaves clear. */
+    setCovered(covered: number): void {
+        if (covered === this.covered) return;
+        this.covered = covered;
+        this.map?.setPadding({ top: 0, left: 0, right: 0, bottom: covered });
+    }
+
+    /** Zooms a level in or out, from the card's own buttons. */
+    zoom(by: 1 | -1): void {
+        this.map?.easeTo({ zoom: this.map.getZoom() + by });
     }
 
     jumpTo(view: MapView, home: [number, number]): void {

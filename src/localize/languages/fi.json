@@ -8,7 +8,7 @@
         "invalid_zone": "Virheellinen vyöhyke. \"{value}\" ei ole vyöhyke, kuten zone.home.",
         "invalid_zoom": "Virheellinen zoomaus. {name} on luku 0–{max}.",
         "invalid_map_style": "Virheellinen kartan tyyli. map_style on jokin näistä {values}.",
-        "invalid_map_height": "Virheellinen korkeus. map_height on pikseleinä, vähintään 260.",
+        "invalid_map_height": "Virheellinen map_height. Sen on oltava luku pikseleinä, vähintään {min}.",
         "invalid_speed": "Virheellinen nopeus. speed on sekunnissa toistettavat minuutit, enemmän kuin 0.",
         "invalid_type": "Virheellinen lähde {n}. type on jokin näistä {values}.",
         "invalid_url": "Virheellinen lähde {n}. url on palvelun osoite, joka alkaa https:// tai http://.",
@@ -26,16 +26,22 @@
         "invalid_stale_steps": "Virheellinen lähde {n}. stale_steps on luku, vähintään 1.",
         "invalid_step_minutes": "Virheellinen lähde {n}. step_minutes on minuutteina, vähintään 1.",
         "invalid_delay_minutes": "Virheellinen lähde {n}. delay_minutes on minuutteina, 0 tai enemmän.",
-        "invalid_row_step": "Virheellinen pyöristys. row_step on full tai half."
+        "invalid_layout": "Virheellinen asettelu. layout on jokin näistä {values}.",
+        "invalid_map_rows": "Virheellinen map_rows. Sen on oltava kokonaisluku, vähintään {min} ja enintään {max}.",
+        "invalid_rows": "Virheellinen rows. Sen on oltava kokonaisluku, vähintään {min}.",
+        "invalid_height": "Virheellinen height. Sen on oltava luku pikseleinä, vähintään {min}.",
+        "invalid_removed": "Nämä asetukset eivät ole enää käytössä, {options}. Poista ne. Lisätietoja README:n päivitysosiosta."
     },
     "bar": {
         "live": "Nyt",
-        "updated": "Päivitetty {time}",
+        "updated": "päivitetty {time}",
         "now": "nyt",
         "ago": "{n} min sitten",
         "ahead": "ennuste +{n} min",
-        "window": "{from}–{to}, {length}",
-        "no_sources": "Ei vielä karttatasoja. Lisää ne kortin asetuksiin kohtaan sources."
+        "no_sources": "Ei vielä karttatasoja. Lisää ne kortin asetuksiin kohtaan sources.",
+        "start": "Toistettavan jakson alku",
+        "end": "Toistettavan jakson loppu",
+        "position": "Näytettävä hetki"
     },
     "age": {
         "minutes": "{n} min",
@@ -55,11 +61,14 @@
         "back_live": "Takaisin nykyhetkeen",
         "legend": "Selitteet",
         "region": "Koko alue",
-        "local": "Kodin lähellä"
+        "local": "Kodin lähellä",
+        "zoom_in": "Lähennä",
+        "zoom_out": "Loitonna",
+        "attribution": "Näytä tai piilota lähteet"
     },
     "map_error": {
         "webgl": "Tämä selain ei pysty piirtämään karttaa, koska se ei tue WebGL 2:ta.",
-        "tiles": "Home Assistantin karttatiilet eivät ole saatavilla. Kortti tarvitsee Home Assistantin version 2026.9 tai uudemman.",
+        "tiles": "Home Assistantin karttatiilet eivät ole saatavilla. Kortti tarvitsee Home Assistantin version 2026.9.3 tai uudemman.",
         "style": "Karttaa ei saatu ladattua. Tarkista virheet selaimen konsolista."
     },
     "gestures": {
@@ -79,19 +88,11 @@
         "map_style_toner": "Suuri kontrasti",
         "zoom": "Zoomaus kodin lähellä",
         "region_zoom": "Zoomaus koko alueelle",
-        "map_height": "Kartan korkeus",
         "speed": "Nopeus",
         "speed_helper": "Kuinka monen minuutin edestä syötteitä toistetaan sekunnin aikana.",
-        "row_step": "Pyöristys osioihin jaetussa näkymässä",
-        "row_step_helper": "Automaattisella rivikorkeudella kortin korkeus pyöristetään ylöspäin kokonaisiin riveihin, tai tilan säästämiseksi puolikkaisiin riveihin.",
-        "row_step_full": "Kokonaisiin riveihin",
-        "row_step_half": "Puolikkaisiin riveihin",
         "sources": "Lähteet",
         "add_source": "Lisää lähde",
-        "edit": "Muokkaa",
         "remove": "Poista",
-        "back": "Takaisin",
-        "source_title": "Lähde {n}",
         "type": "Tyyppi",
         "type_wms": "WMS",
         "type_wmts": "WMTS",
@@ -145,6 +146,20 @@
         "source": "Source-attribuutti",
         "source_helper": "Näytetään vain geo_location-entiteetit, joiden source-attribuutin arvo on tämä, esim. blitzortung. Jättämällä tyhjäksi, näytetään kaikki geo_location-entiteetit.",
         "time_attribute": "Ajan attribuutti",
-        "advanced": "Lisäasetukset"
+        "advanced": "Lisäasetukset",
+        "layout": "Asettelu",
+        "layout_full": "Täysi",
+        "layout_compact": "Tiivis",
+        "title": "Otsikko",
+        "title_helper": "Ilman otsikkoa ja kuvaketta koko otsikkorivi piilotetaan",
+        "map_rows": "Kartan korkeus riveinä",
+        "map_rows_helper": "Riveillä tarkoitetaan osiot-näkymän rivejä. Mahdollinen otsikko ja täydessä asettelussa soitin tulevat näiden lisäksi.",
+        "sources_none": "Ei lähteitä",
+        "sources_helper": "Karttatasot piirretään tässä järjestyksessä, ensimmäinen alimmaksi",
+        "move_up": "Siirrä ylös",
+        "move_down": "Siirrä alas"
+    },
+    "map": {
+        "loading": "Karttaa ladataan…"
     }
 }

@@ -2,6 +2,7 @@
  * The card's configuration (README.md#options), checked when it is set. A value that can't be used throws, so Home
  * Assistant shows what is wrong in place of the card instead of a map quietly drawn some other way.
  */
+import { removedOptions } from "./list-size";
 import { browserLanguage, translate } from "./localize/localize";
 import { validXyzUrl } from "./xyz";
 
@@ -18,17 +19,23 @@ export function isFeatureSource(type: SourceType): boolean {
 
 export const RAINVIEWER_LAYERS = ["radar", "satellite"] as const;
 
-/** Seven grid rows of a sections view, so the card ends on the rows unless told otherwise. */
-export const DEFAULT_MAP_HEIGHT = 440;
-/** The lowest the card is drawn, which keeps the playing bar, the chips and some map in view. */
-export const MIN_MAP_HEIGHT = 260;
+/** In the full layout the player is under the map, in the compact one a single line over it. */
+export const LAYOUTS = ["full", "compact"] as const;
+export type Layout = (typeof LAYOUTS)[number];
+
+/** The map's height in a sections view's rows, the header and the full layout's player not counted. */
+export const DEFAULT_MAP_ROWS: Record<Layout, number> = { full: 5, compact: 4 };
+export const MIN_MAP_ROWS = 3;
+export const MAX_MAP_ROWS = 12;
+/** The map's least height in pixels, in which its buttons have room. */
+export const MIN_MAP_HEIGHT = 180;
 export const DEFAULT_ZOOM = 8;
 export const DEFAULT_REGION_ZOOM = 5;
 export const MAX_ZOOM = 18;
 /** Minutes of the sources' time played in a second. */
 export const DEFAULT_SPEED = 10;
 export const DEFAULT_HISTORY_MINUTES = 120;
-/** How many of its steps a source may go without a new frame before its chip warns. */
+/** How many of its steps a source may go without a new frame before its toggle warns. */
 export const DEFAULT_STALE_STEPS = 3;
 /**
  * The step of a source whose times give no period, such as a WMS range with only a start and an end, an XYZ source's
@@ -43,9 +50,9 @@ const ENTITY_ID = /^[a-z_]+\.[a-z0-9_]+$/;
 
 export interface SourceOptions {
     type: SourceType;
-    /** The name on its chip. */
+    /** The name on its toggle. */
     name: string;
-    /** An mdi icon for its chip, or "" for the type's own. */
+    /** An mdi icon for its toggle, or "" for the type's own. */
     icon: string;
     url: string;
     /** A WMS or WMTS layer's name, or a RainViewer API's `radar` or `satellite`. */
@@ -80,12 +87,18 @@ export interface SourceOptions {
 }
 
 export interface CardOptions {
+    layout: Layout;
+    /** "" when there is none. */
+    title: string;
+    icon: string;
     /** The zone the map centres on, or "" for Home Assistant's home. */
     zone: string;
     zoom: number;
     regionZoom: number;
     mapStyle: MapStyle;
-    mapHeight: number;
+    mapRows: number;
+    /** The map's height in pixels, for a dashboard fitted by the pixel; null = `mapRows`. */
+    mapHeight: number | null;
     speed: number;
     sources: SourceOptions[];
 }
@@ -94,7 +107,7 @@ export interface CardOptions {
  * An error for a value that can't be used, in the browser's language: the card has no `hass` yet when it is configured.
  * A name in braces with no value is left as it is, as the XYZ address's own `{z}`, `{x}` and `{y}` are in its text.
  */
-function invalid(key: string, values: Record<string, string | number> = {}): Error {
+export function invalid(key: string, values: Record<string, string | number> = {}): Error {
     const text = translate(browserLanguage(), `config.invalid_${key}`);
     return new Error(text.replace(/\{(\w+)\}/g, (match, name: string) => (name in values ? String(values[name]) : match)));
 }
@@ -102,12 +115,25 @@ function invalid(key: string, values: Record<string, string | number> = {}): Err
 export function parseOptions(raw: unknown): CardOptions {
     const config = isRecord(raw) ? raw : {};
     if (!Array.isArray(config.sources)) throw invalid("sources");
+    const removed = removedOptions(config);
+    if (removed.length) throw invalid("removed", { options: removed.join(", ") });
+    const layout = parseChoice(config.layout, LAYOUTS, "full", "layout");
     return {
+        layout,
+        title: typeof config.title === "number" ? String(config.title) : text(config.title),
+        icon: text(config.icon),
         zone: parseZone(config.zone),
         zoom: parseZoom(config.zoom, DEFAULT_ZOOM, "zoom"),
         regionZoom: parseZoom(config.region_zoom, DEFAULT_REGION_ZOOM, "region_zoom"),
         mapStyle: parseChoice(config.map_style, MAP_STYLES, "default", "map_style"),
-        mapHeight: parseNumber(config.map_height, DEFAULT_MAP_HEIGHT, (value) => value >= MIN_MAP_HEIGHT, "map_height"),
+        mapRows: parseNumber(
+            config.map_rows,
+            DEFAULT_MAP_ROWS[layout],
+            (value) => Number.isInteger(value) && value >= MIN_MAP_ROWS && value <= MAX_MAP_ROWS,
+            "map_rows",
+            { min: MIN_MAP_ROWS, max: MAX_MAP_ROWS },
+        ),
+        mapHeight: parseOptional(config.map_height, (value) => value >= MIN_MAP_HEIGHT, "map_height", { min: MIN_MAP_HEIGHT }),
         speed: parseNumber(config.speed, DEFAULT_SPEED, (value) => value > 0, "speed"),
         sources: config.sources.map((entry, index) => parseSource(isRecord(entry) ? entry : {}, index)),
     };

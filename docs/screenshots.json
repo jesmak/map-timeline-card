@@ -98,7 +98,6 @@
             "card": {
                 "type": "custom:map-timeline-card",
                 "zoom": 7,
-                "map_height": 360,
                 "sources": [
                     {
                         "type": "rainviewer",
@@ -124,7 +123,6 @@
             "card": {
                 "type": "custom:map-timeline-card",
                 "zoom": 7,
-                "map_height": 360,
                 "sources": [
                     {
                         "type": "rainviewer",
@@ -152,6 +150,32 @@
                     "at": [0.85, 0.5]
                 }
             ]
+        },
+        {
+            "name": "compact",
+            "width": 400,
+            "card": {
+                "type": "custom:map-timeline-card",
+                "layout": "compact",
+                "zoom": 7,
+                "sources": [
+                    {
+                        "type": "rainviewer",
+                        "name": "Rain",
+                        "icon": "mdi:weather-pouring",
+                        "url": "http://127.0.0.1:18123/local/rain",
+                        "history_minutes": 60
+                    },
+                    {
+                        "type": "geo_location",
+                        "name": "Lightning",
+                        "icon": "mdi:flash",
+                        "source": "blitzortung",
+                        "timeline_marks": true,
+                        "color": "#ffc107"
+                    }
+                ]
+            }
         }
     ]
 }

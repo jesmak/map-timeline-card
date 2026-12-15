@@ -12,6 +12,7 @@ import {
     parseDuration,
     parseTime,
     parseTimeDimension,
+    playedWindow,
     sourcesTimeline,
     stepOf,
 } from "../src/time";
@@ -250,6 +251,7 @@ describe("clock", () => {
 
     it("shows the time in the zone it is given", () => {
         expect(clock(noonUtc, "fi", "Europe/Helsinki")).toBe("15.00");
+        expect(clock(noonUtc, "fi", "Asia/Tokyo")).toBe("21.00");
         expect(clock(noonUtc, "en-GB", "Asia/Tokyo")).toBe("21:00");
     });
 });
@@ -309,5 +311,23 @@ describe("isStale", () => {
     it("counts each source's own step", () => {
         expect(isStale(1000, 1000 + 1200, 3, 300)).toBe(true);
         expect(isStale(1000, 1000 + 1200, 3, 600)).toBe(false);
+    });
+});
+
+describe("playedWindow", () => {
+    const timeline = { times: [0, 600, 1200, 1800, 2400, 3000, 3600, 4200, 4800], step: 600 };
+
+    it("is the last hour and everything ahead until it is moved", () => {
+        expect(playedWindow(timeline, 4200, null)).toEqual([600, 4800]);
+    });
+
+    it("keeps what was chosen, as far as the timeline still reaches", () => {
+        expect(playedWindow(timeline, 4200, [1200, 2400])).toEqual([1200, 2400]);
+        expect(playedWindow(timeline, 4200, [-1200, 2400])).toEqual([0, 2400]);
+        expect(playedWindow(timeline, 4200, [1200, 9000])).toEqual([1200, 4800]);
+    });
+
+    it("starts over once the timeline has left all of it behind, so a card left playing doesn't stop", () => {
+        expect(playedWindow(timeline, 4200, [-2400, -600])).toEqual([600, 4800]);
     });
 });

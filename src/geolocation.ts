@@ -49,3 +49,10 @@ export function eventOpacity(event: { time: number | null }, at: number, visible
     if (age < 0 || age >= visibleFor) return 0;
     return 1 - (1 - FADED_OPACITY) * (visibleFor ? age / visibleFor : 0);
 }
+
+/** Whether any geo_location entity came, went or changed between two sets of states. */
+export function geoChanged(before: Record<string, HassEntity | undefined>, after: Record<string, HassEntity | undefined>): boolean {
+    if (before === after) return false;
+    const differs = (a: typeof before, b: typeof before) => Object.keys(a).some((id) => id.startsWith("geo_location.") && a[id] !== b[id]);
+    return differs(after, before) || differs(before, after);
+}

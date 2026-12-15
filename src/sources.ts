@@ -37,7 +37,7 @@ export type LoadedSource = LoadedImages | LoadedFeatures;
 
 /**
  * Whether a read moved an image source on: its first read, or a newest frame other than the one before. A feature
- * source moves on only with its first read, as its chip has no staleness to show.
+ * source moves on only with its first read, as its toggle has no staleness to show.
  */
 export function advanced(before: LoadedSource | null, loaded: LoadedSource): boolean {
     const newest = (source: LoadedSource | null) => (source?.kind === "images" ? source.frames[source.frames.length - 1] : undefined);

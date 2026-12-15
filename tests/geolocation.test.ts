@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { eventOpacity, FADED_OPACITY, geoEvents, type GeoEvent } from "../src/geolocation";
+import { eventOpacity, FADED_OPACITY, geoChanged, geoEvents, type GeoEvent } from "../src/geolocation";
 import type { HassEntity } from "../src/hass";
 
 const entity = (id: string, attributes: Record<string, unknown>): HassEntity => ({ entity_id: id, state: "12.3", attributes });
@@ -63,5 +63,18 @@ describe("eventOpacity", () => {
         const timeless: GeoEvent = { key: "b", position: [0, 0], time: null, color: "" };
         expect(eventOpacity(timeless, 5000, 1800, false, false)).toBe(1);
         expect(eventOpacity(event, 0, 1800, false, false)).toBe(1);
+    });
+});
+
+describe("geoChanged", () => {
+    const strike = entity("geo_location.strike_1", {});
+    const lamp = entity("light.hall", {});
+
+    it("sees a strike come, go and change, and nothing else in the house", () => {
+        const before = { "geo_location.strike_1": strike, "light.hall": lamp };
+        expect(geoChanged(before, { ...before, "light.hall": { ...lamp } })).toBe(false);
+        expect(geoChanged(before, { ...before, "geo_location.strike_1": { ...strike } })).toBe(true);
+        expect(geoChanged(before, { "light.hall": lamp })).toBe(true);
+        expect(geoChanged({ "light.hall": lamp }, before)).toBe(true);
     });
 });

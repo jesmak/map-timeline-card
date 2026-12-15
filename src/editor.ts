@@ -1,16 +1,30 @@
 /**
- * The card's visual editor: the map's options and the list of sources, each source edited in a view of its own with only
- * the fields of its type, as Home Assistant's own editors edit a tile card's features.
+ * The card's visual editor: the layout and the header, the sources, each opening the fields of its type under it, then
+ * the map and the playing. The rows or height a card is held to where there is no layout tab, and the map's height in
+ * pixels, are set in YAML only.
  */
-import { LitElement, css, html, nothing } from "lit";
+import { LitElement, html, nothing } from "lit";
 import type { TemplateResult } from "lit";
 import { property, state } from "lit/decorators.js";
 
+import {
+    dropdown,
+    editorHelperStyle,
+    editorList,
+    editorListStyle,
+    editorTools,
+    helperOf,
+    layoutField,
+    Typing,
+    typedOnly,
+    type ItemRow,
+} from "./editor-parts";
 import type { HomeAssistant } from "./hass";
+import { heightStyle } from "./list-size";
 import { browserLanguage, translate } from "./localize/localize";
 import {
     DEFAULT_HISTORY_MINUTES,
-    DEFAULT_MAP_HEIGHT,
+    DEFAULT_MAP_ROWS,
     DEFAULT_REGION_ZOOM,
     DEFAULT_SPEED,
     DEFAULT_STALE_STEPS,
@@ -18,27 +32,38 @@ import {
     DEFAULT_TIME_ATTRIBUTE,
     DEFAULT_VISIBLE_MINUTES,
     DEFAULT_ZOOM,
+    LAYOUTS,
     MAP_STYLES,
+    MAX_MAP_ROWS,
     MAX_ZOOM,
-    MIN_MAP_HEIGHT,
+    MIN_MAP_ROWS,
     RAINVIEWER_LAYERS,
     SOURCE_TYPES,
+    type Layout,
     type SourceType,
 } from "./options";
-import { rowStepData, rowStepSchema, tidyRowStep, type RowStepConfig } from "./rows";
 import { capabilitiesUrl, listWmsLayers, readCapabilities } from "./wms";
 import { listWmtsLayers, readWmtsCapabilities } from "./wmts";
 
 type Source = Record<string, unknown> & { type?: SourceType };
 
-/** Shown in the form but left out of the configuration. */
-const CARD_DEFAULTS: Record<string, unknown> = {
-    map_style: "default",
-    zoom: DEFAULT_ZOOM,
-    region_zoom: DEFAULT_REGION_ZOOM,
-    map_height: DEFAULT_MAP_HEIGHT,
-    speed: DEFAULT_SPEED,
-};
+/** Shown in the form but left out of the configuration. The map's rows depend on the layout. */
+function cardDefaults(config: Record<string, unknown>): Record<string, unknown> {
+    const layout = layoutOf(config);
+    return {
+        layout: "full",
+        map_style: "default",
+        zoom: DEFAULT_ZOOM,
+        region_zoom: DEFAULT_REGION_ZOOM,
+        map_rows: DEFAULT_MAP_ROWS[layout],
+        speed: DEFAULT_SPEED,
+    };
+}
+
+function layoutOf(config: Record<string, unknown>): Layout {
+    return config.layout === "compact" ? "compact" : "full";
+}
+
 const SOURCE_DEFAULTS: Record<string, unknown> = {
     history_minutes: DEFAULT_HISTORY_MINUTES,
     opacity: 1,
@@ -90,6 +115,12 @@ const READ_DELAY_MS = 800;
 
 const minutes = (min: number, max: number) => ({ number: { min, max, step: 1, mode: "box", unit_of_measurement: "min" } });
 const TEXT = { text: {} };
+/** The fields typed into, whose changes wait for typing to pause. */
+const TYPED = ["name", "url", "layer", "style", "color", "legend", "attribution", "time_property", "source", "time_attribute"];
+const HEADER_SCHEMA = [
+    { name: "title", selector: TEXT },
+    { name: "icon", selector: { icon: {} } },
+];
 
 /** What a server offers, read once per address: its layers, and each layer's styles as they are asked for. */
 interface ServerOffer {
@@ -152,12 +183,27 @@ function withoutDefaults(config: Record<string, unknown>, defaults: Record<strin
     );
 }
 
+/**
+ * The card's configuration from what its form gives, without the defaults the form shows. The rows shown for a layout are
+ * its default unless set, so they don't follow the card to another layout.
+ */
+export function cardFromForm(value: Record<string, unknown>, before: Record<string, unknown>): Record<string, unknown> {
+    const next = { ...value };
+    if (before.map_rows == null && layoutOf(next) !== layoutOf(before)) delete next.map_rows;
+    return withoutDefaults(next, cardDefaults(next));
+}
+
+function typeOf(source: Source): SourceType | null {
+    return source.type && SOURCE_TYPES.includes(source.type) ? source.type : null;
+}
+
 export class MapTimelineCardEditor extends LitElement {
     @property({ attribute: false }) public hass?: HomeAssistant;
     @state() private config: Record<string, unknown> = { type: "custom:map-timeline-card", sources: [] };
-    /** The source being edited in its own view, or null for the list. */
-    @state() private editing: number | null = null;
+    /** The source whose fields are open, one at a time. */
+    @state() private open?: number;
     @state() private servers = new Map<string, ServerOffer>();
+    private readonly typing = new Typing(this, () => this.send());
     private waiting?: { key: string; timer: ReturnType<typeof setTimeout> };
 
     public disconnectedCallback(): void {
@@ -169,109 +215,96 @@ export class MapTimelineCardEditor extends LitElement {
 
     public setConfig(config: Record<string, unknown>): void {
         this.config = { ...config };
-        if (this.editing !== null && this.editing >= this.sources().length) this.editing = null;
     }
 
     protected render(): TemplateResult | typeof nothing {
         if (!this.hass) return nothing;
-        return this.editing === null ? this.renderList() : this.renderSource(this.editing);
-    }
-
-    private renderList(): TemplateResult {
-        const sources = this.sources();
-        return html`
-            <ha-form
+        const form = (schema: unknown[]) =>
+            html`<ha-form
                 .hass=${this.hass}
-                .data=${{ ...CARD_DEFAULTS, ...rowStepData(this.config as RowStepConfig), ...this.config }}
-                .schema=${this.cardSchema()}
-                .computeLabel=${(entry: { name: string }) => this.text(`editor.${entry.name}`)}
+                .data=${{ ...cardDefaults(this.config), ...this.config }}
+                .schema=${schema}
+                .computeLabel=${this.label}
                 .computeHelper=${(entry: { name: string }) => this.helper(entry.name)}
                 @value-changed=${this.cardChanged}
-            ></ha-form>
-            <div class="title">${this.text("editor.sources")}</div>
-            <ha-sortable handle-selector=".handle" draggable-selector=".source" @item-moved=${this.moved}>
-                <div class="sources">${sources.map((source, i) => this.renderRow(source, i))}</div>
-            </ha-sortable>
-            <ha-button appearance="filled" @click=${this.add}>${this.text("editor.add_source")}</ha-button>
-        `;
-    }
-
-    private renderRow(source: Source, i: number): TemplateResult {
-        const type = source.type && SOURCE_TYPES.includes(source.type) ? source.type : null;
-        const detail =
-            typeof source.layer === "string" && type !== "rainviewer"
-                ? source.layer
-                : typeof source.source === "string"
-                  ? source.source
-                  : "";
-        const { name, secondary } = rowText(source, detail, type ? this.text(`editor.type_${type}`) : String(source.type ?? ""));
-        return html`<div class="source">
-            <ha-icon class="handle" icon="mdi:drag"></ha-icon>
-            <ha-icon
-                class="icon"
-                icon=${typeof source.icon === "string" && source.icon ? source.icon : type ? TYPE_ICONS[type] : "mdi:help"}
-            ></ha-icon>
-            <div class="text">
-                <div class="name">${name}</div>
-                ${secondary ? html`<div class="secondary">${secondary}</div>` : nothing}
-            </div>
-            <ha-icon-button .label=${this.text("editor.edit")} @click=${() => (this.editing = i)}
-                ><ha-icon icon="mdi:pencil"></ha-icon
-            ></ha-icon-button>
-            <ha-icon-button .label=${this.text("editor.remove")} @click=${() => this.removeSource(i)}
-                ><ha-icon icon="mdi:close"></ha-icon
-            ></ha-icon-button>
-        </div>`;
-    }
-
-    private renderSource(i: number): TemplateResult {
-        const source = this.sources()[i];
-        const type = source.type && SOURCE_TYPES.includes(source.type) ? source.type : "wms";
-        const offer = this.offer(type, source);
+            ></ha-form>`;
         return html`
-            <div class="header">
-                <ha-icon-button .label=${this.text("editor.back")} @click=${() => (this.editing = null)}
-                    ><ha-icon icon="mdi:arrow-left"></ha-icon
-                ></ha-icon-button>
-                <span class="title">${this.text("editor.source_title").replace("{n}", String(i + 1))}</span>
-            </div>
-            <ha-form
-                .hass=${this.hass}
-                .data=${sourceData({ ...source, type })}
-                .schema=${this.sourceSchema(type, source, offer)}
-                .computeLabel=${(entry: { name: string }) => this.text(`editor.${entry.name}`)}
-                .computeHelper=${(entry: { name: string }) => this.sourceHelper(entry.name, type, offer)}
-                @value-changed=${(event: CustomEvent<{ value: Record<string, unknown> }>) => this.sourceChanged(i, event)}
-            ></ha-form>
+            ${form([layoutField(LAYOUTS, this.text), ...HEADER_SCHEMA])} ${this.sourceList()}
+            <div class="editor-helper">${this.text("editor.sources_helper")}</div>
+            ${form(this.mapSchema())}
         `;
     }
 
-    private cardSchema(): Record<string, unknown>[] {
+    private sourceList(): TemplateResult {
+        const sources = this.sources();
+        const row = (source: Source, index: number): ItemRow => {
+            const open = this.open === index;
+            const type = typeOf(source);
+            const detail =
+                typeof source.layer === "string" && type !== "rainviewer"
+                    ? source.layer
+                    : typeof source.source === "string"
+                      ? source.source
+                      : "";
+            const { name, secondary } = rowText(source, detail, type ? this.text(`editor.type_${type}`) : String(source.type ?? ""));
+            return {
+                icon: typeof source.icon === "string" && source.icon ? source.icon : type ? TYPE_ICONS[type] : "mdi:help",
+                title: name,
+                sub: secondary,
+                open,
+                toggle: () => (this.open = open ? undefined : index),
+                tools: editorTools(
+                    index,
+                    sources.length,
+                    { up: this.text("editor.move_up"), down: this.text("editor.move_down"), remove: this.text("editor.remove") },
+                    (by) => this.moveSource(index, by),
+                    () => {
+                        this.open = undefined;
+                        this.setSources(sources.filter((_, i) => i !== index));
+                    },
+                ),
+                form: () => this.sourceForm(source, index),
+            };
+        };
+        return editorList(
+            sources.map(row),
+            { heading: this.text("editor.sources"), none: this.text("editor.sources_none"), add: this.text("editor.add_source") },
+            () => {
+                this.open = sources.length;
+                this.setSources([...sources, { type: "wms" }]);
+            },
+        );
+    }
+
+    private sourceForm(source: Source, index: number): TemplateResult {
+        const type = typeOf(source) ?? "wms";
+        const offer = this.offer(type, source);
+        const data = sourceData({ ...source, type });
+        return html`<ha-form
+            .hass=${this.hass}
+            .data=${data}
+            .schema=${this.sourceSchema(type, source, offer)}
+            .computeLabel=${this.label}
+            .computeHelper=${(entry: { name: string }) => this.sourceHelper(entry.name, type, offer)}
+            @value-changed=${(event: CustomEvent<{ value: Record<string, unknown> }>) => {
+                event.stopPropagation();
+                const sources = this.sources();
+                sources[index] = sourceFromForm(event.detail.value, sources[index]);
+                this.setSources(sources, typedOnly(event.detail.value, data, TYPED));
+            }}
+        ></ha-form>`;
+    }
+
+    private mapSchema(): Record<string, unknown>[] {
+        // Held to a height, the map takes the room there is, and a height in pixels wins over the rows.
+        const rows = heightStyle(this.config, "grid") === "" && this.config.map_height == null;
         return [
             { name: "zone", selector: { entity: { domain: "zone" } } },
-            {
-                name: "map_style",
-                selector: {
-                    select: {
-                        mode: "dropdown",
-                        options: MAP_STYLES.map((value) => ({ value, label: this.text(`editor.map_style_${value}`) })),
-                    },
-                },
-            },
-            {
-                type: "grid",
-                name: "",
-                schema: [
-                    { name: "zoom", selector: { number: { min: 0, max: MAX_ZOOM, step: 0.5, mode: "box" } } },
-                    { name: "region_zoom", selector: { number: { min: 0, max: MAX_ZOOM, step: 0.5, mode: "box" } } },
-                    {
-                        name: "map_height",
-                        selector: { number: { min: MIN_MAP_HEIGHT, max: 1200, step: 10, mode: "box", unit_of_measurement: "px" } },
-                    },
-                    { name: "speed", selector: { number: { min: 1, max: 120, step: 1, mode: "box", unit_of_measurement: "min/s" } } },
-                ],
-            },
-            ...rowStepSchema(this.config as RowStepConfig, (key) => this.text(key)),
+            dropdown("map_style", MAP_STYLES, this.text),
+            { name: "zoom", selector: { number: { min: 0, max: MAX_ZOOM, step: 0.5, mode: "box" } } },
+            { name: "region_zoom", selector: { number: { min: 0, max: MAX_ZOOM, step: 0.5, mode: "box" } } },
+            ...(rows ? [{ name: "map_rows", selector: { number: { min: MIN_MAP_ROWS, max: MAX_MAP_ROWS, step: 1, mode: "box" } } }] : []),
+            { name: "speed", selector: { number: { min: 1, max: 120, step: 1, mode: "box", unit_of_measurement: "min/s" } } },
         ];
     }
 
@@ -283,17 +316,7 @@ export class MapTimelineCardEditor extends LitElement {
         });
         const selectors: Record<string, unknown> = {
             url: { text: { type: "url" } },
-            layer:
-                type === "rainviewer"
-                    ? {
-                          select: {
-                              mode: "dropdown",
-                              options: RAINVIEWER_LAYERS.map((value) => ({ value, label: this.text(`editor.layer_${value}`) })),
-                          },
-                      }
-                    : offer?.status === "ok" && offer.layers.length
-                      ? choices(offer.layers)
-                      : TEXT,
+            layer: offer?.status === "ok" && offer.layers.length ? choices(offer.layers) : TEXT,
             style: offer?.status === "ok" && layer ? choices(this.styles(type, offer, layer)) : TEXT,
             color_scheme: { number: { min: 0, max: 99, step: 1, mode: "box" } },
             history_minutes: minutes(0, 10080),
@@ -312,17 +335,12 @@ export class MapTimelineCardEditor extends LitElement {
             source: TEXT,
             time_attribute: TEXT,
         };
-        const entry = (name: string) => ({ name, selector: selectors[name] });
+        const entry = (name: string) =>
+            name === "layer" && type === "rainviewer"
+                ? dropdown("layer", RAINVIEWER_LAYERS, this.text)
+                : { name, selector: selectors[name] };
         return [
-            {
-                name: "type",
-                selector: {
-                    select: {
-                        mode: "dropdown",
-                        options: SOURCE_TYPES.map((value) => ({ value, label: this.text(`editor.type_${value}`) })),
-                    },
-                },
-            },
+            dropdown("type", SOURCE_TYPES, this.text),
             {
                 type: "grid",
                 name: "",
@@ -404,103 +422,41 @@ export class MapTimelineCardEditor extends LitElement {
         );
     }
 
-    private cardChanged(event: CustomEvent<{ value: Record<string, unknown> }>): void {
-        const config = tidyRowStep(withoutDefaults(event.detail.value, CARD_DEFAULTS)) as Record<string, unknown>;
-        config.type = this.config.type ?? "custom:map-timeline-card";
-        config.sources = this.sources();
-        this.save(config);
-    }
-
-    private sourceChanged(i: number, event: CustomEvent<{ value: Record<string, unknown> }>): void {
-        const sources = this.sources();
-        sources[i] = sourceFromForm({ ...event.detail.value }, sources[i]);
-        this.save({ ...this.config, sources });
-    }
-
-    private add(): void {
-        const sources = [...this.sources(), { type: "wms" as SourceType }];
-        this.save({ ...this.config, sources });
-        this.editing = sources.length - 1;
-    }
-
-    private removeSource(i: number): void {
-        this.save({ ...this.config, sources: this.sources().filter((_, j) => j !== i) });
-    }
-
-    private moved(event: CustomEvent<{ oldIndex: number; newIndex: number }>): void {
+    private readonly cardChanged = (event: CustomEvent<{ value: Record<string, unknown> }>): void => {
         event.stopPropagation();
+        const before = this.config;
+        this.config = cardFromForm(event.detail.value, before);
+        this.typing.changed(typedOnly(this.config, before, ["title"]));
+    };
+
+    private moveSource(index: number, by: number): void {
         const sources = this.sources();
-        const [source] = sources.splice(event.detail.oldIndex, 1);
-        sources.splice(event.detail.newIndex, 0, source);
-        this.save({ ...this.config, sources });
+        const target = index + by;
+        if (target < 0 || target >= sources.length) return;
+        [sources[index], sources[target]] = [sources[target], sources[index]];
+        if (this.open !== undefined) this.open = this.open === index ? target : this.open === target ? index : this.open;
+        this.setSources(sources);
     }
 
-    private save(config: Record<string, unknown>): void {
-        this.config = config;
-        this.dispatchEvent(new CustomEvent("config-changed", { detail: { config }, bubbles: true, composed: true }));
+    private setSources(sources: Source[], typed = false): void {
+        this.config = { ...this.config, sources };
+        this.typing.changed(typed);
     }
 
-    private text(key: string): string {
-        return translate(this.hass?.locale?.language ?? this.hass?.language ?? browserLanguage(), key);
+    private send(): void {
+        this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: this.config }, bubbles: true, composed: true }));
     }
+
+    private readonly label = (entry: { name: string }): string => this.text(`editor.${entry.name}`);
+
+    private readonly text = (key: string): string =>
+        translate(this.hass?.locale?.language ?? this.hass?.language ?? browserLanguage(), key);
 
     private helper(name: string): string | undefined {
-        const key = `editor.${name}_helper`;
-        const helper = this.text(key);
-        return helper === key ? undefined : helper;
+        return helperOf(this.text, name);
     }
 
-    static styles = css`
-        .title {
-            font-size: 16px;
-            font-weight: 500;
-            margin: 24px 0 8px;
-        }
-        .sources {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            margin-bottom: 12px;
-        }
-        .source {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border: 1px solid var(--divider-color);
-            border-radius: var(--ha-card-border-radius, 12px);
-            padding: 2px 4px 2px 8px;
-        }
-        .handle {
-            cursor: grab;
-            color: var(--secondary-text-color);
-        }
-        .icon {
-            color: var(--state-icon-color, var(--primary-color));
-        }
-        .text {
-            flex: 1;
-            min-width: 0;
-        }
-        .name,
-        .secondary {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .secondary {
-            font-size: 12px;
-            color: var(--secondary-text-color);
-        }
-        .header {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            margin: -8px 0 8px -12px;
-        }
-        .header .title {
-            margin: 0;
-        }
-    `;
+    static styles = [editorListStyle, editorHelperStyle];
 }
 
 declare global {

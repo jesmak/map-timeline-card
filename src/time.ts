@@ -40,9 +40,18 @@ export function isoTime(time: number): string {
     return new Date(time * 1000).toISOString().replace(".000Z", "Z");
 }
 
+/** Kept between calls, as making one takes far longer than using it and the card formats several on every redraw. */
+const clocks = new Map<string, Intl.DateTimeFormat>();
+
 /** A time of day as the clock shows it, in `timeZone` or the browser's own zone. */
 export function clock(time: number, language: string, timeZone?: string): string {
-    return new Intl.DateTimeFormat(language, { hour: "2-digit", minute: "2-digit", timeZone }).format(time * 1000);
+    const key = `${language}|${timeZone ?? ""}`;
+    let format = clocks.get(key);
+    if (!format) {
+        format = new Intl.DateTimeFormat(language, { hour: "2-digit", minute: "2-digit", timeZone });
+        clocks.set(key, format);
+    }
+    return format.format(time * 1000);
 }
 
 /**
@@ -179,7 +188,7 @@ export function sourcesTimeline(
 }
 
 /**
- * Whether a source's chip warns: its newest frame unchanged for `staleSteps` of its steps since the card last saw it
+ * Whether a source's toggle warns: its newest frame unchanged for `staleSteps` of its steps since the card last saw it
  * change. The card counts its first read as a change, so a source already stuck when the card opens warns only after
  * those steps.
  */
@@ -194,4 +203,19 @@ export function defaultWindow(timeline: Timeline, now: number): [number, number]
     const first = start < 0 ? last : start;
     // A window needs two frames to play; a timeline of one frame plays that one.
     return [Math.min(first, Math.max(0, last - 1)), last];
+}
+
+/**
+ * The window played, in seconds: the one `chosen` with the handles, as far as the timeline still reaches, or the default.
+ * The timeline moves on with the clock, so a window chosen long ago can be behind its start.
+ */
+export function playedWindow(timeline: Timeline, now: number, chosen: [number, number] | null): [number, number] {
+    const { times } = timeline;
+    if (chosen) {
+        const start = Math.max(chosen[0], times[0]);
+        const end = Math.min(chosen[1], times[times.length - 1]);
+        if (start < end) return [start, end];
+    }
+    const [start, end] = defaultWindow(timeline, now);
+    return [times[start], times[end]];
 }

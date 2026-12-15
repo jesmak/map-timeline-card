@@ -1,6 +1,19 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { MapTimelineCardEditor, rowText, sourceData, sourceFromForm } from "../src/editor";
+import { cardFromForm, MapTimelineCardEditor, rowText, sourceData, sourceFromForm } from "../src/editor";
+
+describe("cardFromForm", () => {
+    const form = { type: "custom:map-timeline-card", sources: [], layout: "full", zoom: 8, map_rows: 5, speed: 10 };
+
+    it("leaves out the defaults the form shows", () => {
+        expect(cardFromForm({ ...form, zoom: 7 }, {})).toEqual({ type: form.type, sources: [], zoom: 7 });
+    });
+
+    it("leaves the old layout's default rows behind when the layout changes, but not rows that were set", () => {
+        expect(cardFromForm({ ...form, layout: "compact" }, {})).toEqual({ type: form.type, sources: [], layout: "compact" });
+        expect(cardFromForm({ ...form, layout: "compact", map_rows: 6 }, { map_rows: 6 }).map_rows).toBe(6);
+    });
+});
 
 describe("sourceData", () => {
     it("fills in the defaults, and shows a legend left out as the server's own, switched on", () => {
@@ -94,7 +107,7 @@ describe("reading a server's layers", () => {
         document.body.append(editor);
         const show = async (url: string) => {
             editor.setConfig({ type: "custom:map-timeline-card", sources: [{ type: "wms", url }] });
-            (editor as unknown as { editing: number }).editing = 0;
+            (editor as unknown as { open: number }).open = 0;
             await editor.updateComplete;
         };
         for (const url of addresses) {

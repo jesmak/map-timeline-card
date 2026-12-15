@@ -1,4 +1,4 @@
-/*! map-timeline-card 1.0.0 | MIT License */
+/*! map-timeline-card 2.0.0 | MIT License */
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
@@ -748,6 +748,283 @@ var e6 = e5(class extends i5 {
 // raw:node_modules/maplibre-gl/dist/maplibre-gl.css
 var maplibre_gl_default = `.maplibregl-map{font:12px/20px Helvetica Neue,Arial,Helvetica,sans-serif;overflow:hidden;position:relative;-webkit-tap-highlight-color:rgb(0 0 0/0);-webkit-touch-callout:none}.maplibregl-canvas{position:absolute;left:0;top:0}.maplibregl-map:fullscreen{width:100%;height:100%}.maplibregl-ctrl-group button.maplibregl-ctrl-compass{touch-action:none}.maplibregl-canvas-container.maplibregl-interactive,.maplibregl-ctrl-group button.maplibregl-ctrl-compass{cursor:grab;-webkit-user-select:none;-moz-user-select:none;user-select:none}.maplibregl-canvas-container.maplibregl-interactive.maplibregl-track-pointer{cursor:pointer}.maplibregl-canvas-container.maplibregl-interactive:active,.maplibregl-ctrl-group button.maplibregl-ctrl-compass:active{cursor:grabbing}.maplibregl-canvas-container.maplibregl-touch-zoom-rotate,.maplibregl-canvas-container.maplibregl-touch-zoom-rotate .maplibregl-canvas{touch-action:pan-x pan-y}.maplibregl-canvas-container.maplibregl-touch-drag-pan,.maplibregl-canvas-container.maplibregl-touch-drag-pan .maplibregl-canvas{touch-action:pinch-zoom}.maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan,.maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan .maplibregl-canvas{touch-action:none}.maplibregl-canvas-container.maplibregl-touch-drag-pan.maplibregl-cooperative-gestures,.maplibregl-canvas-container.maplibregl-touch-drag-pan.maplibregl-cooperative-gestures .maplibregl-canvas{touch-action:pan-x pan-y}.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-top-left,.maplibregl-ctrl-top-right{position:absolute;pointer-events:none;z-index:2}.maplibregl-ctrl-top-left{top:0;left:0}.maplibregl-ctrl-top-right{top:0;right:0}.maplibregl-ctrl-bottom-left{bottom:0;left:0}.maplibregl-ctrl-bottom-right{right:0;bottom:0}.maplibregl-ctrl{clear:both;pointer-events:auto;transform:translate(0)}.maplibregl-ctrl-top-left .maplibregl-ctrl{margin:10px 0 0 10px;float:left}.maplibregl-ctrl-top-right .maplibregl-ctrl{margin:10px 10px 0 0;float:right}.maplibregl-ctrl-bottom-left .maplibregl-ctrl{margin:0 0 10px 10px;float:left}.maplibregl-ctrl-bottom-right .maplibregl-ctrl{margin:0 10px 10px 0;float:right}.maplibregl-ctrl-group{border-radius:4px;background:#fff}.maplibregl-ctrl-group:not(:empty){box-shadow:0 0 0 2px rgba(0,0,0,.1)}.maplibregl-ctrl-group button{width:29px;height:29px;display:block;padding:0;outline:none;border:0;box-sizing:border-box;background-color:transparent;cursor:pointer}.maplibregl-ctrl button{-webkit-user-select:none;-moz-user-select:none;user-select:none}.maplibregl-ctrl-group button+button{border-top:1px solid #ddd}.maplibregl-ctrl button .maplibregl-ctrl-icon{display:block;width:100%;height:100%;background-repeat:no-repeat;background-position:50%}@media(forced-colors:active){.maplibregl-ctrl-group:not(:empty){box-shadow:0 0 0 2px ButtonText}.maplibregl-ctrl-icon{background-color:transparent}.maplibregl-ctrl-group button+button{border-top:1px solid buttontext}}.maplibregl-ctrl button::-moz-focus-inner{border:0;padding:0}.maplibregl-ctrl-attrib-button:focus,.maplibregl-ctrl-group button:focus{box-shadow:0 0 2px 2px #0096ff}.maplibregl-ctrl button:disabled{cursor:not-allowed}.maplibregl-ctrl button:disabled .maplibregl-ctrl-icon{opacity:.25}@media(hover:hover){.maplibregl-ctrl button:not(:disabled):hover{background-color:rgba(0,0,0,.05)}}.maplibregl-ctrl button:not(:disabled):active{background-color:rgba(0,0,0,.05)}.maplibregl-ctrl-group button:focus:focus-visible{box-shadow:0 0 2px 2px #0096ff}.maplibregl-ctrl-group button:focus:not(:focus-visible){box-shadow:none}.maplibregl-ctrl-group button:focus:first-child{border-radius:4px 4px 0 0}.maplibregl-ctrl-group button:focus:last-child{border-radius:0 0 4px 4px}.maplibregl-ctrl-group button:focus:only-child{border-radius:inherit}.maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29' fill='%23333'%3E %3Cpath d='M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13z'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29' fill='%23333'%3E %3Cpath d='M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5'/%3E %3C/svg%3E")}@media(forced-colors:active){.maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29' fill='%23fff'%3E %3Cpath d='M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13z'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29' fill='%23fff'%3E %3Cpath d='M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5'/%3E %3C/svg%3E")}}@media(forced-colors:active) and (prefers-color-scheme:light){.maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29' fill='%23000'%3E %3Cpath d='M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13z'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29' fill='%23000'%3E %3Cpath d='M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5'/%3E %3C/svg%3E")}}.maplibregl-ctrl button.maplibregl-ctrl-fullscreen .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29' fill='%23333'%3E %3Cpath d='M24 16v5.5c0 1.75-.75 2.5-2.5 2.5H16v-1l3-1.5-4-5.5 1-1 5.5 4 1.5-3zM6 16l1.5 3 5.5-4 1 1-4 5.5 3 1.5v1H7.5C5.75 24 5 23.25 5 21.5V16zm7-11v1l-3 1.5 4 5.5-1 1-5.5-4L6 13H5V7.5C5 5.75 5.75 5 7.5 5zm11 2.5c0-1.75-.75-2.5-2.5-2.5H16v1l3 1.5-4 5.5 1 1 5.5-4 1.5 3h1z'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-shrink .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E %3Cpath d='M18.5 16c-1.75 0-2.5.75-2.5 2.5V24h1l1.5-3 5.5 4 1-1-4-5.5 3-1.5v-1zM13 18.5c0-1.75-.75-2.5-2.5-2.5H5v1l3 1.5L4 24l1 1 5.5-4 1.5 3h1zm3-8c0 1.75.75 2.5 2.5 2.5H24v-1l-3-1.5L25 5l-1-1-5.5 4L17 5h-1zM10.5 13c1.75 0 2.5-.75 2.5-2.5V5h-1l-1.5 3L5 4 4 5l4 5.5L5 12v1z'/%3E %3C/svg%3E")}@media(forced-colors:active){.maplibregl-ctrl button.maplibregl-ctrl-fullscreen .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29' fill='%23fff'%3E %3Cpath d='M24 16v5.5c0 1.75-.75 2.5-2.5 2.5H16v-1l3-1.5-4-5.5 1-1 5.5 4 1.5-3zM6 16l1.5 3 5.5-4 1 1-4 5.5 3 1.5v1H7.5C5.75 24 5 23.25 5 21.5V16zm7-11v1l-3 1.5 4 5.5-1 1-5.5-4L6 13H5V7.5C5 5.75 5.75 5 7.5 5zm11 2.5c0-1.75-.75-2.5-2.5-2.5H16v1l3 1.5-4 5.5 1 1 5.5-4 1.5 3h1z'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-shrink .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29' fill='%23fff'%3E %3Cpath d='M18.5 16c-1.75 0-2.5.75-2.5 2.5V24h1l1.5-3 5.5 4 1-1-4-5.5 3-1.5v-1zM13 18.5c0-1.75-.75-2.5-2.5-2.5H5v1l3 1.5L4 24l1 1 5.5-4 1.5 3h1zm3-8c0 1.75.75 2.5 2.5 2.5H24v-1l-3-1.5L25 5l-1-1-5.5 4L17 5h-1zM10.5 13c1.75 0 2.5-.75 2.5-2.5V5h-1l-1.5 3L5 4 4 5l4 5.5L5 12v1z'/%3E %3C/svg%3E")}}@media(forced-colors:active) and (prefers-color-scheme:light){.maplibregl-ctrl button.maplibregl-ctrl-fullscreen .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29' fill='%23000'%3E %3Cpath d='M24 16v5.5c0 1.75-.75 2.5-2.5 2.5H16v-1l3-1.5-4-5.5 1-1 5.5 4 1.5-3zM6 16l1.5 3 5.5-4 1 1-4 5.5 3 1.5v1H7.5C5.75 24 5 23.25 5 21.5V16zm7-11v1l-3 1.5 4 5.5-1 1-5.5-4L6 13H5V7.5C5 5.75 5.75 5 7.5 5zm11 2.5c0-1.75-.75-2.5-2.5-2.5H16v1l3 1.5-4 5.5 1 1 5.5-4 1.5 3h1z'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-shrink .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29' fill='%23000'%3E %3Cpath d='M18.5 16c-1.75 0-2.5.75-2.5 2.5V24h1l1.5-3 5.5 4 1-1-4-5.5 3-1.5v-1zM13 18.5c0-1.75-.75-2.5-2.5-2.5H5v1l3 1.5L4 24l1 1 5.5-4 1.5 3h1zm3-8c0 1.75.75 2.5 2.5 2.5H24v-1l-3-1.5L25 5l-1-1-5.5 4L17 5h-1zM10.5 13c1.75 0 2.5-.75 2.5-2.5V5h-1l-1.5 3L5 4 4 5l4 5.5L5 12v1z'/%3E %3C/svg%3E")}}.maplibregl-ctrl button.maplibregl-ctrl-compass .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29' fill='%23333'%3E %3Cpath d='m10.5 14 4-8 4 8z'/%3E %3Cpath fill='%23ccc' d='m10.5 16 4 8 4-8z'/%3E %3C/svg%3E")}@media(forced-colors:active){.maplibregl-ctrl button.maplibregl-ctrl-compass .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29' fill='%23fff'%3E %3Cpath d='m10.5 14 4-8 4 8z'/%3E %3Cpath fill='%23ccc' d='m10.5 16 4 8 4-8z'/%3E %3C/svg%3E")}}@media(forced-colors:active) and (prefers-color-scheme:light){.maplibregl-ctrl button.maplibregl-ctrl-compass .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29' fill='%23000'%3E %3Cpath d='m10.5 14 4-8 4 8z'/%3E %3Cpath fill='%23ccc' d='m10.5 16 4 8 4-8z'/%3E %3C/svg%3E")}}.maplibregl-ctrl button.maplibregl-ctrl-globe .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' viewBox='0 0 22 22' stroke='%23333'%3E %3Ccircle cx='11' cy='11' r='8.5'/%3E %3Cpath d='M17.5 11c0 4.819-3.02 8.5-6.5 8.5S4.5 15.819 4.5 11 7.52 2.5 11 2.5s6.5 3.681 6.5 8.5Z'/%3E %3Cpath d='M13.5 11c0 2.447-.331 4.64-.853 6.206-.262.785-.562 1.384-.872 1.777-.314.399-.58.517-.775.517-.195 0-.461-.118-.775-.517-.31-.393-.61-.992-.872-1.777C8.831 15.64 8.5 13.446 8.5 11c0-2.447.331-4.64.853-6.206.262-.785.562-1.384.872-1.777.314-.399.58-.517.775-.517.195 0 .461.118.775.517.31.393.61.992.872 1.777.522 1.565.853 3.76.853 6.206Z'/%3E %3Cpath d='M11 7.5c-1.909 0-3.622-.166-4.845-.428-.616-.132-1.08-.283-1.379-.434a1.333 1.333 0 0 1-.224-.138c.047-.038.12-.085.224-.138.299-.151.763-.302 1.379-.434C7.378 5.666 9.091 5.5 11 5.5c1.909 0 3.622.166 4.845.428.616.132 1.08.283 1.379.434.105.053.177.1.224.138-.047.038-.12.085-.224.138-.299.151-.763.302-1.379.434-1.223.262-2.936.428-4.845.428ZM4.486 6.436ZM11 16.5c-1.909 0-3.622-.166-4.845-.428-.616-.132-1.08-.283-1.379-.434a1.33 1.33 0 0 1-.224-.138 1.33 1.33 0 0 1 .224-.138c.299-.151.763-.302 1.379-.434C7.378 14.666 9.091 14.5 11 14.5c1.909 0 3.622.166 4.845.428.616.132 1.08.283 1.379.434.105.053.177.1.224.138a1.33 1.33 0 0 1-.224.138c-.299.151-.763.302-1.379.434-1.223.262-2.936.428-4.845.428Zm-6.514-1.064ZM11 12.5c-2.46 0-4.672-.222-6.255-.574-.796-.177-1.406-.38-1.805-.59a1.465 1.465 0 0 1-.39-.272.293.293 0 0 1-.047-.064.293.293 0 0 1 .048-.064c.066-.073.189-.167.389-.272.399-.21 1.009-.413 1.805-.59C6.328 9.722 8.54 9.5 11 9.5s4.672.222 6.256.574c.795.177 1.405.38 1.804.59.2.105.323.2.39.272a.33.33 0 0 1 .047.064.293.293 0 0 1-.048.064 1.435 1.435 0 0 1-.389.272c-.399.21-1.009.413-1.804.59-1.584.352-3.796.574-6.256.574Zm-8.501-1.51v.002-.002Zm0 .018v.002-.002Zm17.002.002v-.002.002Zm0-.018v-.002.002Z'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-globe-enabled .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' viewBox='0 0 22 22' stroke='%2333b5e5'%3E %3Ccircle cx='11' cy='11' r='8.5'/%3E %3Cpath d='M17.5 11c0 4.819-3.02 8.5-6.5 8.5S4.5 15.819 4.5 11 7.52 2.5 11 2.5s6.5 3.681 6.5 8.5Z'/%3E %3Cpath d='M13.5 11c0 2.447-.331 4.64-.853 6.206-.262.785-.562 1.384-.872 1.777-.314.399-.58.517-.775.517-.195 0-.461-.118-.775-.517-.31-.393-.61-.992-.872-1.777C8.831 15.64 8.5 13.446 8.5 11c0-2.447.331-4.64.853-6.206.262-.785.562-1.384.872-1.777.314-.399.58-.517.775-.517.195 0 .461.118.775.517.31.393.61.992.872 1.777.522 1.565.853 3.76.853 6.206Z'/%3E %3Cpath d='M11 7.5c-1.909 0-3.622-.166-4.845-.428-.616-.132-1.08-.283-1.379-.434a1.333 1.333 0 0 1-.224-.138c.047-.038.12-.085.224-.138.299-.151.763-.302 1.379-.434C7.378 5.666 9.091 5.5 11 5.5c1.909 0 3.622.166 4.845.428.616.132 1.08.283 1.379.434.105.053.177.1.224.138-.047.038-.12.085-.224.138-.299.151-.763.302-1.379.434-1.223.262-2.936.428-4.845.428ZM4.486 6.436ZM11 16.5c-1.909 0-3.622-.166-4.845-.428-.616-.132-1.08-.283-1.379-.434a1.33 1.33 0 0 1-.224-.138 1.33 1.33 0 0 1 .224-.138c.299-.151.763-.302 1.379-.434C7.378 14.666 9.091 14.5 11 14.5c1.909 0 3.622.166 4.845.428.616.132 1.08.283 1.379.434.105.053.177.1.224.138a1.33 1.33 0 0 1-.224.138c-.299.151-.763.302-1.379.434-1.223.262-2.936.428-4.845.428Zm-6.514-1.064ZM11 12.5c-2.46 0-4.672-.222-6.255-.574-.796-.177-1.406-.38-1.805-.59a1.465 1.465 0 0 1-.39-.272.293.293 0 0 1-.047-.064.293.293 0 0 1 .048-.064c.066-.073.189-.167.389-.272.399-.21 1.009-.413 1.805-.59C6.328 9.722 8.54 9.5 11 9.5s4.672.222 6.256.574c.795.177 1.405.38 1.804.59.2.105.323.2.39.272a.33.33 0 0 1 .047.064.293.293 0 0 1-.048.064 1.435 1.435 0 0 1-.389.272c-.399.21-1.009.413-1.804.59-1.584.352-3.796.574-6.256.574Zm-8.501-1.51v.002-.002Zm0 .018v.002-.002Zm17.002.002v-.002.002Zm0-.018v-.002.002Z'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-terrain .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22' fill='%23333'%3E %3Cpath d='m1.754 13.406 4.453-4.851 3.09 3.09 3.281 3.277.969-.969-3.309-3.312 3.844-4.121 6.148 6.886h1.082v-.855l-7.207-8.07-4.84 5.187L6.169 6.57l-5.48 5.965v.871ZM.688 16.844h20.625v1.375H.688Zm0 0'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-terrain-enabled .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22' fill='%2333b5e5'%3E %3Cpath d='m1.754 13.406 4.453-4.851 3.09 3.09 3.281 3.277.969-.969-3.309-3.312 3.844-4.121 6.148 6.886h1.082v-.855l-7.207-8.07-4.84 5.187L6.169 6.57l-5.48 5.965v.871ZM.688 16.844h20.625v1.375H.688Zm0 0'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20' fill='%23333'%3E %3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E %3Ccircle id='dot' cx='10' cy='10' r='2'/%3E %3Cpath id='stroke' d='m14 5 1 1-9 9-1-1z' display='none'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate:disabled .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20' fill='%23aaa'%3E %3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E %3Ccircle id='dot' cx='10' cy='10' r='2'/%3E %3Cpath id='stroke' d='m14 5 1 1-9 9-1-1z' fill='%23f00'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-active .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20' fill='%2333b5e5'%3E %3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E %3Ccircle id='dot' cx='10' cy='10' r='2'/%3E %3Cpath id='stroke' d='m14 5 1 1-9 9-1-1z' display='none'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-active-error .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20' fill='%23e58978'%3E %3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E %3Ccircle id='dot' cx='10' cy='10' r='2'/%3E %3Cpath id='stroke' d='m14 5 1 1-9 9-1-1z' display='none'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-background .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20' fill='%2333b5e5'%3E %3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E %3Ccircle id='dot' cx='10' cy='10' r='2' display='none'/%3E %3Cpath id='stroke' d='m14 5 1 1-9 9-1-1z' display='none'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-background-error .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20' fill='%23e54e33'%3E %3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E %3Ccircle id='dot' cx='10' cy='10' r='2' display='none'/%3E %3Cpath id='stroke' d='m14 5 1 1-9 9-1-1z' display='none'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-waiting .maplibregl-ctrl-icon{animation:maplibregl-spin 2s linear infinite}@media(forced-colors:active){.maplibregl-ctrl button.maplibregl-ctrl-geolocate .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20' fill='%23fff'%3E %3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E %3Ccircle id='dot' cx='10' cy='10' r='2'/%3E %3Cpath id='stroke' d='m14 5 1 1-9 9-1-1z' display='none'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate:disabled .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20' fill='%23999'%3E %3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E %3Ccircle id='dot' cx='10' cy='10' r='2'/%3E %3Cpath id='stroke' d='m14 5 1 1-9 9-1-1z' fill='%23f00'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-active .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20' fill='%2333b5e5'%3E %3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E %3Ccircle id='dot' cx='10' cy='10' r='2'/%3E %3Cpath id='stroke' d='m14 5 1 1-9 9-1-1z' display='none'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-active-error .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20' fill='%23e58978'%3E %3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E %3Ccircle id='dot' cx='10' cy='10' r='2'/%3E %3Cpath id='stroke' d='m14 5 1 1-9 9-1-1z' display='none'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-background .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20' fill='%2333b5e5'%3E %3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E %3Ccircle id='dot' cx='10' cy='10' r='2' display='none'/%3E %3Cpath id='stroke' d='m14 5 1 1-9 9-1-1z' display='none'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-background-error .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20' fill='%23e54e33'%3E %3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E %3Ccircle id='dot' cx='10' cy='10' r='2' display='none'/%3E %3Cpath id='stroke' d='m14 5 1 1-9 9-1-1z' display='none'/%3E %3C/svg%3E")}}@media(forced-colors:active) and (prefers-color-scheme:light){.maplibregl-ctrl button.maplibregl-ctrl-geolocate .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20' fill='%23000'%3E %3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E %3Ccircle id='dot' cx='10' cy='10' r='2'/%3E %3Cpath id='stroke' d='m14 5 1 1-9 9-1-1z' display='none'/%3E %3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate:disabled .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20' fill='%23666'%3E %3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E %3Ccircle id='dot' cx='10' cy='10' r='2'/%3E %3Cpath id='stroke' d='m14 5 1 1-9 9-1-1z' fill='%23f00'/%3E %3C/svg%3E")}}@keyframes maplibregl-spin{0%{transform:rotate(0deg)}to{transform:rotate(1turn)}}a.maplibregl-ctrl-logo{width:88px;height:23px;margin:0 0 -4px -4px;display:block;background-repeat:no-repeat;cursor:pointer;overflow:hidden;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='23' fill='none'%3E %3Cpath fill='%23000' fill-opacity='.4' fill-rule='evenodd' d='M17.408 16.796h-1.827l2.501-12.095h.198l3.324 6.533.988 2.19.988-2.19 3.258-6.533h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.929 5.644h-.098l-2.914-5.644-.757-1.71-.345 1.71zm1.958-3.42-.726 3.663a1.255 1.255 0 0 1-1.232 1.011h-1.827a1.255 1.255 0 0 1-1.229-1.509l2.501-12.095a1.255 1.255 0 0 1 1.23-1.001h.197a1.25 1.25 0 0 1 1.12.685l3.19 6.273 3.125-6.263a1.25 1.25 0 0 1 1.123-.695h.181a1.255 1.255 0 0 1 1.227.991l1.443 6.71a5 5 0 0 1 .314-.787l.009-.016a4.6 4.6 0 0 1 1.777-1.887c.782-.46 1.668-.667 2.611-.667a4.6 4.6 0 0 1 1.7.32l.306.134c.21-.16.474-.256.759-.256h1.694a1.255 1.255 0 0 1 1.212.925 1.255 1.255 0 0 1 1.212-.925h1.711c.284 0 .545.094.755.252.613-.3 1.312-.45 2.075-.45 1.356 0 2.557.445 3.482 1.4q.47.48.763 1.064V4.701a1.255 1.255 0 0 1 1.255-1.255h1.86A1.255 1.255 0 0 1 54.44 4.7v9.194h2.217c.19 0 .37.043.532.118v-4.77c0-.356.147-.678.385-.906a2.42 2.42 0 0 1-.682-1.71c0-.665.267-1.253.735-1.7a2.45 2.45 0 0 1 1.722-.674 2.43 2.43 0 0 1 1.705.675q.318.302.504.683V4.7a1.255 1.255 0 0 1 1.255-1.255h1.744A1.255 1.255 0 0 1 65.812 4.7v3.335a4.8 4.8 0 0 1 1.526-.246c.938 0 1.817.214 2.59.69a4.47 4.47 0 0 1 1.67 1.743v-.98a1.255 1.255 0 0 1 1.256-1.256h1.777c.233 0 .451.064.639.174a3.4 3.4 0 0 1 1.567-.372c.346 0 .861.02 1.285.232a1.25 1.25 0 0 1 .689 1.004 4.7 4.7 0 0 1 .853-.588c.795-.44 1.675-.647 2.61-.647 1.385 0 2.65.39 3.525 1.396.836.938 1.168 2.173 1.168 3.528q-.001.515-.056 1.051a1.255 1.255 0 0 1-.947 1.09l.408.952a1.255 1.255 0 0 1-.477 1.552c-.418.268-.92.463-1.458.612-.613.171-1.304.244-2.049.244-1.06 0-2.043-.207-2.886-.698l-.015-.008c-.798-.48-1.419-1.135-1.818-1.963l-.004-.008a5.8 5.8 0 0 1-.548-2.512q0-.429.053-.843a1.3 1.3 0 0 1-.333-.086l-.166-.004c-.223 0-.426.062-.643.228-.03.024-.142.139-.142.59v3.883a1.255 1.255 0 0 1-1.256 1.256h-1.777a1.255 1.255 0 0 1-1.256-1.256V15.69l-.032.057a4.8 4.8 0 0 1-1.86 1.833 5.04 5.04 0 0 1-2.484.634 4.5 4.5 0 0 1-1.935-.424 1.25 1.25 0 0 1-.764.258h-1.71a1.255 1.255 0 0 1-1.256-1.255V7.687a2.4 2.4 0 0 1-.428.625c.253.23.412.561.412.93v7.553a1.255 1.255 0 0 1-1.256 1.255h-1.843a1.25 1.25 0 0 1-.894-.373c-.228.23-.544.373-.894.373H51.32a1.255 1.255 0 0 1-1.256-1.255v-1.251l-.061.117a4.7 4.7 0 0 1-1.782 1.884 4.77 4.77 0 0 1-2.485.67 5.6 5.6 0 0 1-1.485-.188l.009 2.764a1.255 1.255 0 0 1-1.255 1.259h-1.729a1.255 1.255 0 0 1-1.255-1.255v-3.537a1.255 1.255 0 0 1-1.167.793h-1.679a1.25 1.25 0 0 1-.77-.263 4.5 4.5 0 0 1-1.945.429c-.885 0-1.724-.21-2.495-.632l-.017-.01a5 5 0 0 1-1.081-.836 1.255 1.255 0 0 1-1.254 1.312h-1.81a1.255 1.255 0 0 1-1.228-.99l-.782-3.625-2.044 3.939a1.25 1.25 0 0 1-1.115.676h-.098a1.25 1.25 0 0 1-1.116-.68l-2.061-3.994zM35.92 16.63l.207-.114.223-.15q.493-.356.735-.785l.061-.118.033 1.332h1.678V9.242h-1.694l-.033 1.267q-.133-.329-.526-.658l-.032-.028a3.2 3.2 0 0 0-.668-.428l-.27-.12a3.3 3.3 0 0 0-1.235-.23q-1.136-.001-1.974.493a3.36 3.36 0 0 0-1.3 1.382q-.445.89-.444 2.074 0 1.2.51 2.107a3.8 3.8 0 0 0 1.382 1.381 3.9 3.9 0 0 0 1.893.477q.795 0 1.455-.33zm-2.789-5.38q-.576.675-.575 1.762 0 1.102.559 1.794.576.675 1.645.675a2.25 2.25 0 0 0 .934-.19 2.2 2.2 0 0 0 .468-.29l.178-.161a2.2 2.2 0 0 0 .397-.561q.244-.5.244-1.15v-.115q0-.708-.296-1.267l-.043-.077a2.2 2.2 0 0 0-.633-.709l-.13-.086-.047-.028a2.1 2.1 0 0 0-1.073-.285q-1.052 0-1.629.692zm2.316 2.706c.163-.17.28-.407.28-.83v-.114c0-.292-.06-.508-.15-.68a.96.96 0 0 0-.353-.389.85.85 0 0 0-.464-.127c-.4 0-.56.114-.664.239l-.01.012c-.148.174-.275.45-.275.945 0 .506.122.801.27.99.097.11.266.224.68.224.303 0 .504-.09.687-.269zm7.545 1.705a2.6 2.6 0 0 0 .331.423q.319.33.755.548l.173.074q.65.255 1.49.255 1.02 0 1.844-.493a3.45 3.45 0 0 0 1.316-1.4q.493-.904.493-2.089 0-1.909-.988-2.913-.988-1.02-2.584-1.02-.898 0-1.575.347a3 3 0 0 0-.415.262l-.199.166a3.4 3.4 0 0 0-.64.82V9.242h-1.712v11.553h1.729l-.017-5.134zm.53-1.138q.206.29.48.5l.155.11.053.034q.51.296 1.119.297 1.07 0 1.645-.675.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.435 0-.835.16a2 2 0 0 0-.284.136 2 2 0 0 0-.363.254 2.2 2.2 0 0 0-.46.569l-.082.162a2.6 2.6 0 0 0-.213 1.072v.115q0 .707.296 1.267l.135.211zm.964-.818a1.1 1.1 0 0 0 .367.385.94.94 0 0 0 .476.118c.423 0 .59-.117.687-.23.159-.194.28-.478.28-.95 0-.53-.133-.8-.266-.952l-.021-.025c-.078-.094-.231-.221-.68-.221a1 1 0 0 0-.503.135l-.012.007a.86.86 0 0 0-.335.343c-.073.133-.132.324-.132.614v.115a1.4 1.4 0 0 0 .14.66zm15.7-6.222q.347-.346.346-.856a1.05 1.05 0 0 0-.345-.79 1.18 1.18 0 0 0-.84-.329q-.51 0-.855.33a1.05 1.05 0 0 0-.346.79q0 .51.346.855.345.346.856.346.51 0 .839-.346zm4.337 9.314.033-1.332q.191.403.59.747l.098.081a4 4 0 0 0 .316.224l.223.122a3.2 3.2 0 0 0 1.44.322 3.8 3.8 0 0 0 1.875-.477 3.5 3.5 0 0 0 1.382-1.366q.527-.89.526-2.09 0-1.184-.444-2.073a3.24 3.24 0 0 0-1.283-1.399q-.823-.51-1.942-.51a3.5 3.5 0 0 0-1.527.344l-.086.043-.165.09a3 3 0 0 0-.33.214q-.432.315-.656.707a2 2 0 0 0-.099.198l.082-1.283V4.701h-1.744v12.095zm.473-2.509a2.5 2.5 0 0 0 .566.7q.117.098.245.18l.144.08a2.1 2.1 0 0 0 .975.232q1.07 0 1.645-.675.576-.69.576-1.778 0-1.102-.576-1.777-.56-.691-1.645-.692a2.2 2.2 0 0 0-1.015.235q-.22.113-.415.282l-.15.142a2.1 2.1 0 0 0-.42.594q-.223.479-.223 1.1v.115q0 .705.293 1.26zm2.616-.293c.157-.191.28-.479.28-.967 0-.51-.13-.79-.276-.961l-.021-.026c-.082-.1-.232-.225-.67-.225a.87.87 0 0 0-.681.279l-.012.011c-.154.155-.274.38-.274.807v.115c0 .285.057.499.144.669a1.1 1.1 0 0 0 .367.405c.137.082.28.123.455.123.423 0 .59-.118.686-.23zm8.266-3.013q.345-.13.724-.14l.069-.002q.493 0 .642.099l.247-1.794q-.196-.099-.717-.099a2.3 2.3 0 0 0-.545.063 2 2 0 0 0-.411.148 2.2 2.2 0 0 0-.4.249 2.5 2.5 0 0 0-.485.499 2.7 2.7 0 0 0-.32.581l-.05.137v-1.48h-1.778v7.553h1.777v-3.884q0-.546.159-.943a1.5 1.5 0 0 1 .466-.636 2.5 2.5 0 0 1 .399-.253 2 2 0 0 1 .224-.099zm9.784 2.656.05-.922q0-1.743-.856-2.698-.838-.97-2.584-.97-1.119-.001-2.007.493a3.46 3.46 0 0 0-1.4 1.382q-.493.906-.493 2.106 0 1.07.428 1.975.428.89 1.332 1.432.906.526 2.255.526.973 0 1.668-.185l.044-.012.135-.04q.613-.184.984-.421l-.542-1.267q-.3.162-.642.274l-.297.087q-.51.131-1.3.131-.954 0-1.497-.444a1.6 1.6 0 0 1-.192-.193q-.366-.44-.512-1.234l-.004-.021zm-5.427-1.256-.003.022h3.752v-.138q-.011-.727-.288-1.118a1 1 0 0 0-.156-.176q-.46-.428-1.316-.428-.986 0-1.494.604-.379.45-.494 1.234zm-27.053 2.77V4.7h-1.86v12.095h5.333V15.15zm7.103-5.908v7.553h-1.843V9.242h1.843z'/%3E %3Cpath fill='%23fff' d='m19.63 11.151-.757-1.71-.345 1.71-1.12 5.644h-1.827L18.083 4.7h.197l3.325 6.533.988 2.19.988-2.19L26.839 4.7h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.93 5.644h-.098l-2.913-5.644zm14.836 5.81q-1.02 0-1.893-.478a3.8 3.8 0 0 1-1.381-1.382q-.51-.906-.51-2.106 0-1.185.444-2.074a3.36 3.36 0 0 1 1.3-1.382q.839-.494 1.974-.494a3.3 3.3 0 0 1 1.234.231 3.3 3.3 0 0 1 .97.575q.396.33.527.659l.033-1.267h1.694v7.553H37.18l-.033-1.332q-.279.593-1.02 1.053a3.17 3.17 0 0 1-1.662.444zm.296-1.482q.938 0 1.58-.642.642-.66.642-1.711v-.115q0-.708-.296-1.267a2.2 2.2 0 0 0-.807-.872 2.1 2.1 0 0 0-1.119-.313q-1.053 0-1.629.692-.575.675-.575 1.76 0 1.103.559 1.795.577.675 1.645.675zm6.521-6.237h1.711v1.4q.906-1.597 2.83-1.597 1.596 0 2.584 1.02.988 1.005.988 2.914 0 1.185-.493 2.09a3.46 3.46 0 0 1-1.316 1.399 3.5 3.5 0 0 1-1.844.493q-.954 0-1.662-.329a2.67 2.67 0 0 1-1.086-.97l.017 5.134h-1.728zm4.048 6.22q1.07 0 1.645-.674.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.592 0-1.12.296-.51.28-.822.823-.296.527-.296 1.234v.115q0 .708.296 1.267.313.543.823.855.51.296 1.119.297z'/%3E %3Cpath fill='%23e1e3e9' d='M51.325 4.7h1.86v10.45h3.473v1.646h-5.333zm7.12 4.542h1.843v7.553h-1.843zm.905-1.415a1.16 1.16 0 0 1-.856-.346 1.17 1.17 0 0 1-.346-.856 1.05 1.05 0 0 1 .346-.79q.346-.329.856-.329.494 0 .839.33a1.05 1.05 0 0 1 .345.79 1.16 1.16 0 0 1-.345.855q-.33.346-.84.346zm7.875 9.133a3.17 3.17 0 0 1-1.662-.444q-.723-.46-1.004-1.053l-.033 1.332h-1.71V4.701h1.743v4.657l-.082 1.283q.279-.658 1.086-1.119a3.5 3.5 0 0 1 1.778-.477q1.119 0 1.942.51a3.24 3.24 0 0 1 1.283 1.4q.445.888.444 2.072 0 1.201-.526 2.09a3.5 3.5 0 0 1-1.382 1.366 3.8 3.8 0 0 1-1.876.477zm-.296-1.481q1.069 0 1.645-.675.577-.69.577-1.778 0-1.102-.577-1.776-.56-.691-1.645-.692a2.12 2.12 0 0 0-1.58.659q-.642.641-.642 1.694v.115q0 .71.296 1.267a2.4 2.4 0 0 0 .807.872 2.1 2.1 0 0 0 1.119.313zm5.927-6.237h1.777v1.481q.263-.757.856-1.217a2.14 2.14 0 0 1 1.349-.46q.527 0 .724.098l-.247 1.794q-.149-.099-.642-.099-.774 0-1.416.494-.626.493-.626 1.58v3.883h-1.777V9.242zm9.534 7.718q-1.35 0-2.255-.526-.904-.543-1.332-1.432a4.6 4.6 0 0 1-.428-1.975q0-1.2.493-2.106a3.46 3.46 0 0 1 1.4-1.382q.889-.495 2.007-.494 1.744 0 2.584.97.855.956.856 2.7 0 .444-.05.92h-5.43q.18 1.005.708 1.45.542.443 1.497.443.79 0 1.3-.131a4 4 0 0 0 .938-.362l.542 1.267q-.411.263-1.119.46-.708.198-1.711.197zm1.596-4.558q.016-1.02-.444-1.432-.46-.428-1.316-.428-1.728 0-1.991 1.86z'/%3E %3Cpath d='M5.074 15.948a.484.657 0 0 0-.486.659v1.84a.484.657 0 0 0 .486.659h4.101a.484.657 0 0 0 .486-.659v-1.84a.484.657 0 0 0-.486-.659zm3.56 1.16H5.617v.838h3.017z' style='fill:%23fff;fill-rule:evenodd;stroke-width:1.03600001'/%3E %3Cg style='stroke-width:1.12603545'%3E %3Cpath d='M-9.408-1.416c-3.833-.025-7.056 2.912-7.08 6.615-.02 3.08 1.653 4.832 3.107 6.268.903.892 1.721 1.74 2.32 2.902l-.525-.004c-.543-.003-.992.304-1.24.639a1.87 1.87 0 0 0-.362 1.121l-.011 1.877c-.003.402.104.787.347 1.125.244.338.688.653 1.23.656l4.142.028c.542.003.99-.306 1.238-.641a1.87 1.87 0 0 0 .363-1.121l.012-1.875a1.87 1.87 0 0 0-.348-1.127c-.243-.338-.688-.653-1.23-.656l-.518-.004c.597-1.145 1.425-1.983 2.348-2.87 1.473-1.414 3.18-3.149 3.2-6.226-.016-3.59-2.923-6.684-6.993-6.707m-.006 1.1v.002c3.274.02 5.92 2.532 5.9 5.6-.017 2.706-1.39 4.026-2.863 5.44-1.034.994-2.118 2.033-2.814 3.633-.018.041-.052.055-.075.065q-.013.004-.02.01a.34.34 0 0 1-.226.084.34.34 0 0 1-.224-.086l-.092-.077c-.699-1.615-1.768-2.669-2.781-3.67-1.454-1.435-2.797-2.762-2.78-5.478.02-3.067 2.7-5.545 5.975-5.523m-.02 2.826c-1.62-.01-2.944 1.315-2.955 2.96-.01 1.646 1.295 2.988 2.916 2.999h.002c1.621.01 2.943-1.316 2.953-2.961.011-1.646-1.294-2.988-2.916-2.998m-.005 1.1c1.017.006 1.829.83 1.822 1.89s-.83 1.874-1.848 1.867c-1.018-.006-1.829-.83-1.822-1.89s.83-1.874 1.848-1.868m-2.155 11.857 4.14.025c.271.002.49.305.487.676l-.013 1.875c-.003.37-.224.67-.495.668l-4.14-.025c-.27-.002-.487-.306-.485-.676l.012-1.875c.003-.37.224-.67.494-.668' style='color:%23000;font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:%23000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;clip-rule:evenodd;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:%23000;solid-opacity:1;vector-effect:none;fill:%23000;fill-opacity:.4;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto' transform='translate(15.553 2.85)scale(.88807)'/%3E %3Cpath d='M-9.415-.316C-12.69-.338-15.37 2.14-15.39 5.207c-.017 2.716 1.326 4.041 2.78 5.477 1.013 1 2.081 2.055 2.78 3.67l.092.076a.34.34 0 0 0 .225.086.34.34 0 0 0 .227-.083l.019-.01c.022-.009.057-.024.074-.064.697-1.6 1.78-2.64 2.814-3.634 1.473-1.414 2.847-2.733 2.864-5.44.02-3.067-2.627-5.58-5.901-5.601m-.057 8.784c1.621.011 2.944-1.315 2.955-2.96.01-1.646-1.295-2.988-2.916-2.999-1.622-.01-2.945 1.315-2.955 2.96s1.295 2.989 2.916 3' style='clip-rule:evenodd;fill:%23e1e3e9;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E %3Cpath d='M-11.594 15.465c-.27-.002-.492.297-.494.668l-.012 1.876c-.003.371.214.673.485.675l4.14.027c.271.002.492-.298.495-.668l.012-1.877c.003-.37-.215-.672-.485-.674z' style='clip-rule:evenodd;fill:%23fff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E %3C/g%3E %3C/svg%3E")}a.maplibregl-ctrl-logo.maplibregl-compact{width:14px}@media(forced-colors:active){a.maplibregl-ctrl-logo{background-color:transparent;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='23' fill='none'%3E %3Cpath fill='%23000' fill-opacity='.4' fill-rule='evenodd' d='M17.408 16.796h-1.827l2.501-12.095h.198l3.324 6.533.988 2.19.988-2.19 3.258-6.533h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.929 5.644h-.098l-2.914-5.644-.757-1.71-.345 1.71zm1.958-3.42-.726 3.663a1.255 1.255 0 0 1-1.232 1.011h-1.827a1.255 1.255 0 0 1-1.229-1.509l2.501-12.095a1.255 1.255 0 0 1 1.23-1.001h.197a1.25 1.25 0 0 1 1.12.685l3.19 6.273 3.125-6.263a1.25 1.25 0 0 1 1.123-.695h.181a1.255 1.255 0 0 1 1.227.991l1.443 6.71a5 5 0 0 1 .314-.787l.009-.016a4.6 4.6 0 0 1 1.777-1.887c.782-.46 1.668-.667 2.611-.667a4.6 4.6 0 0 1 1.7.32l.306.134c.21-.16.474-.256.759-.256h1.694a1.255 1.255 0 0 1 1.212.925 1.255 1.255 0 0 1 1.212-.925h1.711c.284 0 .545.094.755.252.613-.3 1.312-.45 2.075-.45 1.356 0 2.557.445 3.482 1.4q.47.48.763 1.064V4.701a1.255 1.255 0 0 1 1.255-1.255h1.86A1.255 1.255 0 0 1 54.44 4.7v9.194h2.217c.19 0 .37.043.532.118v-4.77c0-.356.147-.678.385-.906a2.42 2.42 0 0 1-.682-1.71c0-.665.267-1.253.735-1.7a2.45 2.45 0 0 1 1.722-.674 2.43 2.43 0 0 1 1.705.675q.318.302.504.683V4.7a1.255 1.255 0 0 1 1.255-1.255h1.744A1.255 1.255 0 0 1 65.812 4.7v3.335a4.8 4.8 0 0 1 1.526-.246c.938 0 1.817.214 2.59.69a4.47 4.47 0 0 1 1.67 1.743v-.98a1.255 1.255 0 0 1 1.256-1.256h1.777c.233 0 .451.064.639.174a3.4 3.4 0 0 1 1.567-.372c.346 0 .861.02 1.285.232a1.25 1.25 0 0 1 .689 1.004 4.7 4.7 0 0 1 .853-.588c.795-.44 1.675-.647 2.61-.647 1.385 0 2.65.39 3.525 1.396.836.938 1.168 2.173 1.168 3.528q-.001.515-.056 1.051a1.255 1.255 0 0 1-.947 1.09l.408.952a1.255 1.255 0 0 1-.477 1.552c-.418.268-.92.463-1.458.612-.613.171-1.304.244-2.049.244-1.06 0-2.043-.207-2.886-.698l-.015-.008c-.798-.48-1.419-1.135-1.818-1.963l-.004-.008a5.8 5.8 0 0 1-.548-2.512q0-.429.053-.843a1.3 1.3 0 0 1-.333-.086l-.166-.004c-.223 0-.426.062-.643.228-.03.024-.142.139-.142.59v3.883a1.255 1.255 0 0 1-1.256 1.256h-1.777a1.255 1.255 0 0 1-1.256-1.256V15.69l-.032.057a4.8 4.8 0 0 1-1.86 1.833 5.04 5.04 0 0 1-2.484.634 4.5 4.5 0 0 1-1.935-.424 1.25 1.25 0 0 1-.764.258h-1.71a1.255 1.255 0 0 1-1.256-1.255V7.687a2.4 2.4 0 0 1-.428.625c.253.23.412.561.412.93v7.553a1.255 1.255 0 0 1-1.256 1.255h-1.843a1.25 1.25 0 0 1-.894-.373c-.228.23-.544.373-.894.373H51.32a1.255 1.255 0 0 1-1.256-1.255v-1.251l-.061.117a4.7 4.7 0 0 1-1.782 1.884 4.77 4.77 0 0 1-2.485.67 5.6 5.6 0 0 1-1.485-.188l.009 2.764a1.255 1.255 0 0 1-1.255 1.259h-1.729a1.255 1.255 0 0 1-1.255-1.255v-3.537a1.255 1.255 0 0 1-1.167.793h-1.679a1.25 1.25 0 0 1-.77-.263 4.5 4.5 0 0 1-1.945.429c-.885 0-1.724-.21-2.495-.632l-.017-.01a5 5 0 0 1-1.081-.836 1.255 1.255 0 0 1-1.254 1.312h-1.81a1.255 1.255 0 0 1-1.228-.99l-.782-3.625-2.044 3.939a1.25 1.25 0 0 1-1.115.676h-.098a1.25 1.25 0 0 1-1.116-.68l-2.061-3.994zM35.92 16.63l.207-.114.223-.15q.493-.356.735-.785l.061-.118.033 1.332h1.678V9.242h-1.694l-.033 1.267q-.133-.329-.526-.658l-.032-.028a3.2 3.2 0 0 0-.668-.428l-.27-.12a3.3 3.3 0 0 0-1.235-.23q-1.136-.001-1.974.493a3.36 3.36 0 0 0-1.3 1.382q-.445.89-.444 2.074 0 1.2.51 2.107a3.8 3.8 0 0 0 1.382 1.381 3.9 3.9 0 0 0 1.893.477q.795 0 1.455-.33zm-2.789-5.38q-.576.675-.575 1.762 0 1.102.559 1.794.576.675 1.645.675a2.25 2.25 0 0 0 .934-.19 2.2 2.2 0 0 0 .468-.29l.178-.161a2.2 2.2 0 0 0 .397-.561q.244-.5.244-1.15v-.115q0-.708-.296-1.267l-.043-.077a2.2 2.2 0 0 0-.633-.709l-.13-.086-.047-.028a2.1 2.1 0 0 0-1.073-.285q-1.052 0-1.629.692zm2.316 2.706c.163-.17.28-.407.28-.83v-.114c0-.292-.06-.508-.15-.68a.96.96 0 0 0-.353-.389.85.85 0 0 0-.464-.127c-.4 0-.56.114-.664.239l-.01.012c-.148.174-.275.45-.275.945 0 .506.122.801.27.99.097.11.266.224.68.224.303 0 .504-.09.687-.269zm7.545 1.705a2.6 2.6 0 0 0 .331.423q.319.33.755.548l.173.074q.65.255 1.49.255 1.02 0 1.844-.493a3.45 3.45 0 0 0 1.316-1.4q.493-.904.493-2.089 0-1.909-.988-2.913-.988-1.02-2.584-1.02-.898 0-1.575.347a3 3 0 0 0-.415.262l-.199.166a3.4 3.4 0 0 0-.64.82V9.242h-1.712v11.553h1.729l-.017-5.134zm.53-1.138q.206.29.48.5l.155.11.053.034q.51.296 1.119.297 1.07 0 1.645-.675.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.435 0-.835.16a2 2 0 0 0-.284.136 2 2 0 0 0-.363.254 2.2 2.2 0 0 0-.46.569l-.082.162a2.6 2.6 0 0 0-.213 1.072v.115q0 .707.296 1.267l.135.211zm.964-.818a1.1 1.1 0 0 0 .367.385.94.94 0 0 0 .476.118c.423 0 .59-.117.687-.23.159-.194.28-.478.28-.95 0-.53-.133-.8-.266-.952l-.021-.025c-.078-.094-.231-.221-.68-.221a1 1 0 0 0-.503.135l-.012.007a.86.86 0 0 0-.335.343c-.073.133-.132.324-.132.614v.115a1.4 1.4 0 0 0 .14.66zm15.7-6.222q.347-.346.346-.856a1.05 1.05 0 0 0-.345-.79 1.18 1.18 0 0 0-.84-.329q-.51 0-.855.33a1.05 1.05 0 0 0-.346.79q0 .51.346.855.345.346.856.346.51 0 .839-.346zm4.337 9.314.033-1.332q.191.403.59.747l.098.081a4 4 0 0 0 .316.224l.223.122a3.2 3.2 0 0 0 1.44.322 3.8 3.8 0 0 0 1.875-.477 3.5 3.5 0 0 0 1.382-1.366q.527-.89.526-2.09 0-1.184-.444-2.073a3.24 3.24 0 0 0-1.283-1.399q-.823-.51-1.942-.51a3.5 3.5 0 0 0-1.527.344l-.086.043-.165.09a3 3 0 0 0-.33.214q-.432.315-.656.707a2 2 0 0 0-.099.198l.082-1.283V4.701h-1.744v12.095zm.473-2.509a2.5 2.5 0 0 0 .566.7q.117.098.245.18l.144.08a2.1 2.1 0 0 0 .975.232q1.07 0 1.645-.675.576-.69.576-1.778 0-1.102-.576-1.777-.56-.691-1.645-.692a2.2 2.2 0 0 0-1.015.235q-.22.113-.415.282l-.15.142a2.1 2.1 0 0 0-.42.594q-.223.479-.223 1.1v.115q0 .705.293 1.26zm2.616-.293c.157-.191.28-.479.28-.967 0-.51-.13-.79-.276-.961l-.021-.026c-.082-.1-.232-.225-.67-.225a.87.87 0 0 0-.681.279l-.012.011c-.154.155-.274.38-.274.807v.115c0 .285.057.499.144.669a1.1 1.1 0 0 0 .367.405c.137.082.28.123.455.123.423 0 .59-.118.686-.23zm8.266-3.013q.345-.13.724-.14l.069-.002q.493 0 .642.099l.247-1.794q-.196-.099-.717-.099a2.3 2.3 0 0 0-.545.063 2 2 0 0 0-.411.148 2.2 2.2 0 0 0-.4.249 2.5 2.5 0 0 0-.485.499 2.7 2.7 0 0 0-.32.581l-.05.137v-1.48h-1.778v7.553h1.777v-3.884q0-.546.159-.943a1.5 1.5 0 0 1 .466-.636 2.5 2.5 0 0 1 .399-.253 2 2 0 0 1 .224-.099zm9.784 2.656.05-.922q0-1.743-.856-2.698-.838-.97-2.584-.97-1.119-.001-2.007.493a3.46 3.46 0 0 0-1.4 1.382q-.493.906-.493 2.106 0 1.07.428 1.975.428.89 1.332 1.432.906.526 2.255.526.973 0 1.668-.185l.044-.012.135-.04q.613-.184.984-.421l-.542-1.267q-.3.162-.642.274l-.297.087q-.51.131-1.3.131-.954 0-1.497-.444a1.6 1.6 0 0 1-.192-.193q-.366-.44-.512-1.234l-.004-.021zm-5.427-1.256-.003.022h3.752v-.138q-.011-.727-.288-1.118a1 1 0 0 0-.156-.176q-.46-.428-1.316-.428-.986 0-1.494.604-.379.45-.494 1.234zm-27.053 2.77V4.7h-1.86v12.095h5.333V15.15zm7.103-5.908v7.553h-1.843V9.242h1.843z'/%3E %3Cpath fill='%23fff' d='m19.63 11.151-.757-1.71-.345 1.71-1.12 5.644h-1.827L18.083 4.7h.197l3.325 6.533.988 2.19.988-2.19L26.839 4.7h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.93 5.644h-.098l-2.913-5.644zm14.836 5.81q-1.02 0-1.893-.478a3.8 3.8 0 0 1-1.381-1.382q-.51-.906-.51-2.106 0-1.185.444-2.074a3.36 3.36 0 0 1 1.3-1.382q.839-.494 1.974-.494a3.3 3.3 0 0 1 1.234.231 3.3 3.3 0 0 1 .97.575q.396.33.527.659l.033-1.267h1.694v7.553H37.18l-.033-1.332q-.279.593-1.02 1.053a3.17 3.17 0 0 1-1.662.444zm.296-1.482q.938 0 1.58-.642.642-.66.642-1.711v-.115q0-.708-.296-1.267a2.2 2.2 0 0 0-.807-.872 2.1 2.1 0 0 0-1.119-.313q-1.053 0-1.629.692-.575.675-.575 1.76 0 1.103.559 1.795.577.675 1.645.675zm6.521-6.237h1.711v1.4q.906-1.597 2.83-1.597 1.596 0 2.584 1.02.988 1.005.988 2.914 0 1.185-.493 2.09a3.46 3.46 0 0 1-1.316 1.399 3.5 3.5 0 0 1-1.844.493q-.954 0-1.662-.329a2.67 2.67 0 0 1-1.086-.97l.017 5.134h-1.728zm4.048 6.22q1.07 0 1.645-.674.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.592 0-1.12.296-.51.28-.822.823-.296.527-.296 1.234v.115q0 .708.296 1.267.313.543.823.855.51.296 1.119.297z'/%3E %3Cpath fill='%23e1e3e9' d='M51.325 4.7h1.86v10.45h3.473v1.646h-5.333zm7.12 4.542h1.843v7.553h-1.843zm.905-1.415a1.16 1.16 0 0 1-.856-.346 1.17 1.17 0 0 1-.346-.856 1.05 1.05 0 0 1 .346-.79q.346-.329.856-.329.494 0 .839.33a1.05 1.05 0 0 1 .345.79 1.16 1.16 0 0 1-.345.855q-.33.346-.84.346zm7.875 9.133a3.17 3.17 0 0 1-1.662-.444q-.723-.46-1.004-1.053l-.033 1.332h-1.71V4.701h1.743v4.657l-.082 1.283q.279-.658 1.086-1.119a3.5 3.5 0 0 1 1.778-.477q1.119 0 1.942.51a3.24 3.24 0 0 1 1.283 1.4q.445.888.444 2.072 0 1.201-.526 2.09a3.5 3.5 0 0 1-1.382 1.366 3.8 3.8 0 0 1-1.876.477zm-.296-1.481q1.069 0 1.645-.675.577-.69.577-1.778 0-1.102-.577-1.776-.56-.691-1.645-.692a2.12 2.12 0 0 0-1.58.659q-.642.641-.642 1.694v.115q0 .71.296 1.267a2.4 2.4 0 0 0 .807.872 2.1 2.1 0 0 0 1.119.313zm5.927-6.237h1.777v1.481q.263-.757.856-1.217a2.14 2.14 0 0 1 1.349-.46q.527 0 .724.098l-.247 1.794q-.149-.099-.642-.099-.774 0-1.416.494-.626.493-.626 1.58v3.883h-1.777V9.242zm9.534 7.718q-1.35 0-2.255-.526-.904-.543-1.332-1.432a4.6 4.6 0 0 1-.428-1.975q0-1.2.493-2.106a3.46 3.46 0 0 1 1.4-1.382q.889-.495 2.007-.494 1.744 0 2.584.97.855.956.856 2.7 0 .444-.05.92h-5.43q.18 1.005.708 1.45.542.443 1.497.443.79 0 1.3-.131a4 4 0 0 0 .938-.362l.542 1.267q-.411.263-1.119.46-.708.198-1.711.197zm1.596-4.558q.016-1.02-.444-1.432-.46-.428-1.316-.428-1.728 0-1.991 1.86z'/%3E %3Cpath d='M5.074 15.948a.484.657 0 0 0-.486.659v1.84a.484.657 0 0 0 .486.659h4.101a.484.657 0 0 0 .486-.659v-1.84a.484.657 0 0 0-.486-.659zm3.56 1.16H5.617v.838h3.017z' style='fill:%23fff;fill-rule:evenodd;stroke-width:1.03600001'/%3E %3Cg style='stroke-width:1.12603545'%3E %3Cpath d='M-9.408-1.416c-3.833-.025-7.056 2.912-7.08 6.615-.02 3.08 1.653 4.832 3.107 6.268.903.892 1.721 1.74 2.32 2.902l-.525-.004c-.543-.003-.992.304-1.24.639a1.87 1.87 0 0 0-.362 1.121l-.011 1.877c-.003.402.104.787.347 1.125.244.338.688.653 1.23.656l4.142.028c.542.003.99-.306 1.238-.641a1.87 1.87 0 0 0 .363-1.121l.012-1.875a1.87 1.87 0 0 0-.348-1.127c-.243-.338-.688-.653-1.23-.656l-.518-.004c.597-1.145 1.425-1.983 2.348-2.87 1.473-1.414 3.18-3.149 3.2-6.226-.016-3.59-2.923-6.684-6.993-6.707m-.006 1.1v.002c3.274.02 5.92 2.532 5.9 5.6-.017 2.706-1.39 4.026-2.863 5.44-1.034.994-2.118 2.033-2.814 3.633-.018.041-.052.055-.075.065q-.013.004-.02.01a.34.34 0 0 1-.226.084.34.34 0 0 1-.224-.086l-.092-.077c-.699-1.615-1.768-2.669-2.781-3.67-1.454-1.435-2.797-2.762-2.78-5.478.02-3.067 2.7-5.545 5.975-5.523m-.02 2.826c-1.62-.01-2.944 1.315-2.955 2.96-.01 1.646 1.295 2.988 2.916 2.999h.002c1.621.01 2.943-1.316 2.953-2.961.011-1.646-1.294-2.988-2.916-2.998m-.005 1.1c1.017.006 1.829.83 1.822 1.89s-.83 1.874-1.848 1.867c-1.018-.006-1.829-.83-1.822-1.89s.83-1.874 1.848-1.868m-2.155 11.857 4.14.025c.271.002.49.305.487.676l-.013 1.875c-.003.37-.224.67-.495.668l-4.14-.025c-.27-.002-.487-.306-.485-.676l.012-1.875c.003-.37.224-.67.494-.668' style='color:%23000;font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:%23000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;clip-rule:evenodd;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:%23000;solid-opacity:1;vector-effect:none;fill:%23000;fill-opacity:.4;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto' transform='translate(15.553 2.85)scale(.88807)'/%3E %3Cpath d='M-9.415-.316C-12.69-.338-15.37 2.14-15.39 5.207c-.017 2.716 1.326 4.041 2.78 5.477 1.013 1 2.081 2.055 2.78 3.67l.092.076a.34.34 0 0 0 .225.086.34.34 0 0 0 .227-.083l.019-.01c.022-.009.057-.024.074-.064.697-1.6 1.78-2.64 2.814-3.634 1.473-1.414 2.847-2.733 2.864-5.44.02-3.067-2.627-5.58-5.901-5.601m-.057 8.784c1.621.011 2.944-1.315 2.955-2.96.01-1.646-1.295-2.988-2.916-2.999-1.622-.01-2.945 1.315-2.955 2.96s1.295 2.989 2.916 3' style='clip-rule:evenodd;fill:%23e1e3e9;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E %3Cpath d='M-11.594 15.465c-.27-.002-.492.297-.494.668l-.012 1.876c-.003.371.214.673.485.675l4.14.027c.271.002.492-.298.495-.668l.012-1.877c.003-.37-.215-.672-.485-.674z' style='clip-rule:evenodd;fill:%23fff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E %3C/g%3E %3C/svg%3E")}}@media(forced-colors:active) and (prefers-color-scheme:light){a.maplibregl-ctrl-logo{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='23' fill='none'%3E %3Cpath fill='%23000' fill-opacity='.4' fill-rule='evenodd' d='M17.408 16.796h-1.827l2.501-12.095h.198l3.324 6.533.988 2.19.988-2.19 3.258-6.533h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.929 5.644h-.098l-2.914-5.644-.757-1.71-.345 1.71zm1.958-3.42-.726 3.663a1.255 1.255 0 0 1-1.232 1.011h-1.827a1.255 1.255 0 0 1-1.229-1.509l2.501-12.095a1.255 1.255 0 0 1 1.23-1.001h.197a1.25 1.25 0 0 1 1.12.685l3.19 6.273 3.125-6.263a1.25 1.25 0 0 1 1.123-.695h.181a1.255 1.255 0 0 1 1.227.991l1.443 6.71a5 5 0 0 1 .314-.787l.009-.016a4.6 4.6 0 0 1 1.777-1.887c.782-.46 1.668-.667 2.611-.667a4.6 4.6 0 0 1 1.7.32l.306.134c.21-.16.474-.256.759-.256h1.694a1.255 1.255 0 0 1 1.212.925 1.255 1.255 0 0 1 1.212-.925h1.711c.284 0 .545.094.755.252.613-.3 1.312-.45 2.075-.45 1.356 0 2.557.445 3.482 1.4q.47.48.763 1.064V4.701a1.255 1.255 0 0 1 1.255-1.255h1.86A1.255 1.255 0 0 1 54.44 4.7v9.194h2.217c.19 0 .37.043.532.118v-4.77c0-.356.147-.678.385-.906a2.42 2.42 0 0 1-.682-1.71c0-.665.267-1.253.735-1.7a2.45 2.45 0 0 1 1.722-.674 2.43 2.43 0 0 1 1.705.675q.318.302.504.683V4.7a1.255 1.255 0 0 1 1.255-1.255h1.744A1.255 1.255 0 0 1 65.812 4.7v3.335a4.8 4.8 0 0 1 1.526-.246c.938 0 1.817.214 2.59.69a4.47 4.47 0 0 1 1.67 1.743v-.98a1.255 1.255 0 0 1 1.256-1.256h1.777c.233 0 .451.064.639.174a3.4 3.4 0 0 1 1.567-.372c.346 0 .861.02 1.285.232a1.25 1.25 0 0 1 .689 1.004 4.7 4.7 0 0 1 .853-.588c.795-.44 1.675-.647 2.61-.647 1.385 0 2.65.39 3.525 1.396.836.938 1.168 2.173 1.168 3.528q-.001.515-.056 1.051a1.255 1.255 0 0 1-.947 1.09l.408.952a1.255 1.255 0 0 1-.477 1.552c-.418.268-.92.463-1.458.612-.613.171-1.304.244-2.049.244-1.06 0-2.043-.207-2.886-.698l-.015-.008c-.798-.48-1.419-1.135-1.818-1.963l-.004-.008a5.8 5.8 0 0 1-.548-2.512q0-.429.053-.843a1.3 1.3 0 0 1-.333-.086l-.166-.004c-.223 0-.426.062-.643.228-.03.024-.142.139-.142.59v3.883a1.255 1.255 0 0 1-1.256 1.256h-1.777a1.255 1.255 0 0 1-1.256-1.256V15.69l-.032.057a4.8 4.8 0 0 1-1.86 1.833 5.04 5.04 0 0 1-2.484.634 4.5 4.5 0 0 1-1.935-.424 1.25 1.25 0 0 1-.764.258h-1.71a1.255 1.255 0 0 1-1.256-1.255V7.687a2.4 2.4 0 0 1-.428.625c.253.23.412.561.412.93v7.553a1.255 1.255 0 0 1-1.256 1.255h-1.843a1.25 1.25 0 0 1-.894-.373c-.228.23-.544.373-.894.373H51.32a1.255 1.255 0 0 1-1.256-1.255v-1.251l-.061.117a4.7 4.7 0 0 1-1.782 1.884 4.77 4.77 0 0 1-2.485.67 5.6 5.6 0 0 1-1.485-.188l.009 2.764a1.255 1.255 0 0 1-1.255 1.259h-1.729a1.255 1.255 0 0 1-1.255-1.255v-3.537a1.255 1.255 0 0 1-1.167.793h-1.679a1.25 1.25 0 0 1-.77-.263 4.5 4.5 0 0 1-1.945.429c-.885 0-1.724-.21-2.495-.632l-.017-.01a5 5 0 0 1-1.081-.836 1.255 1.255 0 0 1-1.254 1.312h-1.81a1.255 1.255 0 0 1-1.228-.99l-.782-3.625-2.044 3.939a1.25 1.25 0 0 1-1.115.676h-.098a1.25 1.25 0 0 1-1.116-.68l-2.061-3.994zM35.92 16.63l.207-.114.223-.15q.493-.356.735-.785l.061-.118.033 1.332h1.678V9.242h-1.694l-.033 1.267q-.133-.329-.526-.658l-.032-.028a3.2 3.2 0 0 0-.668-.428l-.27-.12a3.3 3.3 0 0 0-1.235-.23q-1.136-.001-1.974.493a3.36 3.36 0 0 0-1.3 1.382q-.445.89-.444 2.074 0 1.2.51 2.107a3.8 3.8 0 0 0 1.382 1.381 3.9 3.9 0 0 0 1.893.477q.795 0 1.455-.33zm-2.789-5.38q-.576.675-.575 1.762 0 1.102.559 1.794.576.675 1.645.675a2.25 2.25 0 0 0 .934-.19 2.2 2.2 0 0 0 .468-.29l.178-.161a2.2 2.2 0 0 0 .397-.561q.244-.5.244-1.15v-.115q0-.708-.296-1.267l-.043-.077a2.2 2.2 0 0 0-.633-.709l-.13-.086-.047-.028a2.1 2.1 0 0 0-1.073-.285q-1.052 0-1.629.692zm2.316 2.706c.163-.17.28-.407.28-.83v-.114c0-.292-.06-.508-.15-.68a.96.96 0 0 0-.353-.389.85.85 0 0 0-.464-.127c-.4 0-.56.114-.664.239l-.01.012c-.148.174-.275.45-.275.945 0 .506.122.801.27.99.097.11.266.224.68.224.303 0 .504-.09.687-.269zm7.545 1.705a2.6 2.6 0 0 0 .331.423q.319.33.755.548l.173.074q.65.255 1.49.255 1.02 0 1.844-.493a3.45 3.45 0 0 0 1.316-1.4q.493-.904.493-2.089 0-1.909-.988-2.913-.988-1.02-2.584-1.02-.898 0-1.575.347a3 3 0 0 0-.415.262l-.199.166a3.4 3.4 0 0 0-.64.82V9.242h-1.712v11.553h1.729l-.017-5.134zm.53-1.138q.206.29.48.5l.155.11.053.034q.51.296 1.119.297 1.07 0 1.645-.675.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.435 0-.835.16a2 2 0 0 0-.284.136 2 2 0 0 0-.363.254 2.2 2.2 0 0 0-.46.569l-.082.162a2.6 2.6 0 0 0-.213 1.072v.115q0 .707.296 1.267l.135.211zm.964-.818a1.1 1.1 0 0 0 .367.385.94.94 0 0 0 .476.118c.423 0 .59-.117.687-.23.159-.194.28-.478.28-.95 0-.53-.133-.8-.266-.952l-.021-.025c-.078-.094-.231-.221-.68-.221a1 1 0 0 0-.503.135l-.012.007a.86.86 0 0 0-.335.343c-.073.133-.132.324-.132.614v.115a1.4 1.4 0 0 0 .14.66zm15.7-6.222q.347-.346.346-.856a1.05 1.05 0 0 0-.345-.79 1.18 1.18 0 0 0-.84-.329q-.51 0-.855.33a1.05 1.05 0 0 0-.346.79q0 .51.346.855.345.346.856.346.51 0 .839-.346zm4.337 9.314.033-1.332q.191.403.59.747l.098.081a4 4 0 0 0 .316.224l.223.122a3.2 3.2 0 0 0 1.44.322 3.8 3.8 0 0 0 1.875-.477 3.5 3.5 0 0 0 1.382-1.366q.527-.89.526-2.09 0-1.184-.444-2.073a3.24 3.24 0 0 0-1.283-1.399q-.823-.51-1.942-.51a3.5 3.5 0 0 0-1.527.344l-.086.043-.165.09a3 3 0 0 0-.33.214q-.432.315-.656.707a2 2 0 0 0-.099.198l.082-1.283V4.701h-1.744v12.095zm.473-2.509a2.5 2.5 0 0 0 .566.7q.117.098.245.18l.144.08a2.1 2.1 0 0 0 .975.232q1.07 0 1.645-.675.576-.69.576-1.778 0-1.102-.576-1.777-.56-.691-1.645-.692a2.2 2.2 0 0 0-1.015.235q-.22.113-.415.282l-.15.142a2.1 2.1 0 0 0-.42.594q-.223.479-.223 1.1v.115q0 .705.293 1.26zm2.616-.293c.157-.191.28-.479.28-.967 0-.51-.13-.79-.276-.961l-.021-.026c-.082-.1-.232-.225-.67-.225a.87.87 0 0 0-.681.279l-.012.011c-.154.155-.274.38-.274.807v.115c0 .285.057.499.144.669a1.1 1.1 0 0 0 .367.405c.137.082.28.123.455.123.423 0 .59-.118.686-.23zm8.266-3.013q.345-.13.724-.14l.069-.002q.493 0 .642.099l.247-1.794q-.196-.099-.717-.099a2.3 2.3 0 0 0-.545.063 2 2 0 0 0-.411.148 2.2 2.2 0 0 0-.4.249 2.5 2.5 0 0 0-.485.499 2.7 2.7 0 0 0-.32.581l-.05.137v-1.48h-1.778v7.553h1.777v-3.884q0-.546.159-.943a1.5 1.5 0 0 1 .466-.636 2.5 2.5 0 0 1 .399-.253 2 2 0 0 1 .224-.099zm9.784 2.656.05-.922q0-1.743-.856-2.698-.838-.97-2.584-.97-1.119-.001-2.007.493a3.46 3.46 0 0 0-1.4 1.382q-.493.906-.493 2.106 0 1.07.428 1.975.428.89 1.332 1.432.906.526 2.255.526.973 0 1.668-.185l.044-.012.135-.04q.613-.184.984-.421l-.542-1.267q-.3.162-.642.274l-.297.087q-.51.131-1.3.131-.954 0-1.497-.444a1.6 1.6 0 0 1-.192-.193q-.366-.44-.512-1.234l-.004-.021zm-5.427-1.256-.003.022h3.752v-.138q-.011-.727-.288-1.118a1 1 0 0 0-.156-.176q-.46-.428-1.316-.428-.986 0-1.494.604-.379.45-.494 1.234zm-27.053 2.77V4.7h-1.86v12.095h5.333V15.15zm7.103-5.908v7.553h-1.843V9.242h1.843z'/%3E %3Cpath fill='%23fff' d='m19.63 11.151-.757-1.71-.345 1.71-1.12 5.644h-1.827L18.083 4.7h.197l3.325 6.533.988 2.19.988-2.19L26.839 4.7h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.93 5.644h-.098l-2.913-5.644zm14.836 5.81q-1.02 0-1.893-.478a3.8 3.8 0 0 1-1.381-1.382q-.51-.906-.51-2.106 0-1.185.444-2.074a3.36 3.36 0 0 1 1.3-1.382q.839-.494 1.974-.494a3.3 3.3 0 0 1 1.234.231 3.3 3.3 0 0 1 .97.575q.396.33.527.659l.033-1.267h1.694v7.553H37.18l-.033-1.332q-.279.593-1.02 1.053a3.17 3.17 0 0 1-1.662.444zm.296-1.482q.938 0 1.58-.642.642-.66.642-1.711v-.115q0-.708-.296-1.267a2.2 2.2 0 0 0-.807-.872 2.1 2.1 0 0 0-1.119-.313q-1.053 0-1.629.692-.575.675-.575 1.76 0 1.103.559 1.795.577.675 1.645.675zm6.521-6.237h1.711v1.4q.906-1.597 2.83-1.597 1.596 0 2.584 1.02.988 1.005.988 2.914 0 1.185-.493 2.09a3.46 3.46 0 0 1-1.316 1.399 3.5 3.5 0 0 1-1.844.493q-.954 0-1.662-.329a2.67 2.67 0 0 1-1.086-.97l.017 5.134h-1.728zm4.048 6.22q1.07 0 1.645-.674.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.592 0-1.12.296-.51.28-.822.823-.296.527-.296 1.234v.115q0 .708.296 1.267.313.543.823.855.51.296 1.119.297z'/%3E %3Cpath fill='%23e1e3e9' d='M51.325 4.7h1.86v10.45h3.473v1.646h-5.333zm7.12 4.542h1.843v7.553h-1.843zm.905-1.415a1.16 1.16 0 0 1-.856-.346 1.17 1.17 0 0 1-.346-.856 1.05 1.05 0 0 1 .346-.79q.346-.329.856-.329.494 0 .839.33a1.05 1.05 0 0 1 .345.79 1.16 1.16 0 0 1-.345.855q-.33.346-.84.346zm7.875 9.133a3.17 3.17 0 0 1-1.662-.444q-.723-.46-1.004-1.053l-.033 1.332h-1.71V4.701h1.743v4.657l-.082 1.283q.279-.658 1.086-1.119a3.5 3.5 0 0 1 1.778-.477q1.119 0 1.942.51a3.24 3.24 0 0 1 1.283 1.4q.445.888.444 2.072 0 1.201-.526 2.09a3.5 3.5 0 0 1-1.382 1.366 3.8 3.8 0 0 1-1.876.477zm-.296-1.481q1.069 0 1.645-.675.577-.69.577-1.778 0-1.102-.577-1.776-.56-.691-1.645-.692a2.12 2.12 0 0 0-1.58.659q-.642.641-.642 1.694v.115q0 .71.296 1.267a2.4 2.4 0 0 0 .807.872 2.1 2.1 0 0 0 1.119.313zm5.927-6.237h1.777v1.481q.263-.757.856-1.217a2.14 2.14 0 0 1 1.349-.46q.527 0 .724.098l-.247 1.794q-.149-.099-.642-.099-.774 0-1.416.494-.626.493-.626 1.58v3.883h-1.777V9.242zm9.534 7.718q-1.35 0-2.255-.526-.904-.543-1.332-1.432a4.6 4.6 0 0 1-.428-1.975q0-1.2.493-2.106a3.46 3.46 0 0 1 1.4-1.382q.889-.495 2.007-.494 1.744 0 2.584.97.855.956.856 2.7 0 .444-.05.92h-5.43q.18 1.005.708 1.45.542.443 1.497.443.79 0 1.3-.131a4 4 0 0 0 .938-.362l.542 1.267q-.411.263-1.119.46-.708.198-1.711.197zm1.596-4.558q.016-1.02-.444-1.432-.46-.428-1.316-.428-1.728 0-1.991 1.86z'/%3E %3Cpath d='M5.074 15.948a.484.657 0 0 0-.486.659v1.84a.484.657 0 0 0 .486.659h4.101a.484.657 0 0 0 .486-.659v-1.84a.484.657 0 0 0-.486-.659zm3.56 1.16H5.617v.838h3.017z' style='fill:%23fff;fill-rule:evenodd;stroke-width:1.03600001'/%3E %3Cg style='stroke-width:1.12603545'%3E %3Cpath d='M-9.408-1.416c-3.833-.025-7.056 2.912-7.08 6.615-.02 3.08 1.653 4.832 3.107 6.268.903.892 1.721 1.74 2.32 2.902l-.525-.004c-.543-.003-.992.304-1.24.639a1.87 1.87 0 0 0-.362 1.121l-.011 1.877c-.003.402.104.787.347 1.125.244.338.688.653 1.23.656l4.142.028c.542.003.99-.306 1.238-.641a1.87 1.87 0 0 0 .363-1.121l.012-1.875a1.87 1.87 0 0 0-.348-1.127c-.243-.338-.688-.653-1.23-.656l-.518-.004c.597-1.145 1.425-1.983 2.348-2.87 1.473-1.414 3.18-3.149 3.2-6.226-.016-3.59-2.923-6.684-6.993-6.707m-.006 1.1v.002c3.274.02 5.92 2.532 5.9 5.6-.017 2.706-1.39 4.026-2.863 5.44-1.034.994-2.118 2.033-2.814 3.633-.018.041-.052.055-.075.065q-.013.004-.02.01a.34.34 0 0 1-.226.084.34.34 0 0 1-.224-.086l-.092-.077c-.699-1.615-1.768-2.669-2.781-3.67-1.454-1.435-2.797-2.762-2.78-5.478.02-3.067 2.7-5.545 5.975-5.523m-.02 2.826c-1.62-.01-2.944 1.315-2.955 2.96-.01 1.646 1.295 2.988 2.916 2.999h.002c1.621.01 2.943-1.316 2.953-2.961.011-1.646-1.294-2.988-2.916-2.998m-.005 1.1c1.017.006 1.829.83 1.822 1.89s-.83 1.874-1.848 1.867c-1.018-.006-1.829-.83-1.822-1.89s.83-1.874 1.848-1.868m-2.155 11.857 4.14.025c.271.002.49.305.487.676l-.013 1.875c-.003.37-.224.67-.495.668l-4.14-.025c-.27-.002-.487-.306-.485-.676l.012-1.875c.003-.37.224-.67.494-.668' style='color:%23000;font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:%23000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;clip-rule:evenodd;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:%23000;solid-opacity:1;vector-effect:none;fill:%23000;fill-opacity:.4;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto' transform='translate(15.553 2.85)scale(.88807)'/%3E %3Cpath d='M-9.415-.316C-12.69-.338-15.37 2.14-15.39 5.207c-.017 2.716 1.326 4.041 2.78 5.477 1.013 1 2.081 2.055 2.78 3.67l.092.076a.34.34 0 0 0 .225.086.34.34 0 0 0 .227-.083l.019-.01c.022-.009.057-.024.074-.064.697-1.6 1.78-2.64 2.814-3.634 1.473-1.414 2.847-2.733 2.864-5.44.02-3.067-2.627-5.58-5.901-5.601m-.057 8.784c1.621.011 2.944-1.315 2.955-2.96.01-1.646-1.295-2.988-2.916-2.999-1.622-.01-2.945 1.315-2.955 2.96s1.295 2.989 2.916 3' style='clip-rule:evenodd;fill:%23e1e3e9;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E %3Cpath d='M-11.594 15.465c-.27-.002-.492.297-.494.668l-.012 1.876c-.003.371.214.673.485.675l4.14.027c.271.002.492-.298.495-.668l.012-1.877c.003-.37-.215-.672-.485-.674z' style='clip-rule:evenodd;fill:%23fff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E %3C/g%3E %3C/svg%3E")}}.maplibregl-ctrl.maplibregl-ctrl-attrib{padding:0 5px;background-color:hsla(0,0%,100%,.5);margin:0}@media screen{.maplibregl-ctrl-attrib.maplibregl-compact{min-height:20px;padding:2px 24px 2px 0;margin:10px;position:relative;background-color:#fff;color:#000;border-radius:12px;box-sizing:content-box}.maplibregl-ctrl-attrib.maplibregl-compact-show{padding:2px 28px 2px 8px;visibility:visible}.maplibregl-ctrl-bottom-left>.maplibregl-ctrl-attrib.maplibregl-compact-show,.maplibregl-ctrl-top-left>.maplibregl-ctrl-attrib.maplibregl-compact-show{padding:2px 8px 2px 28px;border-radius:12px}.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner{display:none}.maplibregl-ctrl-attrib-button{display:none;cursor:pointer;position:absolute;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill-rule='evenodd' viewBox='0 0 20 20'%3E %3Cpath d='M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m5-3a1 1 0 1 0 2 0 1 1 0 1 0-2 0m0 3a1 1 0 1 1 2 0v3a1 1 0 1 1-2 0'/%3E %3C/svg%3E");background-color:hsla(0,0%,100%,.5);width:24px;height:24px;box-sizing:border-box;border-radius:12px;outline:none;top:0;right:0;border:0}.maplibregl-ctrl-attrib summary.maplibregl-ctrl-attrib-button{-webkit-appearance:none;-moz-appearance:none;appearance:none;list-style:none}.maplibregl-ctrl-attrib summary.maplibregl-ctrl-attrib-button::-webkit-details-marker{display:none}.maplibregl-ctrl-bottom-left .maplibregl-ctrl-attrib-button,.maplibregl-ctrl-top-left .maplibregl-ctrl-attrib-button{left:0}.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button,.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-inner{display:block}.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button{background-color:rgba(0,0,0,.05)}.maplibregl-ctrl-bottom-right>.maplibregl-ctrl-attrib.maplibregl-compact:after{bottom:0;right:0}.maplibregl-ctrl-top-right>.maplibregl-ctrl-attrib.maplibregl-compact:after{top:0;right:0}.maplibregl-ctrl-top-left>.maplibregl-ctrl-attrib.maplibregl-compact:after{top:0;left:0}.maplibregl-ctrl-bottom-left>.maplibregl-ctrl-attrib.maplibregl-compact:after{bottom:0;left:0}}@media screen and (forced-colors:active){.maplibregl-ctrl-attrib.maplibregl-compact:after{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill-rule='evenodd' viewBox='0 0 20 20' fill='%23fff'%3E %3Cpath d='M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m5-3a1 1 0 1 0 2 0 1 1 0 1 0-2 0m0 3a1 1 0 1 1 2 0v3a1 1 0 1 1-2 0'/%3E %3C/svg%3E")}}@media screen and (forced-colors:active) and (prefers-color-scheme:light){.maplibregl-ctrl-attrib.maplibregl-compact:after{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill-rule='evenodd' viewBox='0 0 20 20'%3E %3Cpath d='M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m5-3a1 1 0 1 0 2 0 1 1 0 1 0-2 0m0 3a1 1 0 1 1 2 0v3a1 1 0 1 1-2 0'/%3E %3C/svg%3E")}}.maplibregl-ctrl-attrib a{color:rgba(0,0,0,.75);text-decoration:none}.maplibregl-ctrl-attrib a:hover{color:inherit;text-decoration:underline}.maplibregl-attrib-empty{display:none}.maplibregl-ctrl-scale{background-color:hsla(0,0%,100%,.75);font-size:10px;white-space:nowrap;border-color:#333;border-style:none solid solid;border-width:medium 2px 2px;padding:0 5px;color:#333;box-sizing:border-box}.maplibregl-popup{position:absolute;top:0;left:0;display:flex;will-change:transform;pointer-events:none}.maplibregl-popup-anchor-top,.maplibregl-popup-anchor-top-left,.maplibregl-popup-anchor-top-right{flex-direction:column}.maplibregl-popup-anchor-bottom,.maplibregl-popup-anchor-bottom-left,.maplibregl-popup-anchor-bottom-right{flex-direction:column-reverse}.maplibregl-popup-anchor-left{flex-direction:row}.maplibregl-popup-anchor-right,[dir=rtl] .maplibregl-popup-anchor-left{flex-direction:row-reverse}.maplibregl-popup-tip{width:0;height:0;border:10px solid transparent;z-index:1}.maplibregl-popup-anchor-top .maplibregl-popup-tip{align-self:center;border-top:none;border-bottom-color:#fff}.maplibregl-popup-anchor-top-left .maplibregl-popup-tip{align-self:flex-start;border-top:none;border-left:none;border-bottom-color:#fff}.maplibregl-popup-anchor-top-right .maplibregl-popup-tip{align-self:flex-end;border-top:none;border-right:none;border-bottom-color:#fff}.maplibregl-popup-anchor-bottom .maplibregl-popup-tip{align-self:center;border-bottom:none;border-top-color:#fff}.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip{align-self:flex-start;border-bottom:none;border-left:none;border-top-color:#fff}.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip{align-self:flex-end;border-bottom:none;border-right:none;border-top-color:#fff}.maplibregl-popup-anchor-left .maplibregl-popup-tip{align-self:center;border-left:none;border-right-color:#fff}.maplibregl-popup-anchor-right .maplibregl-popup-tip{align-self:center;border-right:none;border-left-color:#fff}[dir=rtl] .maplibregl-popup-anchor-right{flex-direction:row}[dir=rtl] .maplibregl-popup-anchor-top-left .maplibregl-popup-tip{align-self:flex-end}[dir=rtl] .maplibregl-popup-anchor-top-right .maplibregl-popup-tip{align-self:flex-start}[dir=rtl] .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip{align-self:flex-end}[dir=rtl] .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip{align-self:flex-start}.maplibregl-popup-close-button{position:absolute;right:0;top:0;border:0;border-radius:0 3px 0 0;cursor:pointer;background-color:transparent}.maplibregl-popup-close-button:hover{background-color:rgba(0,0,0,.05)}.maplibregl-popup-content{position:relative;background:#fff;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.1);padding:15px 10px;pointer-events:auto}.maplibregl-popup-anchor-top-left .maplibregl-popup-content{border-top-left-radius:0}.maplibregl-popup-anchor-top-right .maplibregl-popup-content{border-top-right-radius:0}.maplibregl-popup-anchor-bottom-left .maplibregl-popup-content{border-bottom-left-radius:0}.maplibregl-popup-anchor-bottom-right .maplibregl-popup-content{border-bottom-right-radius:0}.maplibregl-popup-track-pointer{display:none}.maplibregl-popup-track-pointer *{pointer-events:none;-webkit-user-select:none;-moz-user-select:none;user-select:none}.maplibregl-map:hover .maplibregl-popup-track-pointer{display:flex}.maplibregl-map:active .maplibregl-popup-track-pointer{display:none}.maplibregl-marker{position:absolute;top:0;left:0;will-change:transform;transition:opacity .2s}.maplibregl-marker-draggable{cursor:grab}.maplibregl-user-location-dot,.maplibregl-user-location-dot:before{background-color:#1da1f2;width:15px;height:15px;border-radius:50%}.maplibregl-user-location-dot:before{content:"";position:absolute;animation:maplibregl-user-location-dot-pulse 2s infinite}.maplibregl-user-location-dot:after{border-radius:50%;border:2px solid #fff;content:"";height:19px;left:-2px;position:absolute;top:-2px;width:19px;box-sizing:border-box;box-shadow:0 0 3px rgba(0,0,0,.35)}@media(prefers-reduced-motion:reduce){.maplibregl-user-location-dot:before{animation:none}}@keyframes maplibregl-user-location-dot-pulse{0%{transform:scale(1);opacity:1}70%{transform:scale(3);opacity:0}to{transform:scale(1);opacity:0}}.maplibregl-user-location-dot-stale{background-color:#aaa}.maplibregl-user-location-dot-stale:after{display:none}.maplibregl-user-location-accuracy-circle{background-color:#1da1f233;width:1px;height:1px;border-radius:100%}.maplibregl-crosshair,.maplibregl-crosshair .maplibregl-interactive,.maplibregl-crosshair .maplibregl-interactive:active{cursor:crosshair}.maplibregl-boxzoom{position:absolute;top:0;left:0;width:0;height:0;background:#fff;border:2px dotted #202020;opacity:.5}.maplibregl-cooperative-gesture-screen{background:rgba(0,0,0,.4);position:absolute;inset:0;display:flex;justify-content:center;align-items:center;color:#fff;padding:1rem;font-size:1.4em;line-height:1.2;opacity:0;pointer-events:none;transition:opacity 1s 1s;z-index:99999}.maplibregl-cooperative-gesture-screen.maplibregl-show{opacity:1;transition:opacity .05s}.maplibregl-cooperative-gesture-screen .maplibregl-mobile-message{display:none}@media(hover:none),(pointer:coarse){.maplibregl-cooperative-gesture-screen .maplibregl-desktop-message{display:none}.maplibregl-cooperative-gesture-screen .maplibregl-mobile-message{display:block}}.maplibregl-pseudo-fullscreen{position:fixed!important;width:100%!important;height:100%!important;top:0!important;left:0!important;z-index:99999}`;
 
+// src/editor-parts.ts
+function helperOf(text3, name) {
+  const key = `editor.${name}_helper`;
+  const helper = text3(key);
+  return helper === key ? void 0 : helper;
+}
+function dropdown(name, values, text3) {
+  return {
+    name,
+    required: true,
+    selector: { select: { mode: "dropdown", options: values.map((value) => ({ value, label: text3(`editor.${name}_${value}`) })) } }
+  };
+}
+function layoutField(layouts, text3) {
+  return dropdown("layout", layouts, text3);
+}
+var editorHelperStyle = /* @__PURE__ */ (() => i`
+    .editor-helper {
+        margin: 8px 0 24px;
+        padding: 0 16px;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--secondary-text-color);
+    }
+`)();
+var TYPING_MS = 350;
+function typedOnly(after, before, texts) {
+  const a4 = after ?? {};
+  const b4 = before ?? {};
+  const changed = [.../* @__PURE__ */ new Set([...Object.keys(a4), ...Object.keys(b4)])].filter((key) => JSON.stringify(a4[key]) !== JSON.stringify(b4[key]));
+  return changed.length > 0 && changed.every((key) => texts.includes(key));
+}
+var Typing = class {
+  constructor(host, send) {
+    this.send = send;
+    host.addEventListener("focusout", () => {
+      if (this.pending !== void 0) this.now();
+    });
+  }
+  /** A change made: a typed one waits, any other goes now. */
+  changed(typed) {
+    window.clearTimeout(this.pending);
+    if (typed) this.pending = window.setTimeout(() => this.now(), TYPING_MS);
+    else this.now();
+  }
+  now() {
+    window.clearTimeout(this.pending);
+    this.pending = void 0;
+    this.send();
+  }
+};
+function editorTools(index, count, texts, move, remove) {
+  return b2`<button class="editor-act" title=${texts.up} ?disabled=${index === 0} @click=${() => move(-1)}>
+            <ha-icon icon="mdi:arrow-up"></ha-icon>
+        </button>
+        <button class="editor-act" title=${texts.down} ?disabled=${index === count - 1} @click=${() => move(1)}>
+            <ha-icon icon="mdi:arrow-down"></ha-icon>
+        </button>
+        <button class="editor-act" title=${texts.remove} @click=${remove}>
+            <ha-icon icon="mdi:delete-outline"></ha-icon>
+        </button>`;
+}
+function itemRow(item, nested) {
+  return b2`<div class="editor-item ${item.open ? "open" : ""}">
+            <button class="editor-pick" aria-expanded=${item.open ? "true" : "false"} @click=${item.toggle}>
+                <span class="editor-icon"><ha-icon icon=${item.icon}></ha-icon></span>
+                <span class="editor-text"><b>${item.title}</b>${item.sub ? b2`<small>${item.sub}</small>` : A}</span>
+                ${nested ? A : b2`<ha-icon class="editor-chevron" icon="mdi:chevron-right"></ha-icon>`}
+            </button>
+            ${item.tools}
+        </div>
+        ${item.open ? b2`<div class="editor-item-form">${item.form()}</div>` : A}`;
+}
+function editorList(items, texts, add, options = {}) {
+  const nested = options.nested ?? false;
+  return b2`<div class="editor-list ${nested ? "nested" : ""}">
+        <div class="editor-heading">${texts.heading}<span>${items.length}</span></div>
+        ${items.length ? items.map((item) => itemRow(item, nested)) : b2`<div class="editor-none">${texts.none}</div>`}
+        <button class="editor-add" aria-expanded=${options.adding === void 0 ? A : String(options.adding)} @click=${add}>
+            <ha-icon icon=${options.adding ? "mdi:close" : "mdi:plus"}></ha-icon>${texts.add}
+        </button>
+        ${options.after ?? A}
+    </div>`;
+}
+var editorListStyle = /* @__PURE__ */ (() => i`
+    .editor-list {
+        margin: 16px 0;
+        --editor-panel: var(--secondary-background-color);
+    }
+    .editor-list.nested {
+        margin: 12px 0 4px;
+        --editor-panel: var(--card-background-color);
+    }
+    .editor-heading {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+    .editor-heading span,
+    .editor-none {
+        color: var(--secondary-text-color);
+        font-weight: 400;
+    }
+    .editor-item {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        border-radius: 8px;
+    }
+    .editor-item.open {
+        background: var(--editor-panel);
+        border-radius: 8px 8px 0 0;
+    }
+    .editor-pick,
+    .editor-act,
+    .editor-add {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+    }
+    .editor-act:disabled {
+        cursor: default;
+        opacity: 0.35;
+    }
+    .editor-pick {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px;
+        text-align: left;
+        border-radius: 8px;
+    }
+    .editor-list.nested .editor-pick {
+        padding: 4px;
+    }
+    .editor-icon {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--editor-panel);
+        color: var(--state-icon-color);
+        --mdc-icon-size: 18px;
+        line-height: 0;
+    }
+    .editor-text {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .editor-text b {
+        font-weight: 500;
+    }
+    .editor-text b,
+    .editor-text small {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .editor-text small {
+        color: var(--secondary-text-color);
+        font-size: 12px;
+    }
+    .editor-chevron {
+        flex: none;
+        color: var(--secondary-text-color);
+        --mdc-icon-size: 20px;
+        transition: transform var(--ha-animation-duration-normal, 250ms) ease;
+    }
+    .editor-item.open .editor-chevron {
+        transform: rotate(90deg);
+    }
+    .editor-act {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--secondary-text-color);
+        --mdc-icon-size: 20px;
+    }
+    .editor-item-form {
+        background: var(--editor-panel);
+        border-radius: 0 0 8px 8px;
+        padding: 4px 12px 12px;
+        margin-bottom: 6px;
+    }
+    .editor-list.nested .editor-item-form {
+        padding: 4px 8px;
+    }
+    .editor-add {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        color: var(--primary-color);
+        border: 1px solid color-mix(in srgb, var(--primary-color) 40%, transparent);
+        --mdc-icon-size: 18px;
+    }
+    @media (hover: hover) {
+        .editor-item:not(.open) .editor-pick:hover {
+            background: color-mix(in srgb, var(--secondary-text-color) 12%, transparent);
+        }
+        .editor-pick:hover .editor-chevron {
+            color: var(--primary-text-color);
+        }
+        .editor-act:not(:disabled):hover {
+            background: color-mix(in srgb, var(--secondary-text-color) 12%, transparent);
+            color: var(--primary-text-color);
+        }
+        .editor-add:hover {
+            border-color: var(--secondary-text-color);
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .editor-chevron {
+            transition: none;
+        }
+    }
+`)();
+
+// src/list-size.ts
+var ROW_PX = 56;
+var ROW_GAP_PX = 8;
+var REMOVED_OPTIONS = ["height_mode", "max_height", "row_step", "scroll_indicator"];
+function removedOptions(config) {
+  return REMOVED_OPTIONS.filter((name) => name in config);
+}
+function rowsHeight(rows) {
+  return rows * (ROW_PX + ROW_GAP_PX) - ROW_GAP_PX;
+}
+function rowsOf(height) {
+  return Math.max(1, Math.ceil((height + ROW_GAP_PX) / (ROW_PX + ROW_GAP_PX)));
+}
+function validRows(config, minRows) {
+  const rows = config.rows;
+  return rows === void 0 || rows === null || Number.isInteger(rows) && rows >= minRows;
+}
+function validHeight(config, minRows) {
+  const height = config.height;
+  return height === void 0 || height === null || typeof height === "number" && height >= rowsHeight(minRows);
+}
+function layoutRows(config) {
+  return config.grid_options ? config.grid_options.rows : config.layout_options?.grid_rows;
+}
+function wholeRows(height) {
+  return rowsHeight(rowsOf(height));
+}
+function ownHeight(config) {
+  if (typeof config.rows === "number") {
+    return rowsHeight(config.rows);
+  }
+  return typeof config.height === "number" ? config.height : void 0;
+}
+function gridRows(config) {
+  const height = ownHeight(config);
+  return height === void 0 ? void 0 : rowsOf(height);
+}
+function heightStyle(config, layout) {
+  if (layout === "grid" && typeof layoutRows(config) === "number") {
+    return "height: 100%";
+  }
+  const height = ownHeight(config);
+  return height === void 0 ? "" : `height: ${height}px`;
+}
+
 // src/localize/languages/en.json
 var en_default = {
   card: {
@@ -759,7 +1036,7 @@ var en_default = {
     invalid_zone: `Invalid zone. "{value}" isn't a zone such as zone.home.`,
     invalid_zoom: "Invalid zoom. {name} must be a number from 0 to {max}.",
     invalid_map_style: "Invalid map style. map_style must be one of {values}.",
-    invalid_map_height: "Invalid height. map_height must be a number of pixels, at least 260.",
+    invalid_map_height: "Invalid map_height. It must be a number of pixels, at least {min}.",
     invalid_speed: "Invalid speed. speed must be the minutes played in a second, greater than 0.",
     invalid_type: "Invalid source {n}. type must be one of {values}.",
     invalid_url: "Invalid source {n}. url must be the address of its service, starting with https:// or http://.",
@@ -777,16 +1054,22 @@ var en_default = {
     invalid_stale_steps: "Invalid source {n}. stale_steps must be a number, at least 1.",
     invalid_step_minutes: "Invalid source {n}. step_minutes must be a number of minutes, at least 1.",
     invalid_delay_minutes: "Invalid source {n}. delay_minutes must be a number of minutes, 0 or more.",
-    invalid_row_step: "Invalid rounding. row_step must be full or half."
+    invalid_layout: "Invalid layout. layout must be one of {values}.",
+    invalid_map_rows: "Invalid map_rows. It must be a whole number from {min} to {max}.",
+    invalid_rows: "Invalid rows. It must be a whole number of at least {min}.",
+    invalid_height: "Invalid height. It must be a number of pixels, at least {min}.",
+    invalid_removed: "These options are no longer in use, {options}. Remove them. The README's section on upgrading tells more."
   },
   bar: {
     live: "Now",
-    updated: "Updated {time}",
+    updated: "updated {time}",
     now: "now",
     ago: "{n} min ago",
     ahead: "forecast +{n} min",
-    window: "{from}\u2013{to}, {length}",
-    no_sources: "No map layers yet. Add them under sources in the card's settings."
+    no_sources: "No map layers yet. Add them under sources in the card's settings.",
+    start: "Start of the part played",
+    end: "End of the part played",
+    position: "Time shown"
   },
   age: {
     minutes: "{n} min",
@@ -806,11 +1089,14 @@ var en_default = {
     back_live: "Back to now",
     legend: "Legends",
     region: "Whole region",
-    local: "Near home"
+    local: "Near home",
+    zoom_in: "Zoom in",
+    zoom_out: "Zoom out",
+    attribution: "Show or hide the sources"
   },
   map_error: {
     webgl: "This browser can't draw the map, as it has no WebGL 2.",
-    tiles: "Home Assistant's map tiles aren't available. The card needs Home Assistant 2026.9 or newer.",
+    tiles: "Home Assistant's map tiles aren't available. The card needs Home Assistant 2026.9.3 or newer.",
     style: "The map couldn't be loaded. Check the errors in the browser's console."
   },
   gestures: {
@@ -830,19 +1116,11 @@ var en_default = {
     map_style_toner: "High contrast",
     zoom: "Zoom near home",
     region_zoom: "Zoom for the whole region",
-    map_height: "Map height",
     speed: "Speed",
     speed_helper: "How many minutes of the feeds are played in a second.",
-    row_step: "Rounding in a sections view",
-    row_step_helper: "With automatic row height, the card's height is rounded up to whole rows, or to half rows to save space.",
-    row_step_full: "Whole rows",
-    row_step_half: "Half rows",
     sources: "Sources",
     add_source: "Add source",
-    edit: "Edit",
     remove: "Remove",
-    back: "Back",
-    source_title: "Source {n}",
     type: "Type",
     type_wms: "WMS",
     type_wmts: "WMTS",
@@ -896,7 +1174,21 @@ var en_default = {
     source: "Source attribute",
     source_helper: "Shows only the geo_location entities whose source attribute has this value, such as blitzortung. Left empty, every geo_location entity is shown.",
     time_attribute: "Time attribute",
-    advanced: "Advanced"
+    advanced: "Advanced",
+    layout: "Layout",
+    layout_full: "Full",
+    layout_compact: "Compact",
+    title: "Title",
+    title_helper: "With no title and no icon the whole header is hidden",
+    map_rows: "Height of the map, in rows",
+    map_rows_helper: "Rows mean the rows of a sections view. A header, if there is one, and the full layout's player come on top of these.",
+    sources_none: "No sources",
+    sources_helper: "The map layers are drawn in this order, the first lowest",
+    move_up: "Move up",
+    move_down: "Move down"
+  },
+  map: {
+    loading: "Loading the map\u2026"
   }
 };
 
@@ -911,7 +1203,7 @@ var fi_default = {
     invalid_zone: 'Virheellinen vy\xF6hyke. "{value}" ei ole vy\xF6hyke, kuten zone.home.',
     invalid_zoom: "Virheellinen zoomaus. {name} on luku 0\u2013{max}.",
     invalid_map_style: "Virheellinen kartan tyyli. map_style on jokin n\xE4ist\xE4 {values}.",
-    invalid_map_height: "Virheellinen korkeus. map_height on pikselein\xE4, v\xE4hint\xE4\xE4n 260.",
+    invalid_map_height: "Virheellinen map_height. Sen on oltava luku pikselein\xE4, v\xE4hint\xE4\xE4n {min}.",
     invalid_speed: "Virheellinen nopeus. speed on sekunnissa toistettavat minuutit, enemm\xE4n kuin 0.",
     invalid_type: "Virheellinen l\xE4hde {n}. type on jokin n\xE4ist\xE4 {values}.",
     invalid_url: "Virheellinen l\xE4hde {n}. url on palvelun osoite, joka alkaa https:// tai http://.",
@@ -929,16 +1221,22 @@ var fi_default = {
     invalid_stale_steps: "Virheellinen l\xE4hde {n}. stale_steps on luku, v\xE4hint\xE4\xE4n 1.",
     invalid_step_minutes: "Virheellinen l\xE4hde {n}. step_minutes on minuutteina, v\xE4hint\xE4\xE4n 1.",
     invalid_delay_minutes: "Virheellinen l\xE4hde {n}. delay_minutes on minuutteina, 0 tai enemm\xE4n.",
-    invalid_row_step: "Virheellinen py\xF6ristys. row_step on full tai half."
+    invalid_layout: "Virheellinen asettelu. layout on jokin n\xE4ist\xE4 {values}.",
+    invalid_map_rows: "Virheellinen map_rows. Sen on oltava kokonaisluku, v\xE4hint\xE4\xE4n {min} ja enint\xE4\xE4n {max}.",
+    invalid_rows: "Virheellinen rows. Sen on oltava kokonaisluku, v\xE4hint\xE4\xE4n {min}.",
+    invalid_height: "Virheellinen height. Sen on oltava luku pikselein\xE4, v\xE4hint\xE4\xE4n {min}.",
+    invalid_removed: "N\xE4m\xE4 asetukset eiv\xE4t ole en\xE4\xE4 k\xE4yt\xF6ss\xE4, {options}. Poista ne. Lis\xE4tietoja README:n p\xE4ivitysosiosta."
   },
   bar: {
     live: "Nyt",
-    updated: "P\xE4ivitetty {time}",
+    updated: "p\xE4ivitetty {time}",
     now: "nyt",
     ago: "{n} min sitten",
     ahead: "ennuste +{n} min",
-    window: "{from}\u2013{to}, {length}",
-    no_sources: "Ei viel\xE4 karttatasoja. Lis\xE4\xE4 ne kortin asetuksiin kohtaan sources."
+    no_sources: "Ei viel\xE4 karttatasoja. Lis\xE4\xE4 ne kortin asetuksiin kohtaan sources.",
+    start: "Toistettavan jakson alku",
+    end: "Toistettavan jakson loppu",
+    position: "N\xE4ytett\xE4v\xE4 hetki"
   },
   age: {
     minutes: "{n} min",
@@ -958,11 +1256,14 @@ var fi_default = {
     back_live: "Takaisin nykyhetkeen",
     legend: "Selitteet",
     region: "Koko alue",
-    local: "Kodin l\xE4hell\xE4"
+    local: "Kodin l\xE4hell\xE4",
+    zoom_in: "L\xE4henn\xE4",
+    zoom_out: "Loitonna",
+    attribution: "N\xE4yt\xE4 tai piilota l\xE4hteet"
   },
   map_error: {
     webgl: "T\xE4m\xE4 selain ei pysty piirt\xE4m\xE4\xE4n karttaa, koska se ei tue WebGL 2:ta.",
-    tiles: "Home Assistantin karttatiilet eiv\xE4t ole saatavilla. Kortti tarvitsee Home Assistantin version 2026.9 tai uudemman.",
+    tiles: "Home Assistantin karttatiilet eiv\xE4t ole saatavilla. Kortti tarvitsee Home Assistantin version 2026.9.3 tai uudemman.",
     style: "Karttaa ei saatu ladattua. Tarkista virheet selaimen konsolista."
   },
   gestures: {
@@ -982,19 +1283,11 @@ var fi_default = {
     map_style_toner: "Suuri kontrasti",
     zoom: "Zoomaus kodin l\xE4hell\xE4",
     region_zoom: "Zoomaus koko alueelle",
-    map_height: "Kartan korkeus",
     speed: "Nopeus",
     speed_helper: "Kuinka monen minuutin edest\xE4 sy\xF6tteit\xE4 toistetaan sekunnin aikana.",
-    row_step: "Py\xF6ristys osioihin jaetussa n\xE4kym\xE4ss\xE4",
-    row_step_helper: "Automaattisella rivikorkeudella kortin korkeus py\xF6ristet\xE4\xE4n yl\xF6sp\xE4in kokonaisiin riveihin, tai tilan s\xE4\xE4st\xE4miseksi puolikkaisiin riveihin.",
-    row_step_full: "Kokonaisiin riveihin",
-    row_step_half: "Puolikkaisiin riveihin",
     sources: "L\xE4hteet",
     add_source: "Lis\xE4\xE4 l\xE4hde",
-    edit: "Muokkaa",
     remove: "Poista",
-    back: "Takaisin",
-    source_title: "L\xE4hde {n}",
     type: "Tyyppi",
     type_wms: "WMS",
     type_wmts: "WMTS",
@@ -1048,7 +1341,21 @@ var fi_default = {
     source: "Source-attribuutti",
     source_helper: "N\xE4ytet\xE4\xE4n vain geo_location-entiteetit, joiden source-attribuutin arvo on t\xE4m\xE4, esim. blitzortung. J\xE4tt\xE4m\xE4ll\xE4 tyhj\xE4ksi, n\xE4ytet\xE4\xE4n kaikki geo_location-entiteetit.",
     time_attribute: "Ajan attribuutti",
-    advanced: "Lis\xE4asetukset"
+    advanced: "Lis\xE4asetukset",
+    layout: "Asettelu",
+    layout_full: "T\xE4ysi",
+    layout_compact: "Tiivis",
+    title: "Otsikko",
+    title_helper: "Ilman otsikkoa ja kuvaketta koko otsikkorivi piilotetaan",
+    map_rows: "Kartan korkeus rivein\xE4",
+    map_rows_helper: "Riveill\xE4 tarkoitetaan osiot-n\xE4kym\xE4n rivej\xE4. Mahdollinen otsikko ja t\xE4ydess\xE4 asettelussa soitin tulevat n\xE4iden lis\xE4ksi.",
+    sources_none: "Ei l\xE4hteit\xE4",
+    sources_helper: "Karttatasot piirret\xE4\xE4n t\xE4ss\xE4 j\xE4rjestyksess\xE4, ensimm\xE4inen alimmaksi",
+    move_up: "Siirr\xE4 yl\xF6s",
+    move_down: "Siirr\xE4 alas"
+  },
+  map: {
+    loading: "Karttaa ladataan\u2026"
   }
 };
 
@@ -1091,10 +1398,10 @@ var TIME_PLACEHOLDER = /\{time:([^}]+)\}/g;
 function validXyzUrl(url) {
   return ["{z}", "{x}", "{y}"].every((part) => url.includes(part)) && /\{time:[^}]+\}/.test(url);
 }
-function xyzFrames(now, step2, delay, history) {
-  const newest = Math.floor((now - delay) / step2) * step2;
+function xyzFrames(now, step, delay, history) {
+  const newest = Math.floor((now - delay) / step) * step;
   const frames = [];
-  for (let time = newest; time >= newest - history; time -= step2) frames.unshift(time);
+  for (let time = newest; time >= newest - history; time -= step) frames.unshift(time);
   return frames;
 }
 function xyzUrl(url, time) {
@@ -1120,8 +1427,11 @@ function isFeatureSource(type) {
   return type === "geojson" || type === "geo_location";
 }
 var RAINVIEWER_LAYERS = ["radar", "satellite"];
-var DEFAULT_MAP_HEIGHT = 440;
-var MIN_MAP_HEIGHT = 260;
+var LAYOUTS = ["full", "compact"];
+var DEFAULT_MAP_ROWS = { full: 5, compact: 4 };
+var MIN_MAP_ROWS = 3;
+var MAX_MAP_ROWS = 12;
+var MIN_MAP_HEIGHT = 180;
 var DEFAULT_ZOOM = 8;
 var DEFAULT_REGION_ZOOM = 5;
 var MAX_ZOOM = 18;
@@ -1139,12 +1449,25 @@ function invalid(key, values = {}) {
 function parseOptions(raw) {
   const config = isRecord(raw) ? raw : {};
   if (!Array.isArray(config.sources)) throw invalid("sources");
+  const removed = removedOptions(config);
+  if (removed.length) throw invalid("removed", { options: removed.join(", ") });
+  const layout = parseChoice(config.layout, LAYOUTS, "full", "layout");
   return {
+    layout,
+    title: typeof config.title === "number" ? String(config.title) : text(config.title),
+    icon: text(config.icon),
     zone: parseZone(config.zone),
     zoom: parseZoom(config.zoom, DEFAULT_ZOOM, "zoom"),
     regionZoom: parseZoom(config.region_zoom, DEFAULT_REGION_ZOOM, "region_zoom"),
     mapStyle: parseChoice(config.map_style, MAP_STYLES, "default", "map_style"),
-    mapHeight: parseNumber(config.map_height, DEFAULT_MAP_HEIGHT, (value) => value >= MIN_MAP_HEIGHT, "map_height"),
+    mapRows: parseNumber(
+      config.map_rows,
+      DEFAULT_MAP_ROWS[layout],
+      (value) => Number.isInteger(value) && value >= MIN_MAP_ROWS && value <= MAX_MAP_ROWS,
+      "map_rows",
+      { min: MIN_MAP_ROWS, max: MAX_MAP_ROWS }
+    ),
+    mapHeight: parseOptional(config.map_height, (value) => value >= MIN_MAP_HEIGHT, "map_height", { min: MIN_MAP_HEIGHT }),
     speed: parseNumber(config.speed, DEFAULT_SPEED, (value) => value > 0, "speed"),
     sources: config.sources.map((entry, index) => parseSource(isRecord(entry) ? entry : {}, index))
   };
@@ -1229,85 +1552,6 @@ function isRecord(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-// src/height.ts
-function heightMode(config) {
-  return config.height_mode ?? (config.height ? "fixed" : config.max_height ? "max" : "auto");
-}
-var ROW_HEIGHT = 56;
-var ROW_GAP = 8;
-function heightStyle(config, layout, minimum = 0) {
-  const rows = config.grid_options ? config.grid_options.rows : config.layout_options?.grid_rows;
-  if (layout === "grid" && typeof rows === "number") {
-    return "height: 100%";
-  }
-  const mode = heightMode(config);
-  if (mode === "fixed" && config.height) {
-    return `height: ${Math.max(config.height, minimum)}px`;
-  }
-  return mode === "max" && config.max_height ? `max-height: ${Math.max(config.max_height, minimum)}px` : "";
-}
-function gridMinRows(minimum) {
-  return Math.max(1, Math.ceil((minimum + ROW_GAP) / (ROW_HEIGHT + ROW_GAP)));
-}
-
-// src/rows.ts
-var ROW_STEPS = ["full", "half"];
-var ROW_PX = 64;
-var ROW_GAP_PX = 8;
-function validRowStep(config) {
-  return config.row_step === void 0 || config.row_step === null || ROW_STEPS.includes(config.row_step);
-}
-var step = (config) => config.row_step === "half" ? ROW_PX / 2 : ROW_PX;
-var SLACK_PX = 0.01;
-function filledHeight(content, config, limit = Infinity) {
-  return Math.min(Math.max(1, Math.ceil((content - SLACK_PX + ROW_GAP_PX) / step(config))) * step(config) - ROW_GAP_PX, limit);
-}
-function fillLimit(config, layout, minimum = 0) {
-  const rows = config.grid_options ? config.grid_options.rows : config.layout_options?.grid_rows;
-  if (layout !== "grid" || typeof rows === "number") {
-    return 0;
-  }
-  const mode = heightMode(config);
-  if (mode === "fixed" && config.height) {
-    return 0;
-  }
-  if (mode !== "max" || !config.max_height) {
-    return Infinity;
-  }
-  const down = Math.floor((config.max_height + ROW_GAP_PX) / step(config)) * step(config) - ROW_GAP_PX;
-  return Math.max(down, filledHeight(minimum, config));
-}
-function filledStyle(config, layout, minimum, filled) {
-  const limit = fillLimit(config, layout, minimum);
-  if (!limit) {
-    return heightStyle(config, layout, minimum);
-  }
-  return [limit < Infinity && `max-height: ${limit}px`, filled && `min-height: ${filled}px`].filter(Boolean).join("; ");
-}
-function rowStepSchema(config, text3) {
-  if (heightMode(config) === "fixed" && config.height) {
-    return [];
-  }
-  return [
-    {
-      name: "row_step",
-      selector: {
-        select: { mode: "dropdown", options: ROW_STEPS.map((value) => ({ value, label: text3(`editor.row_step_${value}`) })) }
-      }
-    }
-  ];
-}
-function rowStepData(config) {
-  return { ...config, row_step: config.row_step ?? "full" };
-}
-function tidyRowStep(config) {
-  const tidied = { ...config };
-  if (tidied.row_step !== "half" || heightMode(tidied) === "fixed" && tidied.height) {
-    delete tidied.row_step;
-  }
-  return tidied;
-}
-
 // src/time.ts
 var MIN_STEP = 60;
 var DURATION = /^P(?:(\d+(?:\.\d+)?)D)?(?:T(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+(?:\.\d+)?)S)?)?$/;
@@ -1327,8 +1571,15 @@ function parseTime(text3) {
 function isoTime(time) {
   return new Date(time * 1e3).toISOString().replace(".000Z", "Z");
 }
+var clocks = /* @__PURE__ */ new Map();
 function clock(time, language, timeZone) {
-  return new Intl.DateTimeFormat(language, { hour: "2-digit", minute: "2-digit", timeZone }).format(time * 1e3);
+  const key = `${language}|${timeZone ?? ""}`;
+  let format = clocks.get(key);
+  if (!format) {
+    format = new Intl.DateTimeFormat(language, { hour: "2-digit", minute: "2-digit", timeZone });
+    clocks.set(key, format);
+  }
+  return format.format(time * 1e3);
 }
 function parseTimeDimension(text3) {
   const extent = { times: [], ranges: [] };
@@ -1354,14 +1605,14 @@ function parseTimeDimension(text3) {
 }
 function framesBetween(extent, from, to2, defaultStep) {
   const frames = new Set(extent.times.filter((time) => time >= from && time <= to2));
-  for (const { start, end, step: step2 } of extent.ranges) {
+  for (const { start, end, step } of extent.ranges) {
     const last = Math.min(end, to2);
     if (last < from || last < start) continue;
-    if (step2 === null) {
+    if (step === null) {
       for (let time = end; time >= Math.max(start, from); time -= defaultStep) if (time <= to2) frames.add(time);
     } else {
-      const first = start + Math.max(0, Math.ceil((from - start) / step2)) * step2;
-      for (let time = first; time <= last; time += step2) frames.add(time);
+      const first = start + Math.max(0, Math.ceil((from - start) / step)) * step;
+      for (let time = first; time <= last; time += step) frames.add(time);
     }
   }
   return [...frames].sort((a4, b4) => a4 - b4);
@@ -1394,13 +1645,13 @@ function frameFor(frames, time, now) {
 function buildTimeline(sources) {
   const withFrames = sources.filter((source) => source.frames.length);
   if (!withFrames.length) return null;
-  const step2 = Math.max(MIN_STEP, Math.min(...withFrames.map((source) => source.step)));
+  const step = Math.max(MIN_STEP, Math.min(...withFrames.map((source) => source.step)));
   const first = Math.min(...withFrames.map((source) => source.frames[0]));
   const last = Math.max(...withFrames.map((source) => source.frames[source.frames.length - 1]));
   const times = [];
-  for (let time = Math.floor(first / step2) * step2; time <= last; time += step2) times.push(time);
+  for (let time = Math.floor(first / step) * step; time <= last; time += step) times.push(time);
   if (times[times.length - 1] < last) times.push(last);
-  return { times, step: step2 };
+  return { times, step };
 }
 function featureSpan(now, history, times) {
   return [now - history, Math.max(now, ...times)];
@@ -1413,14 +1664,24 @@ function sourcesTimeline(images, features, now) {
   }));
   return buildTimeline([...images, ...spans]);
 }
-function isStale(advancedAt, now, staleSteps, step2) {
-  return now - advancedAt > staleSteps * step2;
+function isStale(advancedAt, now, staleSteps, step) {
+  return now - advancedAt > staleSteps * step;
 }
 function defaultWindow(timeline, now) {
   const last = timeline.times.length - 1;
   const start = timeline.times.findIndex((time) => time >= now - 3600);
   const first = start < 0 ? last : start;
   return [Math.min(first, Math.max(0, last - 1)), last];
+}
+function playedWindow(timeline, now, chosen) {
+  const { times } = timeline;
+  if (chosen) {
+    const start2 = Math.max(chosen[0], times[0]);
+    const end2 = Math.min(chosen[1], times[times.length - 1]);
+    if (start2 < end2) return [start2, end2];
+  }
+  const [start, end] = defaultWindow(timeline, now);
+  return [times[start], times[end]];
 }
 
 // src/wms.ts
@@ -1591,13 +1852,20 @@ function webMercatorLevels(set) {
 }
 
 // src/editor.ts
-var CARD_DEFAULTS = {
-  map_style: "default",
-  zoom: DEFAULT_ZOOM,
-  region_zoom: DEFAULT_REGION_ZOOM,
-  map_height: DEFAULT_MAP_HEIGHT,
-  speed: DEFAULT_SPEED
-};
+function cardDefaults(config) {
+  const layout = layoutOf(config);
+  return {
+    layout: "full",
+    map_style: "default",
+    zoom: DEFAULT_ZOOM,
+    region_zoom: DEFAULT_REGION_ZOOM,
+    map_rows: DEFAULT_MAP_ROWS[layout],
+    speed: DEFAULT_SPEED
+  };
+}
+function layoutOf(config) {
+  return config.layout === "compact" ? "compact" : "full";
+}
 var SOURCE_DEFAULTS = {
   history_minutes: DEFAULT_HISTORY_MINUTES,
   opacity: 1,
@@ -1643,6 +1911,11 @@ var TYPE_ICONS = {
 var READ_DELAY_MS = 800;
 var minutes = (min, max) => ({ number: { min, max, step: 1, mode: "box", unit_of_measurement: "min" } });
 var TEXT = { text: {} };
+var TYPED = ["name", "url", "layer", "style", "color", "legend", "attribution", "time_property", "source", "time_attribute"];
+var HEADER_SCHEMA = [
+  { name: "title", selector: TEXT },
+  { name: "icon", selector: { icon: {} } }
+];
 function sourceData(source) {
   return {
     ...SOURCE_DEFAULTS,
@@ -1679,12 +1952,28 @@ function withoutDefaults(config, defaults) {
     Object.entries(config).filter(([key, value]) => value !== void 0 && value !== null && value !== "" && defaults[key] !== value)
   );
 }
+function cardFromForm(value, before) {
+  const next = { ...value };
+  if (before.map_rows == null && layoutOf(next) !== layoutOf(before)) delete next.map_rows;
+  return withoutDefaults(next, cardDefaults(next));
+}
+function typeOf(source) {
+  return source.type && SOURCE_TYPES.includes(source.type) ? source.type : null;
+}
 var MapTimelineCardEditor = class extends i4 {
   constructor() {
     super(...arguments);
     this.config = { type: "custom:map-timeline-card", sources: [] };
-    this.editing = null;
     this.servers = /* @__PURE__ */ new Map();
+    this.typing = new Typing(this, () => this.send());
+    this.cardChanged = (event) => {
+      event.stopPropagation();
+      const before = this.config;
+      this.config = cardFromForm(event.detail.value, before);
+      this.typing.changed(typedOnly(this.config, before, ["title"]));
+    };
+    this.label = (entry) => this.text(`editor.${entry.name}`);
+    this.text = (key) => translate(this.hass?.locale?.language ?? this.hass?.language ?? browserLanguage(), key);
   }
   disconnectedCallback() {
     super.disconnectedCallback();
@@ -1693,99 +1982,85 @@ var MapTimelineCardEditor = class extends i4 {
   }
   setConfig(config) {
     this.config = { ...config };
-    if (this.editing !== null && this.editing >= this.sources().length) this.editing = null;
   }
   render() {
     if (!this.hass) return A;
-    return this.editing === null ? this.renderList() : this.renderSource(this.editing);
-  }
-  renderList() {
-    const sources = this.sources();
-    return b2`
-            <ha-form
+    const form = (schema) => b2`<ha-form
                 .hass=${this.hass}
-                .data=${{ ...CARD_DEFAULTS, ...rowStepData(this.config), ...this.config }}
-                .schema=${this.cardSchema()}
-                .computeLabel=${(entry) => this.text(`editor.${entry.name}`)}
+                .data=${{ ...cardDefaults(this.config), ...this.config }}
+                .schema=${schema}
+                .computeLabel=${this.label}
                 .computeHelper=${(entry) => this.helper(entry.name)}
                 @value-changed=${this.cardChanged}
-            ></ha-form>
-            <div class="title">${this.text("editor.sources")}</div>
-            <ha-sortable handle-selector=".handle" draggable-selector=".source" @item-moved=${this.moved}>
-                <div class="sources">${sources.map((source, i7) => this.renderRow(source, i7))}</div>
-            </ha-sortable>
-            <ha-button appearance="filled" @click=${this.add}>${this.text("editor.add_source")}</ha-button>
-        `;
-  }
-  renderRow(source, i7) {
-    const type = source.type && SOURCE_TYPES.includes(source.type) ? source.type : null;
-    const detail = typeof source.layer === "string" && type !== "rainviewer" ? source.layer : typeof source.source === "string" ? source.source : "";
-    const { name, secondary } = rowText(source, detail, type ? this.text(`editor.type_${type}`) : String(source.type ?? ""));
-    return b2`<div class="source">
-            <ha-icon class="handle" icon="mdi:drag"></ha-icon>
-            <ha-icon
-                class="icon"
-                icon=${typeof source.icon === "string" && source.icon ? source.icon : type ? TYPE_ICONS[type] : "mdi:help"}
-            ></ha-icon>
-            <div class="text">
-                <div class="name">${name}</div>
-                ${secondary ? b2`<div class="secondary">${secondary}</div>` : A}
-            </div>
-            <ha-icon-button .label=${this.text("editor.edit")} @click=${() => this.editing = i7}
-                ><ha-icon icon="mdi:pencil"></ha-icon
-            ></ha-icon-button>
-            <ha-icon-button .label=${this.text("editor.remove")} @click=${() => this.removeSource(i7)}
-                ><ha-icon icon="mdi:close"></ha-icon
-            ></ha-icon-button>
-        </div>`;
-  }
-  renderSource(i7) {
-    const source = this.sources()[i7];
-    const type = source.type && SOURCE_TYPES.includes(source.type) ? source.type : "wms";
-    const offer = this.offer(type, source);
+            ></ha-form>`;
     return b2`
-            <div class="header">
-                <ha-icon-button .label=${this.text("editor.back")} @click=${() => this.editing = null}
-                    ><ha-icon icon="mdi:arrow-left"></ha-icon
-                ></ha-icon-button>
-                <span class="title">${this.text("editor.source_title").replace("{n}", String(i7 + 1))}</span>
-            </div>
-            <ha-form
-                .hass=${this.hass}
-                .data=${sourceData({ ...source, type })}
-                .schema=${this.sourceSchema(type, source, offer)}
-                .computeLabel=${(entry) => this.text(`editor.${entry.name}`)}
-                .computeHelper=${(entry) => this.sourceHelper(entry.name, type, offer)}
-                @value-changed=${(event) => this.sourceChanged(i7, event)}
-            ></ha-form>
+            ${form([layoutField(LAYOUTS, this.text), ...HEADER_SCHEMA])} ${this.sourceList()}
+            <div class="editor-helper">${this.text("editor.sources_helper")}</div>
+            ${form(this.mapSchema())}
         `;
   }
-  cardSchema() {
+  sourceList() {
+    const sources = this.sources();
+    const row = (source, index) => {
+      const open = this.open === index;
+      const type = typeOf(source);
+      const detail = typeof source.layer === "string" && type !== "rainviewer" ? source.layer : typeof source.source === "string" ? source.source : "";
+      const { name, secondary } = rowText(source, detail, type ? this.text(`editor.type_${type}`) : String(source.type ?? ""));
+      return {
+        icon: typeof source.icon === "string" && source.icon ? source.icon : type ? TYPE_ICONS[type] : "mdi:help",
+        title: name,
+        sub: secondary,
+        open,
+        toggle: () => this.open = open ? void 0 : index,
+        tools: editorTools(
+          index,
+          sources.length,
+          { up: this.text("editor.move_up"), down: this.text("editor.move_down"), remove: this.text("editor.remove") },
+          (by2) => this.moveSource(index, by2),
+          () => {
+            this.open = void 0;
+            this.setSources(sources.filter((_3, i7) => i7 !== index));
+          }
+        ),
+        form: () => this.sourceForm(source, index)
+      };
+    };
+    return editorList(
+      sources.map(row),
+      { heading: this.text("editor.sources"), none: this.text("editor.sources_none"), add: this.text("editor.add_source") },
+      () => {
+        this.open = sources.length;
+        this.setSources([...sources, { type: "wms" }]);
+      }
+    );
+  }
+  sourceForm(source, index) {
+    const type = typeOf(source) ?? "wms";
+    const offer = this.offer(type, source);
+    const data = sourceData({ ...source, type });
+    return b2`<ha-form
+            .hass=${this.hass}
+            .data=${data}
+            .schema=${this.sourceSchema(type, source, offer)}
+            .computeLabel=${this.label}
+            .computeHelper=${(entry) => this.sourceHelper(entry.name, type, offer)}
+            @value-changed=${(event) => {
+      event.stopPropagation();
+      const sources = this.sources();
+      sources[index] = sourceFromForm(event.detail.value, sources[index]);
+      this.setSources(sources, typedOnly(event.detail.value, data, TYPED));
+    }}
+        ></ha-form>`;
+  }
+  mapSchema() {
+    const rows = heightStyle(this.config, "grid") === "" && this.config.map_height == null;
     return [
       { name: "zone", selector: { entity: { domain: "zone" } } },
-      {
-        name: "map_style",
-        selector: {
-          select: {
-            mode: "dropdown",
-            options: MAP_STYLES.map((value) => ({ value, label: this.text(`editor.map_style_${value}`) }))
-          }
-        }
-      },
-      {
-        type: "grid",
-        name: "",
-        schema: [
-          { name: "zoom", selector: { number: { min: 0, max: MAX_ZOOM, step: 0.5, mode: "box" } } },
-          { name: "region_zoom", selector: { number: { min: 0, max: MAX_ZOOM, step: 0.5, mode: "box" } } },
-          {
-            name: "map_height",
-            selector: { number: { min: MIN_MAP_HEIGHT, max: 1200, step: 10, mode: "box", unit_of_measurement: "px" } }
-          },
-          { name: "speed", selector: { number: { min: 1, max: 120, step: 1, mode: "box", unit_of_measurement: "min/s" } } }
-        ]
-      },
-      ...rowStepSchema(this.config, (key) => this.text(key))
+      dropdown("map_style", MAP_STYLES, this.text),
+      { name: "zoom", selector: { number: { min: 0, max: MAX_ZOOM, step: 0.5, mode: "box" } } },
+      { name: "region_zoom", selector: { number: { min: 0, max: MAX_ZOOM, step: 0.5, mode: "box" } } },
+      ...rows ? [{ name: "map_rows", selector: { number: { min: MIN_MAP_ROWS, max: MAX_MAP_ROWS, step: 1, mode: "box" } } }] : [],
+      { name: "speed", selector: { number: { min: 1, max: 120, step: 1, mode: "box", unit_of_measurement: "min/s" } } }
     ];
   }
   sourceSchema(type, source, offer) {
@@ -1796,12 +2071,7 @@ var MapTimelineCardEditor = class extends i4 {
     });
     const selectors = {
       url: { text: { type: "url" } },
-      layer: type === "rainviewer" ? {
-        select: {
-          mode: "dropdown",
-          options: RAINVIEWER_LAYERS.map((value) => ({ value, label: this.text(`editor.layer_${value}`) }))
-        }
-      } : offer?.status === "ok" && offer.layers.length ? choices(offer.layers) : TEXT,
+      layer: offer?.status === "ok" && offer.layers.length ? choices(offer.layers) : TEXT,
       style: offer?.status === "ok" && layer ? choices(this.styles(type, offer, layer)) : TEXT,
       color_scheme: { number: { min: 0, max: 99, step: 1, mode: "box" } },
       history_minutes: minutes(0, 10080),
@@ -1820,17 +2090,9 @@ var MapTimelineCardEditor = class extends i4 {
       source: TEXT,
       time_attribute: TEXT
     };
-    const entry = (name) => ({ name, selector: selectors[name] });
+    const entry = (name) => name === "layer" && type === "rainviewer" ? dropdown("layer", RAINVIEWER_LAYERS, this.text) : { name, selector: selectors[name] };
     return [
-      {
-        name: "type",
-        selector: {
-          select: {
-            mode: "dropdown",
-            options: SOURCE_TYPES.map((value) => ({ value, label: this.text(`editor.type_${value}`) }))
-          }
-        }
-      },
+      dropdown("type", SOURCE_TYPES, this.text),
       {
         type: "grid",
         name: "",
@@ -1902,96 +2164,26 @@ var MapTimelineCardEditor = class extends i4 {
       (entry) => typeof entry === "object" && entry !== null ? entry : {}
     );
   }
-  cardChanged(event) {
-    const config = tidyRowStep(withoutDefaults(event.detail.value, CARD_DEFAULTS));
-    config.type = this.config.type ?? "custom:map-timeline-card";
-    config.sources = this.sources();
-    this.save(config);
-  }
-  sourceChanged(i7, event) {
+  moveSource(index, by2) {
     const sources = this.sources();
-    sources[i7] = sourceFromForm({ ...event.detail.value }, sources[i7]);
-    this.save({ ...this.config, sources });
+    const target = index + by2;
+    if (target < 0 || target >= sources.length) return;
+    [sources[index], sources[target]] = [sources[target], sources[index]];
+    if (this.open !== void 0) this.open = this.open === index ? target : this.open === target ? index : this.open;
+    this.setSources(sources);
   }
-  add() {
-    const sources = [...this.sources(), { type: "wms" }];
-    this.save({ ...this.config, sources });
-    this.editing = sources.length - 1;
+  setSources(sources, typed = false) {
+    this.config = { ...this.config, sources };
+    this.typing.changed(typed);
   }
-  removeSource(i7) {
-    this.save({ ...this.config, sources: this.sources().filter((_3, j2) => j2 !== i7) });
-  }
-  moved(event) {
-    event.stopPropagation();
-    const sources = this.sources();
-    const [source] = sources.splice(event.detail.oldIndex, 1);
-    sources.splice(event.detail.newIndex, 0, source);
-    this.save({ ...this.config, sources });
-  }
-  save(config) {
-    this.config = config;
-    this.dispatchEvent(new CustomEvent("config-changed", { detail: { config }, bubbles: true, composed: true }));
-  }
-  text(key) {
-    return translate(this.hass?.locale?.language ?? this.hass?.language ?? browserLanguage(), key);
+  send() {
+    this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: this.config }, bubbles: true, composed: true }));
   }
   helper(name) {
-    const key = `editor.${name}_helper`;
-    const helper = this.text(key);
-    return helper === key ? void 0 : helper;
+    return helperOf(this.text, name);
   }
 };
-MapTimelineCardEditor.styles = i`
-        .title {
-            font-size: 16px;
-            font-weight: 500;
-            margin: 24px 0 8px;
-        }
-        .sources {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            margin-bottom: 12px;
-        }
-        .source {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border: 1px solid var(--divider-color);
-            border-radius: var(--ha-card-border-radius, 12px);
-            padding: 2px 4px 2px 8px;
-        }
-        .handle {
-            cursor: grab;
-            color: var(--secondary-text-color);
-        }
-        .icon {
-            color: var(--state-icon-color, var(--primary-color));
-        }
-        .text {
-            flex: 1;
-            min-width: 0;
-        }
-        .name,
-        .secondary {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .secondary {
-            font-size: 12px;
-            color: var(--secondary-text-color);
-        }
-        .header {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            margin: -8px 0 8px -12px;
-        }
-        .header .title {
-            margin: 0;
-        }
-    `;
+MapTimelineCardEditor.styles = [editorListStyle, editorHelperStyle];
 __decorateClass([
   n4({ attribute: false })
 ], MapTimelineCardEditor.prototype, "hass", 2);
@@ -2000,7 +2192,7 @@ __decorateClass([
 ], MapTimelineCardEditor.prototype, "config", 2);
 __decorateClass([
   r5()
-], MapTimelineCardEditor.prototype, "editing", 2);
+], MapTimelineCardEditor.prototype, "open", 2);
 __decorateClass([
   r5()
 ], MapTimelineCardEditor.prototype, "servers", 2);
@@ -2028,6 +2220,106 @@ function eventOpacity(event, at3, visibleFor, live, timed2 = true) {
   if (age < 0 || age >= visibleFor) return 0;
   return 1 - (1 - FADED_OPACITY) * (visibleFor ? age / visibleFor : 0);
 }
+function geoChanged(before, after) {
+  if (before === after) return false;
+  const differs = (a4, b4) => Object.keys(a4).some((id2) => id2.startsWith("geo_location.") && a4[id2] !== b4[id2]);
+  return differs(after, before) || differs(before, after);
+}
+
+// src/look.ts
+var lookHeader = /* @__PURE__ */ (() => i`
+    .look-header {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 32px;
+        min-width: 0;
+    }
+
+    .look-title {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 20px;
+        line-height: 24px;
+        font-weight: 400;
+        color: var(--primary-text-color);
+    }
+
+    /* Flex boxes without a line height: an inline icon's line box sits it below the disc's centre. */
+    .look-disc {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 0;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--look-state, var(--secondary-text-color)) 16%, transparent);
+        color: var(--look-state, var(--state-icon-color, var(--secondary-text-color)));
+        --mdc-icon-size: 20px;
+    }
+
+    .look-disc ha-icon {
+        display: flex;
+    }
+
+    /* The title's 24 px line ends 4 px above the row's end, so this line starts 2 px under it. */
+    .look-sub {
+        flex: none;
+        min-width: 0;
+        margin-top: -2px;
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--secondary-text-color);
+    }
+
+    /* Indented to the title: the disc and the gap. */
+    .look-header:has(.look-disc) + .look-sub {
+        padding-inline-start: 40px;
+    }
+`)();
+var lookPills = /* @__PURE__ */ (() => i`
+    .look-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .look-pill {
+        font: inherit;
+        font-size: 12px;
+        line-height: 18px;
+        border: 1px solid var(--divider-color);
+        background: none;
+        color: var(--primary-text-color);
+        border-radius: 999px;
+        padding: 3px 10px;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    .look-pill.on {
+        border-color: var(--primary-color);
+        color: var(--primary-color);
+        background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    }
+
+    .look-pill:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 1px;
+    }
+
+    @media (hover: hover) {
+        .look-pill:not(.on):hover {
+            border-color: var(--secondary-text-color);
+        }
+    }
+`)();
 
 // node_modules/maplibre-gl/dist/maplibre-gl.mjs
 /**
@@ -29114,8 +29406,8 @@ var Color = class _Color {
   /** A copy with its coordinates rounded — integers for sRGB, `digits` decimals elsewhere. */
   round(digits = 3) {
     const factor = 10 ** digits;
-    const scale = (value, index) => SPACES[this.space].channels[index].max === 255 ? Math.round(value) : Math.round(value * factor) / factor;
-    return new _Color(this.space, [scale(this.coords[0], 0), scale(this.coords[1], 1), scale(this.coords[2], 2)], Math.round(this.alpha * 1e3) / 1e3);
+    const scale2 = (value, index) => SPACES[this.space].channels[index].max === 255 ? Math.round(value) : Math.round(value * factor) / factor;
+    return new _Color(this.space, [scale2(this.coords[0], 0), scale2(this.coords[1], 1), scale2(this.coords[2], 2)], Math.round(this.alpha * 1e3) / 1e3);
   }
   /**
    * Returns this colour.
@@ -33135,10 +33427,10 @@ function dashCompensation(layer) {
 function compensated(factor, by2) {
   if (by2 === 1)
     return factor;
-  const scale = (f4) => Math.min(1, Math.round(f4 * by2 * 1e4) / 1e4);
+  const scale2 = (f4) => Math.min(1, Math.round(f4 * by2 * 1e4) / 1e4);
   if (typeof factor === "number")
-    return scale(factor);
-  return Object.fromEntries(Object.entries(factor).map(([zoom, f4]) => [zoom, scale(f4)]));
+    return scale2(factor);
+  return Object.fromEntries(Object.entries(factor).map(([zoom, f4]) => [zoom, scale2(f4)]));
 }
 function lineOpacity(id2) {
   if (id2 === "boundary-country-maritime")
@@ -33846,10 +34138,11 @@ function ensureWorker() {
   Gz(URL.createObjectURL(new Blob([maplibre_gl_worker_default], { type: "text/javascript" })));
 }
 var TimelineMap = class {
-  constructor(container, style, dark, theme, locale, start) {
+  constructor(container, style, dark, theme, locale, start, covered) {
     this.container = container;
     this.locale = locale;
     this.start = start;
+    this.covered = covered;
     this.frames = /* @__PURE__ */ new Map();
     this.shown = /* @__PURE__ */ new Set();
     this.wantedPoints = [];
@@ -33896,6 +34189,7 @@ var TimelineMap = class {
       trackResize: false
     });
     this.map = map;
+    map.setPadding({ top: 0, left: 0, right: 0, bottom: this.covered });
     this.resizer = new ResizeObserver(() => map.resize());
     this.resizer.observe(this.container);
     map.touchZoomRotate.disableRotation();
@@ -34074,7 +34368,7 @@ var TimelineMap = class {
     this.attributionText = text3;
     if (this.attribution) this.map.removeControl(this.attribution);
     this.attribution = new PR({ compact: true, customAttribution: text3 || void 0 });
-    this.map.addControl(this.attribution, "top-right");
+    this.map.addControl(this.attribution, "bottom-right");
     const element = this.map.getContainer().querySelector(".maplibregl-ctrl-attrib");
     if (!element) return;
     const close = () => {
@@ -34086,6 +34380,16 @@ var TimelineMap = class {
     if (close()) return;
     const observer = new MutationObserver(() => close() && observer.disconnect());
     observer.observe(element, { attributes: true, attributeFilter: ["class"] });
+  }
+  /** Keeps the middle of the map in the middle of what the player leaves clear. */
+  setCovered(covered) {
+    if (covered === this.covered) return;
+    this.covered = covered;
+    this.map?.setPadding({ top: 0, left: 0, right: 0, bottom: covered });
+  }
+  /** Zooms a level in or out, from the card's own buttons. */
+  zoom(by2) {
+    this.map?.easeTo({ zoom: this.map.getZoom() + by2 });
   }
   jumpTo(view, home) {
     this.home?.setLngLat(home);
@@ -34249,6 +34553,27 @@ function drawPoint(path, color2) {
   return context.getImageData(0, 0, size, size);
 }
 
+// src/size.ts
+var HEADER_PX = 60;
+var PLAYER_PX = 92;
+var COMPACT_PLAYER_PX = 50;
+var BORDER_PX = 2;
+var MAP_MIN_PX = 180;
+function hasHeader(options) {
+  return options.title !== "" || options.icon !== "";
+}
+function aroundMap(options) {
+  return BORDER_PX + (hasHeader(options) ? HEADER_PX : 0) + (options.layout === "full" ? PLAYER_PX : 0);
+}
+function minimumRows(options) {
+  return Math.ceil((aroundMap(options) + MAP_MIN_PX + 8) / 64);
+}
+function naturalHeight(options, layout) {
+  const map = options.mapHeight ?? rowsHeight(options.mapRows) - BORDER_PX;
+  const height = aroundMap(options) + map;
+  return options.mapHeight !== null && layout !== "grid" ? height : wholeRows(height);
+}
+
 // src/geojson.ts
 var MILLISECONDS = 1e11;
 function readGeoJson(json, timeProperty) {
@@ -34390,11 +34715,11 @@ async function loadWmts(options, now) {
   };
 }
 function loadXyz(options, now) {
-  const step2 = options.stepMinutes * 60;
+  const step = options.stepMinutes * 60;
   return Promise.resolve({
     kind: "images",
-    frames: xyzFrames(now, step2, options.delayMinutes * 60, options.historyMinutes * 60),
-    step: step2,
+    frames: xyzFrames(now, step, options.delayMinutes * 60, options.historyMinutes * 60),
+    step,
     url: (time) => xyzUrl(options.url, time),
     legend: typeof options.legend === "string" ? options.legend : null,
     attribution: options.attribution,
@@ -34452,12 +34777,15 @@ async function fetchText(url, cache = "default") {
 
 // src/map-timeline-card.ts
 var DEFAULT_PRIMARY = "#03a9f4";
-var BORDER_PX = 2;
+var NARROW_PX = 400;
+var MAP_EDGE_PX = 10;
+var AXIS_CLEAR = 0.15;
 var TICK_MS = 3e4;
 var RETRY_S = 60;
+var INFO_ICON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z'/%3E%3C/svg%3E")`;
 console.info(
   `%c  MAP-TIMELINE-CARD 
-%c  ${"1.0.0"}    `,
+%c  ${"2.0.0"}    `,
   "color: orange; font-weight: bold; background: black",
   "color: white; font-weight: bold; background: dimgray"
 );
@@ -34480,7 +34808,8 @@ var MapTimelineCard = class extends i4 {
     this.mode = "live";
     this.playing = false;
     this.at = 0;
-    this.window = [0, 0];
+    this.chosen = null;
+    this.narrow = false;
     this.legendOpen = false;
     this.region = false;
     this.mapError = "";
@@ -34495,39 +34824,31 @@ var MapTimelineCard = class extends i4 {
     this.startPlaying = () => {
       const timeline = this.timeline();
       if (!timeline) return;
-      const now = Date.now() / 1e3;
-      const [start, end] = defaultWindow(timeline, now);
-      this.window = [timeline.times[start], timeline.times[end]];
-      this.at = this.window[0];
+      this.at = this.window(timeline)[0];
       this.mode = "play";
       this.play();
     };
     this.goLive = () => {
       this.pause();
       this.mode = "live";
+      this.chosen = null;
     };
-    /* ---------------- the window's handles and the playhead ---------------- */
     this.grab = (event) => {
       const track = event.currentTarget;
-      const timeline = this.timeline();
-      if (!timeline) return;
-      const handle = event.target.closest(".handle");
-      const which = handle ? Number(handle.dataset.handle) : -1;
+      if (!this.timeline()) return;
+      const which = event.target.closest(".handle")?.dataset.grip ?? "position";
       const wasPlaying = this.playing;
       this.pause();
       track.setPointerCapture(event.pointerId);
-      const times = timeline.times;
-      const timeAt = (x3) => {
-        const box = track.getBoundingClientRect();
-        const share = Math.min(Math.max((x3 - box.left) / box.width, 0), 1);
-        const target = times[0] + share * (times[times.length - 1] - times[0]);
-        return times.reduce((best, time) => Math.abs(time - target) < Math.abs(best - target) ? time : best);
-      };
       const move = (x3) => {
-        const time = timeAt(x3);
-        if (which === 0) this.window = [Math.min(time, previousOf(times, this.window[1])), this.window[1]];
-        else if (which === 1) this.window = [this.window[0], Math.max(time, nextOf(times, this.window[0]))];
-        this.at = which === 0 ? this.window[0] : which === 1 ? this.window[1] : Math.min(Math.max(time, this.window[0]), this.window[1]);
+        const timeline = this.timeline();
+        if (!timeline) return;
+        const { times } = timeline;
+        const [first, last] = ends(timeline);
+        const box = track.getBoundingClientRect();
+        const target = first + Math.min(Math.max((x3 - box.left) / box.width, 0), 1) * (last - first);
+        const nearest = times.reduce((best, time) => Math.abs(time - target) < Math.abs(best - target) ? time : best);
+        this.moveTo(which, nearest, timeline);
       };
       move(event.clientX);
       const onMove = (moved) => move(moved.clientX);
@@ -34536,7 +34857,7 @@ var MapTimelineCard = class extends i4 {
         "lostpointercapture",
         () => {
           track.removeEventListener("pointermove", onMove);
-          if (wasPlaying && which >= 0) this.play();
+          if (wasPlaying && which !== "position") this.play();
         },
         { once: true }
       );
@@ -34554,9 +34875,11 @@ var MapTimelineCard = class extends i4 {
   }
   setConfig(config) {
     const options = parseOptions(config);
-    if (!validRowStep(config)) throw new Error(translate(browserLanguage(), "config.invalid_row_step"));
-    const { grid_options, layout_options, row_step } = config;
-    this.config = { grid_options, layout_options, row_step };
+    const own = config;
+    const least = minimumRows(options);
+    if (!validRows(own, least)) throw invalid("rows", { min: least });
+    if (!validHeight(own, least)) throw invalid("height", { min: rowsHeight(least) });
+    this.config = own;
     const previous = this.options;
     this.options = options;
     const key = readKey(options.sources);
@@ -34570,169 +34893,244 @@ var MapTimelineCard = class extends i4 {
       this.goLive();
       if (this.isConnected && this.hass) this.startSources();
     }
-    void this.map?.setStyle(options.mapStyle, this.dark(), this.themeColors());
+    this.styleMap();
+    this.map?.setCovered(this.covered());
     if (previous && (previous.zoom !== options.zoom || previous.regionZoom !== options.regionZoom || previous.zone !== options.zone)) {
       this.moveMap();
     }
   }
   getCardSize() {
-    return Math.ceil((this.options?.mapHeight ?? 440) / 50);
+    if (!this.options) return 1;
+    const rows = this.config.grid_options?.rows ?? gridRows(this.config);
+    return Math.ceil((typeof rows === "number" ? rowsHeight(rows) : naturalHeight(this.options, void 0)) / 50);
   }
+  /** With no rows or height of its own the card has the height its options give it, which the layout tab calls automatic. */
   getGridOptions() {
-    return { columns: "full", min_columns: 6, rows: "auto", min_rows: gridMinRows(MIN_MAP_HEIGHT) };
+    const rows = gridRows(this.config);
+    return {
+      columns: this.options?.layout === "compact" ? 12 : "full",
+      min_columns: this.options?.layout === "compact" ? 9 : 6,
+      min_rows: this.options ? minimumRows(this.options) : 1,
+      ...rows === void 0 ? {} : { rows }
+    };
   }
   connectedCallback() {
     super.connectedCallback();
-    this.ticker = setInterval(() => this.requestUpdate(), TICK_MS);
+    this.ticker = setInterval(() => {
+      this.styleMap();
+      this.requestUpdate();
+    }, TICK_MS);
+    this.resizer = new ResizeObserver(([entry]) => {
+      const width = entry?.contentRect.width ?? 0;
+      this.narrow = width > 0 && width < NARROW_PX;
+    });
+    this.resizer.observe(this);
+    this.mapError = "";
+    this.requestUpdate();
     if (this.hass && this.options) this.startSources();
   }
   disconnectedCallback() {
     super.disconnectedCallback();
     clearInterval(this.ticker);
+    this.resizer?.disconnect();
     this.stopSources();
     this.pause();
     this.map?.destroy();
     this.map = void 0;
   }
+  shouldUpdate(changed) {
+    const previous = changed.get("hass");
+    if (!previous || changed.size > 1 || !this.hass || !this.options) return true;
+    return previous.locale !== this.hass.locale || previous.language !== this.hass.language || previous.themes?.darkMode !== this.hass.themes?.darkMode || previous.themes?.theme !== this.hass.themes?.theme || previous.selectedTheme !== this.hass.selectedTheme || this.options.sources.some((source) => source.type === "geo_location") && geoChanged(previous.states, this.hass.states);
+  }
   updated(changed) {
     if (changed.has("hass") && this.hass && !changed.get("hass")) this.startSources();
     if (this.hass && !this.map && !this.mapStarting && !this.mapError && this.renderRoot.querySelector(".map")) void this.startMap();
-    if (changed.has("hass") && this.map) void this.map.setStyle(this.options.mapStyle, this.dark(), this.themeColors());
+    if (changed.has("hass")) this.styleMap();
     this.draw();
   }
   render() {
     if (!this.options || !this.hass) return A;
-    const legends = this.options.sources.map((source, i7) => ({ name: source.name, legend: this.enabled[i7] ? this.sources[i7]?.loaded?.legend : null })).filter((entry) => entry.legend);
-    const fill2 = fillLimit(this.config, this.layout, MIN_MAP_HEIGHT) ? filledHeight(this.options.mapHeight + BORDER_PX, this.config) : 0;
-    const held = filledStyle(this.config, this.layout, MIN_MAP_HEIGHT, fill2);
+    const { layout, title, icon } = this.options;
+    const height = heightStyle(this.config, this.layout) || `height: ${naturalHeight(this.options, this.layout)}px`;
     return b2`
-            <ha-card style="--map-height:${this.options.mapHeight}px;${held}">
-                <div class="map"></div>
-                ${this.mapError ? b2`<div class="map-error">${this.mapError}</div>` : A}
-                <div class="corner">
-                    ${legends.length ? b2`<button
-                                  class="round"
-                                  @click=${() => this.legendOpen = !this.legendOpen}
-                                  title=${this.text("controls.legend")}
-                              >
-                                  <ha-icon icon="mdi:palette-outline"></ha-icon>
-                              </button>` : A}
-                    <button class="round" @click=${this.toggleView} title=${this.text(this.region ? "controls.local" : "controls.region")}>
-                        <ha-icon icon=${this.region ? "mdi:home-map-marker" : "mdi:map-outline"}></ha-icon>
-                    </button>
-                </div>
-                ${this.legendOpen && legends.length ? b2`<div class="legends">
-                              ${legends.map(
-      (entry) => b2`<h4>${entry.name}</h4>
-                                          <img src=${entry.legend} alt="" />`
-    )}
+            <ha-card class=${e6({ [layout]: true, narrow: this.narrow })} style=${height}>
+                ${hasHeader(this.options) ? b2`<div class="look-header header">
+                              ${icon ? b2`<span class="look-disc"><ha-icon .icon=${icon}></ha-icon></span>` : A}
+                              <span class="look-title" title=${title}>${title}</span>
                           </div>` : A}
-                <div class="overlay">${this.mode === "live" ? this.liveBar() : this.playBar()}${this.chips()}</div>
+                <div class="map-wrap">
+                    <div class="map"></div>
+                    ${this.map || this.mapError ? A : b2`<div class="map-text">${this.text("map.loading")}</div>`} ${this.toggles()}
+                    ${this.controls()} ${layout === "compact" ? this.playerPart() : A}
+                    ${this.mapError ? b2`<div class="map-text">${this.mapError}</div>` : A}
+                </div>
+                ${layout === "full" ? this.playerPart() : A}
             </ha-card>
         `;
   }
-  /* ---------------- the bar ---------------- */
-  liveBar() {
-    return b2`<div class="bar">
-            <button class="play" @click=${this.startPlaying} title=${this.text("controls.play")}>
-                <ha-icon icon="mdi:play"></ha-icon>
-            </button>
-            <span class="badge live"><span class="dot"></span>${this.text("bar.live")}</span>
-            <span class="updated">${this.updatedAt ? this.text("bar.updated", { time: this.clock(this.updatedAt / 1e3) }) : ""}</span>
-        </div>`;
-  }
-  playBar() {
-    const timeline = this.timeline();
-    const now = Date.now() / 1e3;
-    const ahead = this.at > now;
-    const minutes2 = Math.round((this.at - now) / 60);
-    const relative = Math.abs(minutes2) < 1 ? this.text("bar.now") : ahead ? this.text("bar.ahead", { n: minutes2 }) : this.text("bar.ago", { n: -minutes2 });
-    return b2`<div class="bar">
-                <button
-                    class="play"
-                    @click=${() => this.playing ? this.pause() : this.play()}
-                    title=${this.text(this.playing ? "controls.pause" : "controls.play")}
-                >
-                    <ha-icon icon=${this.playing ? "mdi:pause" : "mdi:play"}></ha-icon>
-                </button>
-                <span class=${e6({ time: true, forecast: ahead })}
-                    ><b>${this.clock(this.at)}</b><span class="relative">${relative}</span></span
-                >
-                <span class="window">${this.windowText()}</span>
-                <button class="badge back" @click=${this.goLive} title=${this.text("controls.back_live")}>
-                    <span class="dot"></span>${this.text("bar.live")}
-                </button>
-            </div>
-            ${timeline ? this.track(timeline, now) : A}`;
-  }
-  track(timeline, now) {
-    const first = timeline.times[0];
-    const span = Math.max(1, timeline.times[timeline.times.length - 1] - first);
-    const at3 = (time) => `${Math.min(Math.max(time - first, 0), span) / span * 100}%`;
-    const nowAt = Math.min(Math.max(now, first), first + span);
-    const [start, end] = this.window;
-    return b2`<div class="track-wrap">
-            <div class="track" @pointerdown=${this.grab}>
-                <div class="rail"><span class="past" style="width:${at3(nowAt)}"></span><span class="ahead"></span></div>
-                <div class="chosen" style="left:${at3(start)};width:calc(${at3(end)} - ${at3(start)})">
-                    <span
-                        class="past"
-                        style="width:${end > start ? Math.min(Math.max(nowAt - start, 0), end - start) / (end - start) * 100 : 0}%"
-                    ></span
-                    ><span class="ahead"></span>
-                </div>
-                ${now > first && now < first + span ? b2`<span class="now-tick" style="left:${at3(now)}"></span>` : A}
-                ${this.options.sources.flatMap(
-      (source, i7) => this.enabled[i7] && isFeatureSource(source.type) && source.timelineMarks ? this.featureTimes(i7).filter((time) => time >= first && time <= first + span).map((time) => b2`<span class="mark" style="left:${at3(time)};${colorStyle(source.color)}"></span>`) : []
+  /* ---------------- over the map ---------------- */
+  controls() {
+    const legends = this.options.sources.flatMap((source, i7) => {
+      const image = this.enabled[i7] ? this.sources[i7]?.loaded?.legend : null;
+      return image ? [{ name: source.name, image }] : [];
+    });
+    const button = (icon, label, click) => b2`<button class="round" title=${label} aria-label=${label} @click=${click}><ha-icon icon=${icon}></ha-icon></button>`;
+    const legend = this.text("controls.legend");
+    return b2`<div class="controls">
+                ${this.options.layout === "full" ? b2`<div class="plate">
+                              ${button("mdi:plus", this.text("controls.zoom_in"), () => this.map?.zoom(1))}
+                              ${button("mdi:minus", this.text("controls.zoom_out"), () => this.map?.zoom(-1))}
+                          </div>` : A}
+                <div class="plate">
+                    ${button(
+      this.region ? "mdi:home-map-marker" : "mdi:map-outline",
+      this.text(this.region ? "controls.local" : "controls.region"),
+      this.toggleView
     )}
-                <span class="handle" data-handle="0" style="left:${at3(start)}"></span>
-                <span class="handle" data-handle="1" style="left:${at3(end)}"></span>
-                <span class="knob" style="left:${at3(this.at)}"></span>
-                <span class="label first">${this.clock(first)}</span>
-                <span class="label last">${this.clock(first + span)}</span>
+                </div>
+                ${legends.length ? b2`<div class="plate">
+                              <button
+                                  class=${e6({ round: true, on: this.legendOpen })}
+                                  title=${legend}
+                                  aria-label=${legend}
+                                  aria-pressed=${this.legendOpen ? "true" : "false"}
+                                  @click=${() => this.legendOpen = !this.legendOpen}
+                              >
+                                  <ha-icon icon="mdi:palette-outline"></ha-icon>
+                              </button>
+                          </div>` : A}
             </div>
-        </div>`;
+            ${this.legendOpen && legends.length ? b2`<div class="legends">
+                          ${legends.map(
+      (entry) => b2`<h4>${entry.name}</h4>
+                                      <img src=${entry.image} alt="" />`
+    )}
+                      </div>` : A}`;
   }
-  chips() {
+  toggles() {
+    const { sources } = this.options;
+    if (!sources.length) return b2`<div class="toggles"><div class="note">${this.text("bar.no_sources")}</div></div>`;
     const now = Date.now() / 1e3;
-    if (!this.options.sources.length) return b2`<div class="chips empty">${this.text("bar.no_sources")}</div>`;
-    return b2`<div class="chips">
-            ${this.options.sources.map((source, i7) => {
-      const state = this.sources[i7];
+    return b2`<div class="toggles look-pills">
+            ${sources.map((source, i7) => {
       const on2 = this.enabled[i7];
-      let note = "";
-      let title = "";
-      let warn = false;
-      if (on2 && state.error) {
-        note = this.text("chip.failed");
-        title = this.text("chip.error", { reason: state.error });
-        warn = true;
-      } else if (on2 && this.mode === "live" && isFeatureSource(source.type)) {
-        const times = this.featureTimes(i7);
-        if (source.type === "geojson" && !state.loaded) note = this.text("chip.loading");
-        else if (times.length) note = this.age(now - Math.max(...times));
-      } else if (on2 && this.mode === "live") {
-        const loaded = state.loaded;
-        if (loaded?.kind !== "images") {
-          note = this.text("chip.loading");
-        } else {
-          const newest = frameAt(loaded.frames, now);
-          if (newest === null) {
-            note = this.text("chip.only_ahead");
-          } else {
-            note = this.age(now - newest);
-            if (isStale(state.advancedAt / 1e3, now, source.staleSteps, loaded.step)) {
-              warn = true;
-              title = this.text("chip.stale", { age: this.age(now - state.advancedAt / 1e3) });
-            }
-          }
-        }
-      }
-      return b2`<button class=${e6({ chip: true, on: on2, warn })} title=${title} @click=${() => this.toggleSource(i7)}>
-                    <ha-icon icon=${warn ? "mdi:alert-outline" : source.icon || "mdi:layers-outline"}></ha-icon>${source.name}${note ? b2`<span class="note">${note}</span>` : A}
+      const { note, title, warn } = this.sourceNote(i7, now);
+      return b2`<button
+                    class=${e6({ "look-pill": true, toggle: true, on: on2, warn })}
+                    title=${title || source.name}
+                    aria-pressed=${on2 ? "true" : "false"}
+                    @click=${() => this.toggleSource(i7)}
+                >
+                    <ha-icon icon=${warn ? "mdi:alert-outline" : source.icon || "mdi:layers-outline"}></ha-icon
+                    ><span class="name">${source.name}</span>${note ? b2`<span class="age">${note}</span>` : A}
                 </button>`;
     })}
         </div>`;
+  }
+  /** What a source's toggle says after its name: how old its newest picture is, or that something is wrong with it. */
+  sourceNote(i7, now) {
+    const source = this.options.sources[i7];
+    const { error, loaded, advancedAt } = this.sources[i7];
+    const say = (note, title = "", warn = false) => ({ note, title, warn });
+    if (!this.enabled[i7]) return say("");
+    if (error) return say(this.text("chip.failed"), this.text("chip.error", { reason: error }), true);
+    if (this.mode !== "live") return say("");
+    if (isFeatureSource(source.type)) {
+      if (source.type === "geojson" && !loaded) return say(this.text("chip.loading"));
+      const times = this.featureTimes(i7);
+      return say(times.length ? this.age(now - Math.max(...times)) : "");
+    }
+    if (loaded?.kind !== "images") return say(this.text("chip.loading"));
+    const newest = frameAt(loaded.frames, now);
+    if (newest === null) return say(this.text("chip.only_ahead"));
+    const stale = isStale(advancedAt / 1e3, now, source.staleSteps, loaded.step);
+    return say(this.age(now - newest), stale ? this.text("chip.stale", { age: this.age(now - advancedAt / 1e3) }) : "", stale);
+  }
+  /* ---------------- the player ---------------- */
+  playerPart() {
+    const timeline = this.timeline();
+    const now = Date.now() / 1e3;
+    const live = this.mode === "live";
+    const label = this.text(this.playing ? "controls.pause" : "controls.play");
+    const play = b2`<button
+            class="round play"
+            title=${label}
+            aria-label=${label}
+            ?disabled=${!timeline}
+            @click=${() => this.playing ? this.pause() : live ? this.startPlaying() : this.play()}
+        >
+            <ha-icon icon=${this.playing ? "mdi:pause" : "mdi:play"}></ha-icon>
+        </button>`;
+    const time = b2`<span class="time">${this.clock(live ? now : this.at)}</span>`;
+    const back = b2`<button
+            class=${e6({ "look-pill": true, live: true, on: live })}
+            title=${live ? A : this.text("controls.back_live")}
+            aria-pressed=${live ? "true" : "false"}
+            @click=${this.goLive}
+        >
+            ${this.text("bar.live")}
+        </button>`;
+    if (this.options.layout === "compact") {
+      return b2`<div class="player line">${play}${time}${this.track(timeline, now)}${back}</div>`;
+    }
+    return b2`<div class="player">
+            <div class="line">${play}${time}<span class="relative">${this.relative(now)}</span>${back}</div>
+            ${this.track(timeline, now)} ${this.axis(timeline, now)}
+        </div>`;
+  }
+  /** Live, when the sources were last read. Playing, how far from now the time shown is. */
+  relative(now) {
+    if (this.mode === "live") return this.updatedAt ? this.text("bar.updated", { time: this.clock(this.updatedAt / 1e3) }) : "";
+    const minutes2 = Math.round((this.at - now) / 60);
+    if (minutes2 === 0) return this.text("bar.now");
+    return minutes2 > 0 ? this.text("bar.ahead", { n: minutes2 }) : this.text("bar.ago", { n: -minutes2 });
+  }
+  /** The timeline, its place held empty until a source has been read. */
+  track(timeline, now) {
+    if (!timeline) return b2`<div class="track"><div class="rail"></div></div>`;
+    const at3 = scale(timeline);
+    const [first, last] = ends(timeline);
+    const [start, end] = this.window(timeline);
+    const shown = Math.min(Math.max(this.mode === "live" ? now : this.at, first), last);
+    const turn = Math.min(Math.max(now, start), end);
+    const grip = (which, time) => b2`<span
+                class=${which === "position" ? "knob" : "handle"}
+                data-grip=${which}
+                style="left:${at3(time)}"
+                role="slider"
+                tabindex="0"
+                aria-label=${this.text(`bar.${which}`)}
+                aria-valuemin=${which === "position" ? start : first}
+                aria-valuemax=${which === "position" ? end : last}
+                aria-valuenow=${Math.round(time)}
+                aria-valuetext=${this.clock(time)}
+                @keydown=${(event) => this.press(event, which)}
+            ></span>`;
+    return b2`<div class="track" @pointerdown=${this.grab}>
+            <div class="rail"></div>
+            <div class="chosen" style="left:${at3(start)};width:calc(${at3(turn)} - ${at3(start)})"></div>
+            <div class="chosen ahead" style="left:${at3(turn)};width:calc(${at3(end)} - ${at3(turn)})"></div>
+            ${now > first && now < last ? b2`<span class="now-tick" style="left:${at3(now)}"></span>` : A}
+            ${this.options.sources.flatMap(
+      (source, i7) => this.enabled[i7] && isFeatureSource(source.type) && source.timelineMarks ? this.featureTimes(i7).filter((time) => time >= first && time <= last).map((time) => b2`<span class="mark" style="left:${at3(time)};${colorStyle(source.color)}"></span>`) : []
+    )}
+            ${grip("start", start)} ${grip("end", end)} ${grip("position", shown)}
+        </div>`;
+  }
+  axis(timeline, now) {
+    if (!timeline) return b2`<div class="axis"></div>`;
+    const [first, last] = ends(timeline);
+    const share = (now - first) / Math.max(1, last - first);
+    return b2`<div class="axis">
+            <span>${this.clock(first)}</span>
+            ${share > AXIS_CLEAR && share < 1 - AXIS_CLEAR ? b2`<span class="now" style="left:${scale(timeline)(now)}">${this.text("bar.now")}</span>` : A}
+            <span>${this.clock(last)}</span>
+        </div>`;
+  }
+  /** The window played: live, always the default one. */
+  window(timeline) {
+    return playedWindow(timeline, Date.now() / 1e3, this.mode === "live" ? null : this.chosen);
   }
   play() {
     clearInterval(this.player);
@@ -34741,9 +35139,10 @@ var MapTimelineCard = class extends i4 {
     if (!timeline) return;
     const ms2 = timeline.step / (this.options.speed * 60) * 1e3;
     this.player = setInterval(() => {
-      const times = this.timeline()?.times ?? [];
-      const next = times.find((time) => time > this.at && time <= this.window[1]);
-      this.at = next ?? times.find((time) => time >= this.window[0]) ?? this.window[0];
+      const current = this.timeline();
+      if (!current) return;
+      const [start, end] = this.window(current);
+      this.at = current.times.find((time) => time > this.at && time >= start && time <= end) ?? start;
     }, ms2);
   }
   pause() {
@@ -34765,7 +35164,7 @@ var MapTimelineCard = class extends i4 {
     const now = Date.now() / 1e3;
     const time = this.mode === "live" ? now : this.at;
     const timeline = this.mode === "play" ? this.timeline() : null;
-    const next = timeline?.times.find((candidate) => candidate > this.at && candidate <= this.window[1]);
+    const next = timeline?.times.find((candidate) => candidate > this.at && candidate <= this.window(timeline)[1]);
     const frames = [];
     const ahead = [];
     this.sources.forEach((source, i7) => {
@@ -34842,6 +35241,38 @@ var MapTimelineCard = class extends i4 {
     if (this.mode === "play" && !this.timeline()) this.goLive();
     else if (this.playing) this.play();
   }
+  /* ---------------- moving along the timeline ---------------- */
+  /** Moves the time shown or an end of the window to `time`. From live, playing starts paused there. */
+  moveTo(which, time, timeline) {
+    const { times } = timeline;
+    let [start, end] = this.window(timeline);
+    if (which === "start") start = Math.min(time, previousOf(times, end));
+    else if (which === "end") end = Math.max(time, nextOf(times, start));
+    this.mode = "play";
+    if (which !== "position") this.chosen = [start, end];
+    this.at = which === "start" ? start : which === "end" ? end : Math.min(Math.max(time, start), end);
+  }
+  press(event, which) {
+    const timeline = this.timeline();
+    if (!timeline) return;
+    const { times } = timeline;
+    const [first, last] = ends(timeline);
+    const [start, end] = this.window(timeline);
+    const from = which === "start" ? start : which === "end" ? end : this.mode === "live" ? Date.now() / 1e3 : this.at;
+    const targets = {
+      ArrowLeft: previousOf(times, from),
+      ArrowDown: previousOf(times, from),
+      ArrowRight: nextOf(times, from),
+      ArrowUp: nextOf(times, from),
+      Home: first,
+      End: last
+    };
+    const target = targets[event.key];
+    if (target === void 0) return;
+    event.preventDefault();
+    this.pause();
+    this.moveTo(which, target, timeline);
+  }
   /* ---------------- sources ---------------- */
   /**
    * Reads every source that has no read due and none on its way. The card is taken off the page and put back when its
@@ -34866,14 +35297,14 @@ var MapTimelineCard = class extends i4 {
     try {
       const loaded = await loadSource(options, Date.now() / 1e3);
       if (key !== this.sourcesKey) return;
-      const step2 = this.timeline()?.step;
+      const step = this.timeline()?.step;
       const moved = advanced(this.sources[i7].loaded, loaded);
       this.sources = this.sources.map(
         (source, j2) => j2 === i7 ? { ...source, loaded, error: "", advancedAt: moved ? Date.now() : source.advancedAt } : source
       );
       this.updatedAt = Date.now();
       next = Math.max(MIN_STEP, loaded.step);
-      if (this.playing && this.timeline()?.step !== step2) this.play();
+      if (this.playing && this.timeline()?.step !== step) this.play();
     } catch (error) {
       if (key !== this.sourcesKey) return;
       const reason = error instanceof Error ? error.message : String(error);
@@ -34902,9 +35333,11 @@ var MapTimelineCard = class extends i4 {
       {
         "CooperativeGesturesHandler.WindowsHelpText": this.text("gestures.windows"),
         "CooperativeGesturesHandler.MacHelpText": this.text("gestures.mac"),
-        "CooperativeGesturesHandler.MobileHelpText": this.text("gestures.mobile")
+        "CooperativeGesturesHandler.MobileHelpText": this.text("gestures.mobile"),
+        "AttributionControl.ToggleAttribution": this.text("controls.attribution")
       },
-      this.view()
+      this.view(),
+      this.covered()
     );
     try {
       await ensureToken(this.hass);
@@ -34923,6 +35356,12 @@ var MapTimelineCard = class extends i4 {
     } finally {
       this.mapStarting = false;
     }
+  }
+  styleMap() {
+    void this.map?.setStyle(this.options.mapStyle, this.dark(), this.themeColors());
+  }
+  covered() {
+    return this.options.layout === "compact" ? COMPACT_PLAYER_PX : 0;
   }
   moveMap() {
     this.map?.jumpTo(this.view(), this.home());
@@ -34965,100 +35404,178 @@ var MapTimelineCard = class extends i4 {
     const [h4, m3] = [Math.floor(minutes2 / 60), minutes2 % 60];
     return m3 ? this.text("age.hours_minutes", { h: h4, m: m3 }) : this.text("age.hours", { h: h4 });
   }
-  windowText() {
-    const [start, end] = this.window;
-    return this.text("bar.window", { from: this.clock(start), to: this.clock(end), length: this.age(end - start) });
-  }
 };
 MapTimelineCard.styles = [
   r(maplibre_gl_default),
+  lookHeader,
+  lookPills,
   i`
             :host {
                 display: block;
                 height: 100%;
             }
             ha-card {
+                /* ha-card's own transition covers every property, so every change in the card's size would animate. */
+                transition: none;
                 position: relative;
                 overflow: hidden;
-                height: var(--map-height);
                 box-sizing: border-box;
-                container-type: inline-size;
-                --mtc-forecast: var(--accent-color, #b48ead);
-                --mtc-live: var(--success-color, #43a047);
-                --mtc-bar: color-mix(in srgb, var(--card-background-color, var(--ha-card-background, #fff)) 85%, transparent);
+                display: flex;
+                flex-direction: column;
+                --look-pad: 16px;
+                --plate: color-mix(in srgb, var(--card-background-color, #fff) 85%, transparent);
+                --tint: color-mix(in srgb, var(--secondary-text-color) 12%, transparent);
+                --line: var(--state-icon-color, var(--secondary-text-color));
+            }
+            ha-card.narrow {
+                --look-pad: 12px;
+            }
+            .header {
+                box-sizing: border-box;
+                height: ${HEADER_PX}px;
+                padding: 16px var(--look-pad) 12px;
+            }
+            .map-wrap {
+                position: relative;
+                flex: 1 1 0;
+                min-height: 0;
+                overflow: hidden;
             }
             .map {
                 position: absolute;
                 inset: 0;
-                background: var(--secondary-background-color);
             }
-            .map-error {
+            .map-text {
                 position: absolute;
                 inset: 0;
                 display: grid;
                 place-items: center;
                 padding: 16px;
                 text-align: center;
+                font-size: 13px;
                 color: var(--secondary-text-color);
+                background: var(--card-background-color);
             }
             .home-marker {
                 color: var(--primary-text-color);
                 --mdc-icon-size: 22px;
                 filter: drop-shadow(0 0 2px var(--card-background-color, #000));
             }
-            .mark {
+
+            /* over the map */
+            .toggles {
                 position: absolute;
-                top: 1px;
-                width: 4px;
-                height: 6px;
-                margin-left: -2px;
-                border-radius: 1px;
-                background: var(--point-color, var(--primary-color));
+                top: ${MAP_EDGE_PX}px;
+                left: ${MAP_EDGE_PX}px;
+                /* Clear of the buttons at the map's right. */
+                max-width: calc(100% - 62px);
+                max-height: calc(100% - ${2 * MAP_EDGE_PX}px);
+                overflow-y: auto;
+                scrollbar-width: none;
+                /* A focused toggle's outline isn't cut where this scrolls. */
+                margin: -3px;
+                padding: 3px;
+                /* The map is dragged through the gaps. */
+                pointer-events: none;
             }
-            button {
-                font: inherit;
-                color: inherit;
-                cursor: pointer;
+            .compact .toggles {
+                max-height: calc(100% - ${COMPACT_PLAYER_PX + 2 * MAP_EDGE_PX}px);
             }
-            /* Centred under MapLibre's compact attribution button, 24 px wide with a 10 px margin. */
-            .corner {
+            .toggle {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                max-width: 100%;
+                padding-inline-start: 7px;
+                background: var(--plate);
+                pointer-events: auto;
+                --mdc-icon-size: 16px;
+            }
+            .toggle.on {
+                background: color-mix(in srgb, var(--primary-color) 12%, var(--plate));
+            }
+            /* Without a line of text inside it, so the icon is centred whatever line height a frontend gives ha-icon. */
+            .toggle ha-icon,
+            .round ha-icon {
+                flex: none;
+                display: flex;
+                line-height: 0;
+            }
+            .toggle .name {
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .toggle .age {
+                flex: none;
+                font-size: 11px;
+                color: var(--secondary-text-color);
+            }
+            .toggle.warn :is(ha-icon, .age) {
+                color: var(--warning-color, #ffa600);
+            }
+            .note {
+                padding: 4px 8px;
+                border-radius: 3px;
+                font-size: 13px;
+                line-height: 18px;
+                color: var(--secondary-text-color);
+                background: var(--plate);
+            }
+            .controls {
                 position: absolute;
-                z-index: 2;
-                top: 44px;
-                right: 8px;
+                top: ${MAP_EDGE_PX}px;
+                right: ${MAP_EDGE_PX}px;
                 display: flex;
                 flex-direction: column;
                 gap: 8px;
             }
+            .plate {
+                border-radius: 16px;
+                background: var(--plate);
+            }
             .round {
-                width: 28px;
-                height: 28px;
-                padding: 0;
-                border: none;
-                border-radius: 50%;
+                flex: none;
                 display: grid;
                 place-items: center;
-                background: var(--mtc-bar);
-                --mdc-icon-size: 18px;
+                box-sizing: border-box;
+                width: 32px;
+                height: 32px;
+                padding: 0;
+                border: 0;
+                border-radius: 50%;
+                background: none;
+                color: var(--secondary-text-color);
+                line-height: 0;
+                cursor: pointer;
+                --mdc-icon-size: 20px;
             }
-            /* Without a line of text inside it, so the icon is centred whatever line height a frontend gives ha-icon. */
-            .round ha-icon {
-                display: flex;
+            .round.on {
+                color: var(--primary-color);
+            }
+            .round:disabled {
+                cursor: default;
+                opacity: 0.35;
             }
             .legends {
                 position: absolute;
                 z-index: 3;
-                top: 10px;
-                right: 48px;
-                max-width: calc(100% - 64px);
-                max-height: calc(100% - 140px);
+                left: ${MAP_EDGE_PX}px;
+                bottom: ${MAP_EDGE_PX}px;
+                box-sizing: border-box;
+                max-width: calc(100% - 62px);
+                max-height: calc(100% - ${2 * MAP_EDGE_PX}px);
                 overflow: auto;
                 padding: 8px 10px;
-                border-radius: 6px;
+                border-radius: 8px;
                 /* Servers draw their legends for a white page. */
                 background: #fff;
                 color: #212121;
                 font-size: 12px;
+            }
+            .compact .legends {
+                bottom: ${COMPACT_PLAYER_PX + MAP_EDGE_PX}px;
+                max-height: calc(100% - ${COMPACT_PLAYER_PX + 2 * MAP_EDGE_PX}px);
             }
             .legends h4 {
                 margin: 6px 0 4px;
@@ -35071,233 +35588,213 @@ MapTimelineCard.styles = [
                 display: block;
                 max-width: 100%;
             }
-            .overlay {
-                position: absolute;
-                z-index: 2;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: var(--mtc-bar);
+            /* MapLibre's button for the sources is white whatever the theme, so it is drawn as the card's own. */
+            .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact {
+                min-height: 32px;
+                margin: 0 ${MAP_EDGE_PX}px ${MAP_EDGE_PX}px;
+                padding: 7px 38px 7px 12px;
+                box-sizing: border-box;
+                border-radius: 16px;
+                font: 11px/18px var(--ha-font-family-body, Roboto, sans-serif);
+                color: var(--secondary-text-color);
+                background: var(--plate);
             }
-            .bar {
+            .compact .maplibregl-ctrl-bottom-right {
+                bottom: ${COMPACT_PLAYER_PX}px;
+            }
+            .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) {
+                width: 32px;
+                padding: 0;
+            }
+            .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact-show {
+                background: var(--card-background-color);
+            }
+            .maplibregl-ctrl-attrib a {
+                color: inherit;
+            }
+            .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button,
+            .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                background: none;
+            }
+            .maplibregl-ctrl-attrib-button::before {
+                content: "";
+                position: absolute;
+                inset: 6px;
+                background: var(--secondary-text-color);
+                mask: ${r(INFO_ICON)} center / 20px no-repeat;
+            }
+
+            /* the player */
+            .player {
+                flex: none;
+                box-sizing: border-box;
+            }
+            .full .player {
+                height: ${PLAYER_PX}px;
+                padding: 6px var(--look-pad) 7px;
+            }
+            .compact .player {
+                position: absolute;
+                left: ${MAP_EDGE_PX}px;
+                right: ${MAP_EDGE_PX}px;
+                bottom: ${MAP_EDGE_PX}px;
+                height: ${COMPACT_PLAYER_PX - MAP_EDGE_PX}px;
+                padding: 0 8px 0 4px;
+                border-radius: 20px;
+                background: var(--plate);
+            }
+            .line {
                 display: flex;
                 align-items: center;
                 gap: 8px;
-                min-height: 44px;
-                padding: 4px 10px 0 4px;
+                min-width: 0;
             }
-            .play {
+            /* The button's icon starts where the timeline does. */
+            .full .line {
+                margin-inline-start: -6px;
+            }
+            .time {
                 flex: none;
-                width: 36px;
-                height: 36px;
-                padding: 0;
-                border: none;
-                border-radius: 50%;
-                background: none;
-                display: grid;
-                place-items: center;
-            }
-            .badge {
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-                padding: 3px 10px;
-                border-radius: 14px;
-                font-size: 13px;
-                font-weight: 500;
+                font-size: 16px;
+                line-height: 24px;
                 white-space: nowrap;
+                font-variant-numeric: tabular-nums;
+                color: var(--primary-text-color);
             }
-            .badge .dot {
-                width: 8px;
-                height: 8px;
-                border-radius: 50%;
-                background: var(--mtc-live);
+            .compact .time {
+                font-size: 13px;
             }
-            .badge.live {
-                color: var(--mtc-live);
-                background: color-mix(in srgb, var(--mtc-live) 18%, transparent);
-            }
-            .badge.live .dot {
-                animation: pulse 2s infinite;
-            }
-            .badge.back {
-                margin-left: auto;
-                border: 1px solid var(--divider-color);
-                background: none;
-            }
-            .badge.back .dot {
-                background: none;
-                border: 2px solid var(--mtc-live);
-                width: 6px;
-                height: 6px;
-            }
-            @keyframes pulse {
-                50% {
-                    opacity: 0.3;
-                }
-            }
-            @media (prefers-reduced-motion: reduce) {
-                .badge.live .dot {
-                    animation: none;
-                }
-            }
-            .updated,
-            .window {
+            .relative {
+                flex: 1 1 0;
+                min-width: 0;
                 font-size: 12px;
+                line-height: 18px;
                 color: var(--secondary-text-color);
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
-                min-width: 0;
             }
-            .window {
-                flex: 1;
-                text-align: right;
+            .live {
+                flex: none;
             }
-            /* On a narrow card the window's times don't fit beside the time played, and its handles on the track show it. */
-            @container (max-width: 600px) {
-                .window {
-                    display: none;
-                }
-                .badge.back {
-                    margin-left: auto;
-                }
-            }
-            .time {
-                white-space: nowrap;
-                font-variant-numeric: tabular-nums;
-            }
-            .time b {
-                font-size: 16px;
-                font-weight: 500;
-            }
-            .time .relative {
-                margin-left: 6px;
-                font-size: 13px;
-                color: var(--secondary-text-color);
-            }
-            .time.forecast b,
-            .time.forecast .relative {
-                color: var(--mtc-forecast);
-            }
-            .track-wrap {
-                padding: 0 14px;
+            .live.on {
+                cursor: default;
             }
             .track {
                 position: relative;
-                height: 38px;
-                touch-action: none;
+                height: 32px;
+                /* A swipe up or down over it still scrolls the page. */
+                touch-action: pan-y;
                 user-select: none;
                 cursor: pointer;
+            }
+            .compact .track {
+                flex: 1 1 0;
+                min-width: 0;
+                margin: 0 6px;
             }
             .rail,
             .chosen {
                 position: absolute;
-                top: 13px;
+                top: 14px;
                 height: 4px;
-                display: flex;
-                overflow: hidden;
                 border-radius: 2px;
             }
             .rail {
-                left: 0;
-                right: 0;
-                opacity: 0.3;
+                inset-inline: 0;
+                background: color-mix(in srgb, var(--secondary-text-color) 24%, transparent);
             }
-            .past {
-                background: var(--state-icon-color, var(--primary-color));
+            .chosen {
+                background: var(--line);
             }
-            .ahead {
-                flex: 1;
-                background: var(--mtc-forecast);
-            }
-            .chosen .ahead {
-                background: repeating-linear-gradient(
-                    90deg,
-                    var(--mtc-forecast) 0 6px,
-                    color-mix(in srgb, var(--mtc-forecast) 45%, transparent) 6px 9px
-                );
+            /* Striped rather than in a colour of its own, as a theme's accent can be its primary colour too. */
+            .chosen.ahead {
+                background: repeating-linear-gradient(90deg, var(--line) 0 5px, transparent 5px 9px);
             }
             .now-tick {
                 position: absolute;
-                top: 8px;
+                top: 9px;
                 width: 2px;
                 height: 14px;
                 margin-left: -1px;
                 background: var(--primary-text-color);
             }
+            .mark {
+                position: absolute;
+                top: 2px;
+                width: 3px;
+                height: 6px;
+                margin-left: -1.5px;
+                border-radius: 1px;
+                background: var(--point-color, var(--primary-color));
+            }
             .handle {
                 position: absolute;
-                top: 6px;
-                width: 10px;
-                height: 18px;
-                margin-left: -5px;
+                top: 8px;
+                width: 6px;
+                height: 16px;
+                margin-left: -3px;
                 border-radius: 3px;
-                background: var(--primary-text-color);
+                background: var(--line);
                 cursor: ew-resize;
+            }
+            /* Wide enough for a finger. */
+            .handle::before {
+                content: "";
+                position: absolute;
+                inset: -8px -10px;
             }
             .knob {
                 position: absolute;
-                top: 8px;
+                top: 9px;
                 width: 14px;
                 height: 14px;
                 margin-left: -7px;
                 border-radius: 50%;
-                background: var(--primary-text-color);
+                background: var(--primary-color);
                 box-shadow: 0 0 3px rgb(0 0 0 / 50%);
                 pointer-events: none;
             }
-            .label {
-                position: absolute;
-                top: 22px;
-                font-size: 10px;
-                color: var(--secondary-text-color);
-            }
-            .label.last {
-                right: 0;
-            }
-            .chips {
+            .axis {
+                container-type: inline-size;
+                position: relative;
                 display: flex;
-                gap: 6px;
-                overflow-x: auto;
-                padding: 4px 12px 10px;
-                scrollbar-width: none;
-            }
-            .chips.empty {
-                font-size: 13px;
+                justify-content: space-between;
+                height: 15px;
+                font-size: 10.5px;
+                line-height: 15px;
                 color: var(--secondary-text-color);
             }
-            .chip {
-                display: inline-flex;
-                align-items: center;
-                gap: 4px;
-                flex: none;
-                padding: 3px 10px 3px 7px;
-                border: 1px solid var(--divider-color);
-                border-radius: 16px;
-                background: none;
-                font-size: 13px;
-                white-space: nowrap;
-                --mdc-icon-size: 16px;
+            .axis .now {
+                position: absolute;
+                transform: translateX(-50%);
             }
-            .chip.on {
-                border-color: var(--primary-color);
-                background: color-mix(in srgb, var(--primary-color) 35%, transparent);
+            /* Narrower than this, it can run into the times at the ends. */
+            @container (max-width: 260px) {
+                .axis .now {
+                    display: none;
+                }
             }
-            .chip .note {
-                margin-left: 2px;
-                font-size: 12px;
-                color: var(--secondary-text-color);
+            :is(.round, .handle, .knob):focus-visible {
+                outline: 2px solid var(--primary-color);
+                outline-offset: 1px;
             }
-            .chip.warn {
-                border-color: var(--warning-color, #ffa600);
-            }
-            .chip.warn .note,
-            .chip.warn ha-icon {
-                color: var(--warning-color, #ffa600);
-            }
-            .maplibregl-ctrl-attrib {
-                font-size: 11px;
+            @media (hover: hover) {
+                .round:not(.on, :disabled):hover {
+                    color: var(--primary-text-color);
+                }
+                .round:not(:disabled):hover {
+                    background: var(--tint);
+                }
+                .handle:hover {
+                    background: var(--primary-text-color);
+                }
+                .maplibregl-ctrl-attrib-button:hover::before {
+                    background: var(--primary-text-color);
+                }
             }
         `
 ];
@@ -35327,7 +35824,10 @@ __decorateClass([
 ], MapTimelineCard.prototype, "at", 2);
 __decorateClass([
   r5()
-], MapTimelineCard.prototype, "window", 2);
+], MapTimelineCard.prototype, "chosen", 2);
+__decorateClass([
+  r5()
+], MapTimelineCard.prototype, "narrow", 2);
 __decorateClass([
   r5()
 ], MapTimelineCard.prototype, "legendOpen", 2);
@@ -35340,6 +35840,13 @@ __decorateClass([
 __decorateClass([
   r5()
 ], MapTimelineCard.prototype, "updatedAt", 2);
+function ends({ times }) {
+  return [times[0], times[times.length - 1]];
+}
+function scale(timeline) {
+  const [first, last] = ends(timeline);
+  return (time) => `${(Math.min(Math.max((time - first) / Math.max(1, last - first), 0), 1) * 100).toFixed(3)}%`;
+}
 function previousOf(times, time) {
   return [...times].reverse().find((candidate) => candidate < time) ?? time;
 }

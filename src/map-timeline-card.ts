@@ -10,29 +10,37 @@ import maplibreCss from "maplibre-gl/dist/maplibre-gl.css?raw";
 
 import type { GeoJsonData } from "./geojson";
 import "./editor";
-import { eventOpacity, geoEvents } from "./geolocation";
+import { eventOpacity, geoChanged, geoEvents } from "./geolocation";
 import type { HomeAssistant } from "./hass";
-import { gridMinRows } from "./height";
+import { gridRows, heightStyle, rowsHeight, validHeight, validRows, type SizeConfig } from "./list-size";
 import { browserLanguage, translate } from "./localize/localize";
+import { lookHeader, lookPills } from "./look";
 import { frameKey, TimelineMap, type DrawnFrame, type DrawnPoint, type DrawnShape, type MapView } from "./map";
 import { ensureToken, MapError } from "./map-tiles";
 import { readThemeColors } from "./map-theme";
-import { isFeatureSource, MIN_MAP_HEIGHT, parseOptions, type CardOptions, type SourceOptions } from "./options";
-import { fillLimit, filledHeight, filledStyle, validRowStep, type RowStepConfig } from "./rows";
+import { invalid, isFeatureSource, parseOptions, type CardOptions, type SourceOptions } from "./options";
+import { COMPACT_PLAYER_PX, hasHeader, HEADER_PX, minimumRows, naturalHeight, PLAYER_PX } from "./size";
 import { advanced, loadSource, readKey, type LoadedSource } from "./sources";
-import { clock, defaultWindow, frameAt, frameFor, isStale, MIN_STEP, sourcesTimeline, type Timeline } from "./time";
+import { clock, frameAt, frameFor, isStale, MIN_STEP, playedWindow, sourcesTimeline, type Timeline } from "./time";
 
 /** Replaced at build time with the version in package.json. */
 declare const __CARD_VERSION__: string;
 
 /** Home Assistant's own primary colour, for a theme that sets none. */
 const DEFAULT_PRIMARY = "#03a9f4";
-/** The card's border, above and below. */
-const BORDER_PX = 2;
-/** How often the ages on the chips are redrawn between the sources' own updates. */
+/** Under this width the card's padding is 12 px. */
+const NARROW_PX = 400;
+/** How far what is over the map keeps from its edges. */
+const MAP_EDGE_PX = 10;
+/** How near the timeline's ends, as shares of it, the text for now would run into the times there. */
+const AXIS_CLEAR = 0.15;
+/** How often the ages on the toggles are redrawn between the sources' own updates. */
 const TICK_MS = 30_000;
 /** A source that couldn't be read is asked again after this long, whatever its step. */
 const RETRY_S = 60;
+
+/** MDI's information-outline, for MapLibre's button, which takes no element of the card's own. */
+const INFO_ICON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z'/%3E%3C/svg%3E")`;
 
 console.info(
     `%c  MAP-TIMELINE-CARD \n%c  ${__CARD_VERSION__}    `,
@@ -62,6 +70,9 @@ interface SourceState {
 
 type Mode = "live" | "play";
 
+/** What can be moved along the timeline: the ends of the window played, and the time shown. */
+type Grip = "start" | "end" | "position";
+
 export class MapTimelineCard extends LitElement {
     @property({ attribute: false }) public hass?: HomeAssistant;
     /** "grid" in a sections view, where the rows set in its layout tab hold the card to a height. */
@@ -72,16 +83,19 @@ export class MapTimelineCard extends LitElement {
     @state() private enabled: boolean[] = [];
     @state() private mode: Mode = "live";
     @state() private playing = false;
-    /** The time shown while playing, and the window played, in seconds. */
+    /** The time shown while playing, in seconds. */
     @state() private at = 0;
-    @state() private window: [number, number] = [0, 0];
+    /** The window played as moved with its handles, or null for the default one. */
+    @state() private chosen: [number, number] | null = null;
+    @state() private narrow = false;
     @state() private legendOpen = false;
     @state() private region = false;
     @state() private mapError = "";
     /** When a source was last read, in milliseconds. */
     @state() private updatedAt = 0;
 
-    private config: RowStepConfig = {};
+    private config: SizeConfig = {};
+    private resizer?: ResizeObserver;
     private map?: TimelineMap;
     private mapStarting = false;
     private ticker?: ReturnType<typeof setInterval>;
@@ -102,10 +116,11 @@ export class MapTimelineCard extends LitElement {
 
     public setConfig(config: Record<string, unknown>): void {
         const options = parseOptions(config);
-        if (!validRowStep(config as RowStepConfig)) throw new Error(translate(browserLanguage(), "config.invalid_row_step"));
-        // Only what places the card in the grid: map_height is its height, so the shared height modes aren't taken.
-        const { grid_options, layout_options, row_step } = config as RowStepConfig;
-        this.config = { grid_options, layout_options, row_step };
+        const own = config as SizeConfig;
+        const least = minimumRows(options);
+        if (!validRows(own, least)) throw invalid("rows", { min: least });
+        if (!validHeight(own, least)) throw invalid("height", { min: rowsHeight(least) });
+        this.config = own;
         const previous = this.options;
         this.options = options;
         // Sources read differently are read again from the start. A change to how they are only drawn (a name, an icon, a
@@ -122,205 +137,294 @@ export class MapTimelineCard extends LitElement {
             this.goLive();
             if (this.isConnected && this.hass) this.startSources();
         }
-        void this.map?.setStyle(options.mapStyle, this.dark(), this.themeColors());
+        this.styleMap();
+        this.map?.setCovered(this.covered());
         if (previous && (previous.zoom !== options.zoom || previous.regionZoom !== options.regionZoom || previous.zone !== options.zone)) {
             this.moveMap();
         }
     }
 
     public getCardSize(): number {
-        return Math.ceil((this.options?.mapHeight ?? 440) / 50);
+        if (!this.options) return 1;
+        const rows = this.config.grid_options?.rows ?? gridRows(this.config);
+        return Math.ceil((typeof rows === "number" ? rowsHeight(rows) : naturalHeight(this.options, undefined)) / 50);
     }
 
+    /** With no rows or height of its own the card has the height its options give it, which the layout tab calls automatic. */
     public getGridOptions(): Record<string, unknown> {
-        return { columns: "full", min_columns: 6, rows: "auto", min_rows: gridMinRows(MIN_MAP_HEIGHT) };
+        const rows = gridRows(this.config);
+        return {
+            columns: this.options?.layout === "compact" ? 12 : "full",
+            min_columns: this.options?.layout === "compact" ? 9 : 6,
+            min_rows: this.options ? minimumRows(this.options) : 1,
+            ...(rows === undefined ? {} : { rows }),
+        };
     }
 
     public connectedCallback(): void {
         super.connectedCallback();
-        this.ticker = setInterval(() => this.requestUpdate(), TICK_MS);
+        this.ticker = setInterval(() => {
+            // A map style that couldn't be loaded is asked for again.
+            this.styleMap();
+            this.requestUpdate();
+        }, TICK_MS);
+        this.resizer = new ResizeObserver(([entry]) => {
+            const width = entry?.contentRect.width ?? 0;
+            this.narrow = width > 0 && width < NARROW_PX;
+        });
+        this.resizer.observe(this);
+        // A card moved on the page lost its map, and shouldUpdate would wait for a change before drawing it again.
+        this.mapError = "";
+        this.requestUpdate();
         if (this.hass && this.options) this.startSources();
     }
 
     public disconnectedCallback(): void {
         super.disconnectedCallback();
         clearInterval(this.ticker);
+        this.resizer?.disconnect();
         this.stopSources();
         this.pause();
         this.map?.destroy();
         this.map = undefined;
     }
 
+    protected shouldUpdate(changed: PropertyValues): boolean {
+        const previous = changed.get("hass") as HomeAssistant | undefined;
+        if (!previous || changed.size > 1 || !this.hass || !this.options) return true;
+        // Home Assistant hands the card every state change in the house; only these are drawn.
+        return (
+            previous.locale !== this.hass.locale ||
+            previous.language !== this.hass.language ||
+            previous.themes?.darkMode !== this.hass.themes?.darkMode ||
+            previous.themes?.theme !== this.hass.themes?.theme ||
+            previous.selectedTheme !== this.hass.selectedTheme ||
+            (this.options.sources.some((source) => source.type === "geo_location") && geoChanged(previous.states, this.hass.states))
+        );
+    }
+
     protected updated(changed: PropertyValues): void {
         if (changed.has("hass") && this.hass && !changed.get("hass")) this.startSources();
         if (this.hass && !this.map && !this.mapStarting && !this.mapError && this.renderRoot.querySelector(".map")) void this.startMap();
-        if (changed.has("hass") && this.map) void this.map.setStyle(this.options!.mapStyle, this.dark(), this.themeColors());
+        if (changed.has("hass")) this.styleMap();
         this.draw();
     }
 
     protected render(): TemplateResult | typeof nothing {
         if (!this.options || !this.hass) return nothing;
-        const legends = this.options.sources
-            .map((source, i) => ({ name: source.name, legend: this.enabled[i] ? this.sources[i]?.loaded?.legend : null }))
-            .filter((entry) => entry.legend);
-        const fill = fillLimit(this.config, this.layout, MIN_MAP_HEIGHT)
-            ? filledHeight(this.options.mapHeight + BORDER_PX, this.config)
-            : 0;
-        const held = filledStyle(this.config, this.layout, MIN_MAP_HEIGHT, fill);
+        const { layout, title, icon } = this.options;
+        const height = heightStyle(this.config, this.layout) || `height: ${naturalHeight(this.options, this.layout)}px`;
         return html`
-            <ha-card style="--map-height:${this.options.mapHeight}px;${held}">
-                <div class="map"></div>
-                ${this.mapError ? html`<div class="map-error">${this.mapError}</div>` : nothing}
-                <div class="corner">
-                    ${
-                        legends.length
-                            ? html`<button
-                                  class="round"
-                                  @click=${() => (this.legendOpen = !this.legendOpen)}
-                                  title=${this.text("controls.legend")}
-                              >
-                                  <ha-icon icon="mdi:palette-outline"></ha-icon>
-                              </button>`
-                            : nothing
-                    }
-                    <button class="round" @click=${this.toggleView} title=${this.text(this.region ? "controls.local" : "controls.region")}>
-                        <ha-icon icon=${this.region ? "mdi:home-map-marker" : "mdi:map-outline"}></ha-icon>
-                    </button>
-                </div>
+            <ha-card class=${classMap({ [layout]: true, narrow: this.narrow })} style=${height}>
                 ${
-                    this.legendOpen && legends.length
-                        ? html`<div class="legends">
-                              ${legends.map(
-                                  (entry) =>
-                                      html`<h4>${entry.name}</h4>
-                                          <img src=${entry.legend!} alt="" />`,
-                              )}
+                    hasHeader(this.options)
+                        ? html`<div class="look-header header">
+                              ${icon ? html`<span class="look-disc"><ha-icon .icon=${icon}></ha-icon></span>` : nothing}
+                              <span class="look-title" title=${title}>${title}</span>
                           </div>`
                         : nothing
                 }
-                <div class="overlay">${this.mode === "live" ? this.liveBar() : this.playBar()}${this.chips()}</div>
+                <div class="map-wrap">
+                    <div class="map"></div>
+                    ${this.map || this.mapError ? nothing : html`<div class="map-text">${this.text("map.loading")}</div>`} ${this.toggles()}
+                    ${this.controls()} ${layout === "compact" ? this.playerPart() : nothing}
+                    ${this.mapError ? html`<div class="map-text">${this.mapError}</div>` : nothing}
+                </div>
+                ${layout === "full" ? this.playerPart() : nothing}
             </ha-card>
         `;
     }
 
-    /* ---------------- the bar ---------------- */
+    /* ---------------- over the map ---------------- */
 
-    private liveBar(): TemplateResult {
-        return html`<div class="bar">
-            <button class="play" @click=${this.startPlaying} title=${this.text("controls.play")}>
-                <ha-icon icon="mdi:play"></ha-icon>
-            </button>
-            <span class="badge live"><span class="dot"></span>${this.text("bar.live")}</span>
-            <span class="updated">${this.updatedAt ? this.text("bar.updated", { time: this.clock(this.updatedAt / 1000) }) : ""}</span>
-        </div>`;
-    }
-
-    private playBar(): TemplateResult {
-        const timeline = this.timeline();
-        const now = Date.now() / 1000;
-        const ahead = this.at > now;
-        const minutes = Math.round((this.at - now) / 60);
-        const relative =
-            Math.abs(minutes) < 1
-                ? this.text("bar.now")
-                : ahead
-                  ? this.text("bar.ahead", { n: minutes })
-                  : this.text("bar.ago", { n: -minutes });
-        return html`<div class="bar">
-                <button
-                    class="play"
-                    @click=${() => (this.playing ? this.pause() : this.play())}
-                    title=${this.text(this.playing ? "controls.pause" : "controls.play")}
-                >
-                    <ha-icon icon=${this.playing ? "mdi:pause" : "mdi:play"}></ha-icon>
-                </button>
-                <span class=${classMap({ time: true, forecast: ahead })}
-                    ><b>${this.clock(this.at)}</b><span class="relative">${relative}</span></span
-                >
-                <span class="window">${this.windowText()}</span>
-                <button class="badge back" @click=${this.goLive} title=${this.text("controls.back_live")}>
-                    <span class="dot"></span>${this.text("bar.live")}
-                </button>
-            </div>
-            ${timeline ? this.track(timeline, now) : nothing}`;
-    }
-
-    private track(timeline: Timeline, now: number): TemplateResult {
-        const first = timeline.times[0];
-        const span = Math.max(1, timeline.times[timeline.times.length - 1] - first);
-        const at = (time: number) => `${(Math.min(Math.max(time - first, 0), span) / span) * 100}%`;
-        const nowAt = Math.min(Math.max(now, first), first + span);
-        const [start, end] = this.window;
-        return html`<div class="track-wrap">
-            <div class="track" @pointerdown=${this.grab}>
-                <div class="rail"><span class="past" style="width:${at(nowAt)}"></span><span class="ahead"></span></div>
-                <div class="chosen" style="left:${at(start)};width:calc(${at(end)} - ${at(start)})">
-                    <span
-                        class="past"
-                        style="width:${end > start ? (Math.min(Math.max(nowAt - start, 0), end - start) / (end - start)) * 100 : 0}%"
-                    ></span
-                    ><span class="ahead"></span>
-                </div>
-                ${now > first && now < first + span ? html`<span class="now-tick" style="left:${at(now)}"></span>` : nothing}
-                ${this.options!.sources.flatMap((source, i) =>
-                    this.enabled[i] && isFeatureSource(source.type) && source.timelineMarks
-                        ? this.featureTimes(i)
-                              .filter((time) => time >= first && time <= first + span)
-                              .map((time) => html`<span class="mark" style="left:${at(time)};${colorStyle(source.color)}"></span>`)
-                        : [],
-                )}
-                <span class="handle" data-handle="0" style="left:${at(start)}"></span>
-                <span class="handle" data-handle="1" style="left:${at(end)}"></span>
-                <span class="knob" style="left:${at(this.at)}"></span>
-                <span class="label first">${this.clock(first)}</span>
-                <span class="label last">${this.clock(first + span)}</span>
-            </div>
-        </div>`;
-    }
-
-    private chips(): TemplateResult {
-        const now = Date.now() / 1000;
-        if (!this.options!.sources.length) return html`<div class="chips empty">${this.text("bar.no_sources")}</div>`;
-        return html`<div class="chips">
-            ${this.options!.sources.map((source, i) => {
-                const state = this.sources[i];
-                const on = this.enabled[i];
-                let note = "";
-                let title = "";
-                let warn = false;
-                // A source that can't be read says so while playing too; its age and its loading are for live only.
-                if (on && state.error) {
-                    note = this.text("chip.failed");
-                    title = this.text("chip.error", { reason: state.error });
-                    warn = true;
-                } else if (on && this.mode === "live" && isFeatureSource(source.type)) {
-                    // Features have no frames to fall behind on, so their chip shows only how old the newest is.
-                    const times = this.featureTimes(i);
-                    if (source.type === "geojson" && !state.loaded) note = this.text("chip.loading");
-                    else if (times.length) note = this.age(now - Math.max(...times));
-                } else if (on && this.mode === "live") {
-                    const loaded = state.loaded;
-                    if (loaded?.kind !== "images") {
-                        note = this.text("chip.loading");
-                    } else {
-                        const newest = frameAt(loaded.frames, now);
-                        if (newest === null) {
-                            note = this.text("chip.only_ahead");
-                        } else {
-                            note = this.age(now - newest);
-                            if (isStale(state.advancedAt / 1000, now, source.staleSteps, loaded.step)) {
-                                warn = true;
-                                title = this.text("chip.stale", { age: this.age(now - state.advancedAt / 1000) });
-                            }
-                        }
-                    }
+    private controls(): TemplateResult {
+        const legends = this.options!.sources.flatMap((source, i) => {
+            const image = this.enabled[i] ? this.sources[i]?.loaded?.legend : null;
+            return image ? [{ name: source.name, image }] : [];
+        });
+        const button = (icon: string, label: string, click: () => void) =>
+            html`<button class="round" title=${label} aria-label=${label} @click=${click}><ha-icon icon=${icon}></ha-icon></button>`;
+        const legend = this.text("controls.legend");
+        return html`<div class="controls">
+                ${
+                    this.options!.layout === "full"
+                        ? html`<div class="plate">
+                              ${button("mdi:plus", this.text("controls.zoom_in"), () => this.map?.zoom(1))}
+                              ${button("mdi:minus", this.text("controls.zoom_out"), () => this.map?.zoom(-1))}
+                          </div>`
+                        : nothing
                 }
-                return html`<button class=${classMap({ chip: true, on, warn })} title=${title} @click=${() => this.toggleSource(i)}>
-                    <ha-icon icon=${warn ? "mdi:alert-outline" : source.icon || "mdi:layers-outline"}></ha-icon>${source.name}${
-                        note ? html`<span class="note">${note}</span>` : nothing
-                    }
+                <div class="plate">
+                    ${button(
+                        this.region ? "mdi:home-map-marker" : "mdi:map-outline",
+                        this.text(this.region ? "controls.local" : "controls.region"),
+                        this.toggleView,
+                    )}
+                </div>
+                ${
+                    legends.length
+                        ? html`<div class="plate">
+                              <button
+                                  class=${classMap({ round: true, on: this.legendOpen })}
+                                  title=${legend}
+                                  aria-label=${legend}
+                                  aria-pressed=${this.legendOpen ? "true" : "false"}
+                                  @click=${() => (this.legendOpen = !this.legendOpen)}
+                              >
+                                  <ha-icon icon="mdi:palette-outline"></ha-icon>
+                              </button>
+                          </div>`
+                        : nothing
+                }
+            </div>
+            ${
+                this.legendOpen && legends.length
+                    ? html`<div class="legends">
+                          ${legends.map(
+                              (entry) =>
+                                  html`<h4>${entry.name}</h4>
+                                      <img src=${entry.image} alt="" />`,
+                          )}
+                      </div>`
+                    : nothing
+            }`;
+    }
+
+    private toggles(): TemplateResult {
+        const { sources } = this.options!;
+        if (!sources.length) return html`<div class="toggles"><div class="note">${this.text("bar.no_sources")}</div></div>`;
+        const now = Date.now() / 1000;
+        return html`<div class="toggles look-pills">
+            ${sources.map((source, i) => {
+                const on = this.enabled[i];
+                const { note, title, warn } = this.sourceNote(i, now);
+                return html`<button
+                    class=${classMap({ "look-pill": true, toggle: true, on, warn })}
+                    title=${title || source.name}
+                    aria-pressed=${on ? "true" : "false"}
+                    @click=${() => this.toggleSource(i)}
+                >
+                    <ha-icon icon=${warn ? "mdi:alert-outline" : source.icon || "mdi:layers-outline"}></ha-icon
+                    ><span class="name">${source.name}</span>${note ? html`<span class="age">${note}</span>` : nothing}
                 </button>`;
             })}
+        </div>`;
+    }
+
+    /** What a source's toggle says after its name: how old its newest picture is, or that something is wrong with it. */
+    private sourceNote(i: number, now: number): { note: string; title: string; warn: boolean } {
+        const source = this.options!.sources[i];
+        const { error, loaded, advancedAt } = this.sources[i];
+        const say = (note: string, title = "", warn = false) => ({ note, title, warn });
+        if (!this.enabled[i]) return say("");
+        // A source that can't be read says so while playing too; its age and its loading are for live only.
+        if (error) return say(this.text("chip.failed"), this.text("chip.error", { reason: error }), true);
+        if (this.mode !== "live") return say("");
+        if (isFeatureSource(source.type)) {
+            // Features have no frames to fall behind on, so only how old the newest is is shown.
+            if (source.type === "geojson" && !loaded) return say(this.text("chip.loading"));
+            const times = this.featureTimes(i);
+            return say(times.length ? this.age(now - Math.max(...times)) : "");
+        }
+        if (loaded?.kind !== "images") return say(this.text("chip.loading"));
+        const newest = frameAt(loaded.frames, now);
+        if (newest === null) return say(this.text("chip.only_ahead"));
+        const stale = isStale(advancedAt / 1000, now, source.staleSteps, loaded.step);
+        return say(this.age(now - newest), stale ? this.text("chip.stale", { age: this.age(now - advancedAt / 1000) }) : "", stale);
+    }
+
+    /* ---------------- the player ---------------- */
+
+    private playerPart(): TemplateResult {
+        const timeline = this.timeline();
+        const now = Date.now() / 1000;
+        const live = this.mode === "live";
+        const label = this.text(this.playing ? "controls.pause" : "controls.play");
+        const play = html`<button
+            class="round play"
+            title=${label}
+            aria-label=${label}
+            ?disabled=${!timeline}
+            @click=${() => (this.playing ? this.pause() : live ? this.startPlaying() : this.play())}
+        >
+            <ha-icon icon=${this.playing ? "mdi:pause" : "mdi:play"}></ha-icon>
+        </button>`;
+        const time = html`<span class="time">${this.clock(live ? now : this.at)}</span>`;
+        const back = html`<button
+            class=${classMap({ "look-pill": true, live: true, on: live })}
+            title=${live ? nothing : this.text("controls.back_live")}
+            aria-pressed=${live ? "true" : "false"}
+            @click=${this.goLive}
+        >
+            ${this.text("bar.live")}
+        </button>`;
+        if (this.options!.layout === "compact") {
+            return html`<div class="player line">${play}${time}${this.track(timeline, now)}${back}</div>`;
+        }
+        return html`<div class="player">
+            <div class="line">${play}${time}<span class="relative">${this.relative(now)}</span>${back}</div>
+            ${this.track(timeline, now)} ${this.axis(timeline, now)}
+        </div>`;
+    }
+
+    /** Live, when the sources were last read. Playing, how far from now the time shown is. */
+    private relative(now: number): string {
+        if (this.mode === "live") return this.updatedAt ? this.text("bar.updated", { time: this.clock(this.updatedAt / 1000) }) : "";
+        const minutes = Math.round((this.at - now) / 60);
+        if (minutes === 0) return this.text("bar.now");
+        return minutes > 0 ? this.text("bar.ahead", { n: minutes }) : this.text("bar.ago", { n: -minutes });
+    }
+
+    /** The timeline, its place held empty until a source has been read. */
+    private track(timeline: Timeline | null, now: number): TemplateResult {
+        if (!timeline) return html`<div class="track"><div class="rail"></div></div>`;
+        const at = scale(timeline);
+        const [first, last] = ends(timeline);
+        const [start, end] = this.window(timeline);
+        const shown = Math.min(Math.max(this.mode === "live" ? now : this.at, first), last);
+        const turn = Math.min(Math.max(now, start), end);
+        const grip = (which: Grip, time: number) =>
+            html`<span
+                class=${which === "position" ? "knob" : "handle"}
+                data-grip=${which}
+                style="left:${at(time)}"
+                role="slider"
+                tabindex="0"
+                aria-label=${this.text(`bar.${which}`)}
+                aria-valuemin=${which === "position" ? start : first}
+                aria-valuemax=${which === "position" ? end : last}
+                aria-valuenow=${Math.round(time)}
+                aria-valuetext=${this.clock(time)}
+                @keydown=${(event: KeyboardEvent) => this.press(event, which)}
+            ></span>`;
+        return html`<div class="track" @pointerdown=${this.grab}>
+            <div class="rail"></div>
+            <div class="chosen" style="left:${at(start)};width:calc(${at(turn)} - ${at(start)})"></div>
+            <div class="chosen ahead" style="left:${at(turn)};width:calc(${at(end)} - ${at(turn)})"></div>
+            ${now > first && now < last ? html`<span class="now-tick" style="left:${at(now)}"></span>` : nothing}
+            ${this.options!.sources.flatMap((source, i) =>
+                this.enabled[i] && isFeatureSource(source.type) && source.timelineMarks
+                    ? this.featureTimes(i)
+                          .filter((time) => time >= first && time <= last)
+                          .map((time) => html`<span class="mark" style="left:${at(time)};${colorStyle(source.color)}"></span>`)
+                    : [],
+            )}
+            ${grip("start", start)} ${grip("end", end)} ${grip("position", shown)}
+        </div>`;
+    }
+
+    private axis(timeline: Timeline | null, now: number): TemplateResult {
+        if (!timeline) return html`<div class="axis"></div>`;
+        const [first, last] = ends(timeline);
+        const share = (now - first) / Math.max(1, last - first);
+        return html`<div class="axis">
+            <span>${this.clock(first)}</span>
+            ${
+                share > AXIS_CLEAR && share < 1 - AXIS_CLEAR
+                    ? html`<span class="now" style="left:${scale(timeline)(now)}">${this.text("bar.now")}</span>`
+                    : nothing
+            }
+            <span>${this.clock(last)}</span>
         </div>`;
     }
 
@@ -329,13 +433,15 @@ export class MapTimelineCard extends LitElement {
     private startPlaying = (): void => {
         const timeline = this.timeline();
         if (!timeline) return;
-        const now = Date.now() / 1000;
-        const [start, end] = defaultWindow(timeline, now);
-        this.window = [timeline.times[start], timeline.times[end]];
-        this.at = this.window[0];
+        this.at = this.window(timeline)[0];
         this.mode = "play";
         this.play();
     };
+
+    /** The window played: live, always the default one. */
+    private window(timeline: Timeline): [number, number] {
+        return playedWindow(timeline, Date.now() / 1000, this.mode === "live" ? null : this.chosen);
+    }
 
     private play(): void {
         clearInterval(this.player);
@@ -345,9 +451,10 @@ export class MapTimelineCard extends LitElement {
         // A step of the timeline takes as long as the speed gives it: at 10 minutes a second, a five minute step half a second.
         const ms = (timeline.step / (this.options!.speed * 60)) * 1000;
         this.player = setInterval(() => {
-            const times = this.timeline()?.times ?? [];
-            const next = times.find((time) => time > this.at && time <= this.window[1]);
-            this.at = next ?? times.find((time) => time >= this.window[0]) ?? this.window[0];
+            const current = this.timeline();
+            if (!current) return;
+            const [start, end] = this.window(current);
+            this.at = current.times.find((time) => time > this.at && time >= start && time <= end) ?? start;
         }, ms);
     }
 
@@ -360,6 +467,7 @@ export class MapTimelineCard extends LitElement {
     private goLive = (): void => {
         this.pause();
         this.mode = "live";
+        this.chosen = null;
     };
 
     /** The timeline over the sources that are on and have been read. */
@@ -379,7 +487,7 @@ export class MapTimelineCard extends LitElement {
         const now = Date.now() / 1000;
         const time = this.mode === "live" ? now : this.at;
         const timeline = this.mode === "play" ? this.timeline() : null;
-        const next = timeline?.times.find((candidate) => candidate > this.at && candidate <= this.window[1]);
+        const next = timeline?.times.find((candidate) => candidate > this.at && candidate <= this.window(timeline)[1]);
         const frames: DrawnFrame[] = [];
         const ahead: DrawnFrame[] = [];
         this.sources.forEach((source, i) => {
@@ -470,31 +578,58 @@ export class MapTimelineCard extends LitElement {
         else if (this.playing) this.play();
     }
 
-    /* ---------------- the window's handles and the playhead ---------------- */
+    /* ---------------- moving along the timeline ---------------- */
+
+    /** Moves the time shown or an end of the window to `time`. From live, playing starts paused there. */
+    private moveTo(which: Grip, time: number, timeline: Timeline): void {
+        const { times } = timeline;
+        let [start, end] = this.window(timeline);
+        if (which === "start") start = Math.min(time, previousOf(times, end));
+        else if (which === "end") end = Math.max(time, nextOf(times, start));
+        this.mode = "play";
+        if (which !== "position") this.chosen = [start, end];
+        // The map shows the frame at the handle being moved, so the window's start shows what the map looked like then.
+        this.at = which === "start" ? start : which === "end" ? end : Math.min(Math.max(time, start), end);
+    }
+
+    private press(event: KeyboardEvent, which: Grip): void {
+        const timeline = this.timeline();
+        if (!timeline) return;
+        const { times } = timeline;
+        const [first, last] = ends(timeline);
+        const [start, end] = this.window(timeline);
+        const from = which === "start" ? start : which === "end" ? end : this.mode === "live" ? Date.now() / 1000 : this.at;
+        const targets: Record<string, number> = {
+            ArrowLeft: previousOf(times, from),
+            ArrowDown: previousOf(times, from),
+            ArrowRight: nextOf(times, from),
+            ArrowUp: nextOf(times, from),
+            Home: first,
+            End: last,
+        };
+        const target = targets[event.key];
+        if (target === undefined) return;
+        event.preventDefault();
+        this.pause();
+        this.moveTo(which, target, timeline);
+    }
 
     private grab = (event: PointerEvent): void => {
         const track = event.currentTarget as HTMLElement;
-        const timeline = this.timeline();
-        if (!timeline) return;
-        const handle = (event.target as HTMLElement).closest<HTMLElement>(".handle");
-        const which = handle ? Number(handle.dataset.handle) : -1;
+        if (!this.timeline()) return;
+        const which = ((event.target as HTMLElement).closest<HTMLElement>(".handle")?.dataset.grip ?? "position") as Grip;
         const wasPlaying = this.playing;
         this.pause();
         track.setPointerCapture(event.pointerId);
-        const times = timeline.times;
-        const timeAt = (x: number) => {
-            const box = track.getBoundingClientRect();
-            const share = Math.min(Math.max((x - box.left) / box.width, 0), 1);
-            const target = times[0] + share * (times[times.length - 1] - times[0]);
-            return times.reduce((best, time) => (Math.abs(time - target) < Math.abs(best - target) ? time : best));
-        };
         const move = (x: number) => {
-            const time = timeAt(x);
-            if (which === 0) this.window = [Math.min(time, previousOf(times, this.window[1])), this.window[1]];
-            else if (which === 1) this.window = [this.window[0], Math.max(time, nextOf(times, this.window[0]))];
-            // The map shows the frame at the handle being moved, so the window's start shows what the map looked like then.
-            this.at =
-                which === 0 ? this.window[0] : which === 1 ? this.window[1] : Math.min(Math.max(time, this.window[0]), this.window[1]);
+            const timeline = this.timeline();
+            if (!timeline) return;
+            const { times } = timeline;
+            const [first, last] = ends(timeline);
+            const box = track.getBoundingClientRect();
+            const target = first + Math.min(Math.max((x - box.left) / box.width, 0), 1) * (last - first);
+            const nearest = times.reduce((best, time) => (Math.abs(time - target) < Math.abs(best - target) ? time : best));
+            this.moveTo(which, nearest, timeline);
         };
         move(event.clientX);
         const onMove = (moved: PointerEvent) => move(moved.clientX);
@@ -504,7 +639,7 @@ export class MapTimelineCard extends LitElement {
             "lostpointercapture",
             () => {
                 track.removeEventListener("pointermove", onMove);
-                if (wasPlaying && which >= 0) this.play();
+                if (wasPlaying && which !== "position") this.play();
             },
             { once: true },
         );
@@ -578,8 +713,10 @@ export class MapTimelineCard extends LitElement {
                 "CooperativeGesturesHandler.WindowsHelpText": this.text("gestures.windows"),
                 "CooperativeGesturesHandler.MacHelpText": this.text("gestures.mac"),
                 "CooperativeGesturesHandler.MobileHelpText": this.text("gestures.mobile"),
+                "AttributionControl.ToggleAttribution": this.text("controls.attribution"),
             },
             this.view(),
+            this.covered(),
         );
         try {
             await ensureToken(this.hass!);
@@ -598,6 +735,14 @@ export class MapTimelineCard extends LitElement {
         } finally {
             this.mapStarting = false;
         }
+    }
+
+    private styleMap(): void {
+        void this.map?.setStyle(this.options!.mapStyle, this.dark(), this.themeColors());
+    }
+
+    private covered(): number {
+        return this.options!.layout === "compact" ? COMPACT_PLAYER_PX : 0;
     }
 
     private toggleView = (): void => {
@@ -655,100 +800,177 @@ export class MapTimelineCard extends LitElement {
         return m ? this.text("age.hours_minutes", { h, m }) : this.text("age.hours", { h });
     }
 
-    private windowText(): string {
-        const [start, end] = this.window;
-        return this.text("bar.window", { from: this.clock(start), to: this.clock(end), length: this.age(end - start) });
-    }
-
     static styles = [
         unsafeCSS(maplibreCss),
+        lookHeader,
+        lookPills,
         css`
             :host {
                 display: block;
                 height: 100%;
             }
             ha-card {
+                /* ha-card's own transition covers every property, so every change in the card's size would animate. */
+                transition: none;
                 position: relative;
                 overflow: hidden;
-                height: var(--map-height);
                 box-sizing: border-box;
-                container-type: inline-size;
-                --mtc-forecast: var(--accent-color, #b48ead);
-                --mtc-live: var(--success-color, #43a047);
-                --mtc-bar: color-mix(in srgb, var(--card-background-color, var(--ha-card-background, #fff)) 85%, transparent);
+                display: flex;
+                flex-direction: column;
+                --look-pad: 16px;
+                --plate: color-mix(in srgb, var(--card-background-color, #fff) 85%, transparent);
+                --tint: color-mix(in srgb, var(--secondary-text-color) 12%, transparent);
+                --line: var(--state-icon-color, var(--secondary-text-color));
+            }
+            ha-card.narrow {
+                --look-pad: 12px;
+            }
+            .header {
+                box-sizing: border-box;
+                height: ${HEADER_PX}px;
+                padding: 16px var(--look-pad) 12px;
+            }
+            .map-wrap {
+                position: relative;
+                flex: 1 1 0;
+                min-height: 0;
+                overflow: hidden;
             }
             .map {
                 position: absolute;
                 inset: 0;
-                background: var(--secondary-background-color);
             }
-            .map-error {
+            .map-text {
                 position: absolute;
                 inset: 0;
                 display: grid;
                 place-items: center;
                 padding: 16px;
                 text-align: center;
+                font-size: 13px;
                 color: var(--secondary-text-color);
+                background: var(--card-background-color);
             }
             .home-marker {
                 color: var(--primary-text-color);
                 --mdc-icon-size: 22px;
                 filter: drop-shadow(0 0 2px var(--card-background-color, #000));
             }
-            .mark {
+
+            /* over the map */
+            .toggles {
                 position: absolute;
-                top: 1px;
-                width: 4px;
-                height: 6px;
-                margin-left: -2px;
-                border-radius: 1px;
-                background: var(--point-color, var(--primary-color));
+                top: ${MAP_EDGE_PX}px;
+                left: ${MAP_EDGE_PX}px;
+                /* Clear of the buttons at the map's right. */
+                max-width: calc(100% - 62px);
+                max-height: calc(100% - ${2 * MAP_EDGE_PX}px);
+                overflow-y: auto;
+                scrollbar-width: none;
+                /* A focused toggle's outline isn't cut where this scrolls. */
+                margin: -3px;
+                padding: 3px;
+                /* The map is dragged through the gaps. */
+                pointer-events: none;
             }
-            button {
-                font: inherit;
-                color: inherit;
-                cursor: pointer;
+            .compact .toggles {
+                max-height: calc(100% - ${COMPACT_PLAYER_PX + 2 * MAP_EDGE_PX}px);
             }
-            /* Centred under MapLibre's compact attribution button, 24 px wide with a 10 px margin. */
-            .corner {
+            .toggle {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                max-width: 100%;
+                padding-inline-start: 7px;
+                background: var(--plate);
+                pointer-events: auto;
+                --mdc-icon-size: 16px;
+            }
+            .toggle.on {
+                background: color-mix(in srgb, var(--primary-color) 12%, var(--plate));
+            }
+            /* Without a line of text inside it, so the icon is centred whatever line height a frontend gives ha-icon. */
+            .toggle ha-icon,
+            .round ha-icon {
+                flex: none;
+                display: flex;
+                line-height: 0;
+            }
+            .toggle .name {
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .toggle .age {
+                flex: none;
+                font-size: 11px;
+                color: var(--secondary-text-color);
+            }
+            .toggle.warn :is(ha-icon, .age) {
+                color: var(--warning-color, #ffa600);
+            }
+            .note {
+                padding: 4px 8px;
+                border-radius: 3px;
+                font-size: 13px;
+                line-height: 18px;
+                color: var(--secondary-text-color);
+                background: var(--plate);
+            }
+            .controls {
                 position: absolute;
-                z-index: 2;
-                top: 44px;
-                right: 8px;
+                top: ${MAP_EDGE_PX}px;
+                right: ${MAP_EDGE_PX}px;
                 display: flex;
                 flex-direction: column;
                 gap: 8px;
             }
+            .plate {
+                border-radius: 16px;
+                background: var(--plate);
+            }
             .round {
-                width: 28px;
-                height: 28px;
-                padding: 0;
-                border: none;
-                border-radius: 50%;
+                flex: none;
                 display: grid;
                 place-items: center;
-                background: var(--mtc-bar);
-                --mdc-icon-size: 18px;
+                box-sizing: border-box;
+                width: 32px;
+                height: 32px;
+                padding: 0;
+                border: 0;
+                border-radius: 50%;
+                background: none;
+                color: var(--secondary-text-color);
+                line-height: 0;
+                cursor: pointer;
+                --mdc-icon-size: 20px;
             }
-            /* Without a line of text inside it, so the icon is centred whatever line height a frontend gives ha-icon. */
-            .round ha-icon {
-                display: flex;
+            .round.on {
+                color: var(--primary-color);
+            }
+            .round:disabled {
+                cursor: default;
+                opacity: 0.35;
             }
             .legends {
                 position: absolute;
                 z-index: 3;
-                top: 10px;
-                right: 48px;
-                max-width: calc(100% - 64px);
-                max-height: calc(100% - 140px);
+                left: ${MAP_EDGE_PX}px;
+                bottom: ${MAP_EDGE_PX}px;
+                box-sizing: border-box;
+                max-width: calc(100% - 62px);
+                max-height: calc(100% - ${2 * MAP_EDGE_PX}px);
                 overflow: auto;
                 padding: 8px 10px;
-                border-radius: 6px;
+                border-radius: 8px;
                 /* Servers draw their legends for a white page. */
                 background: #fff;
                 color: #212121;
                 font-size: 12px;
+            }
+            .compact .legends {
+                bottom: ${COMPACT_PLAYER_PX + MAP_EDGE_PX}px;
+                max-height: calc(100% - ${COMPACT_PLAYER_PX + 2 * MAP_EDGE_PX}px);
             }
             .legends h4 {
                 margin: 6px 0 4px;
@@ -761,236 +983,226 @@ export class MapTimelineCard extends LitElement {
                 display: block;
                 max-width: 100%;
             }
-            .overlay {
-                position: absolute;
-                z-index: 2;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: var(--mtc-bar);
+            /* MapLibre's button for the sources is white whatever the theme, so it is drawn as the card's own. */
+            .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact {
+                min-height: 32px;
+                margin: 0 ${MAP_EDGE_PX}px ${MAP_EDGE_PX}px;
+                padding: 7px 38px 7px 12px;
+                box-sizing: border-box;
+                border-radius: 16px;
+                font: 11px/18px var(--ha-font-family-body, Roboto, sans-serif);
+                color: var(--secondary-text-color);
+                background: var(--plate);
             }
-            .bar {
+            .compact .maplibregl-ctrl-bottom-right {
+                bottom: ${COMPACT_PLAYER_PX}px;
+            }
+            .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) {
+                width: 32px;
+                padding: 0;
+            }
+            .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact-show {
+                background: var(--card-background-color);
+            }
+            .maplibregl-ctrl-attrib a {
+                color: inherit;
+            }
+            .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button,
+            .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                background: none;
+            }
+            .maplibregl-ctrl-attrib-button::before {
+                content: "";
+                position: absolute;
+                inset: 6px;
+                background: var(--secondary-text-color);
+                mask: ${unsafeCSS(INFO_ICON)} center / 20px no-repeat;
+            }
+
+            /* the player */
+            .player {
+                flex: none;
+                box-sizing: border-box;
+            }
+            .full .player {
+                height: ${PLAYER_PX}px;
+                padding: 6px var(--look-pad) 7px;
+            }
+            .compact .player {
+                position: absolute;
+                left: ${MAP_EDGE_PX}px;
+                right: ${MAP_EDGE_PX}px;
+                bottom: ${MAP_EDGE_PX}px;
+                height: ${COMPACT_PLAYER_PX - MAP_EDGE_PX}px;
+                padding: 0 8px 0 4px;
+                border-radius: 20px;
+                background: var(--plate);
+            }
+            .line {
                 display: flex;
                 align-items: center;
                 gap: 8px;
-                min-height: 44px;
-                padding: 4px 10px 0 4px;
+                min-width: 0;
             }
-            .play {
+            /* The button's icon starts where the timeline does. */
+            .full .line {
+                margin-inline-start: -6px;
+            }
+            .time {
                 flex: none;
-                width: 36px;
-                height: 36px;
-                padding: 0;
-                border: none;
-                border-radius: 50%;
-                background: none;
-                display: grid;
-                place-items: center;
-            }
-            .badge {
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-                padding: 3px 10px;
-                border-radius: 14px;
-                font-size: 13px;
-                font-weight: 500;
+                font-size: 16px;
+                line-height: 24px;
                 white-space: nowrap;
+                font-variant-numeric: tabular-nums;
+                color: var(--primary-text-color);
             }
-            .badge .dot {
-                width: 8px;
-                height: 8px;
-                border-radius: 50%;
-                background: var(--mtc-live);
+            .compact .time {
+                font-size: 13px;
             }
-            .badge.live {
-                color: var(--mtc-live);
-                background: color-mix(in srgb, var(--mtc-live) 18%, transparent);
-            }
-            .badge.live .dot {
-                animation: pulse 2s infinite;
-            }
-            .badge.back {
-                margin-left: auto;
-                border: 1px solid var(--divider-color);
-                background: none;
-            }
-            .badge.back .dot {
-                background: none;
-                border: 2px solid var(--mtc-live);
-                width: 6px;
-                height: 6px;
-            }
-            @keyframes pulse {
-                50% {
-                    opacity: 0.3;
-                }
-            }
-            @media (prefers-reduced-motion: reduce) {
-                .badge.live .dot {
-                    animation: none;
-                }
-            }
-            .updated,
-            .window {
+            .relative {
+                flex: 1 1 0;
+                min-width: 0;
                 font-size: 12px;
+                line-height: 18px;
                 color: var(--secondary-text-color);
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
-                min-width: 0;
             }
-            .window {
-                flex: 1;
-                text-align: right;
+            .live {
+                flex: none;
             }
-            /* On a narrow card the window's times don't fit beside the time played, and its handles on the track show it. */
-            @container (max-width: 600px) {
-                .window {
-                    display: none;
-                }
-                .badge.back {
-                    margin-left: auto;
-                }
-            }
-            .time {
-                white-space: nowrap;
-                font-variant-numeric: tabular-nums;
-            }
-            .time b {
-                font-size: 16px;
-                font-weight: 500;
-            }
-            .time .relative {
-                margin-left: 6px;
-                font-size: 13px;
-                color: var(--secondary-text-color);
-            }
-            .time.forecast b,
-            .time.forecast .relative {
-                color: var(--mtc-forecast);
-            }
-            .track-wrap {
-                padding: 0 14px;
+            .live.on {
+                cursor: default;
             }
             .track {
                 position: relative;
-                height: 38px;
-                touch-action: none;
+                height: 32px;
+                /* A swipe up or down over it still scrolls the page. */
+                touch-action: pan-y;
                 user-select: none;
                 cursor: pointer;
+            }
+            .compact .track {
+                flex: 1 1 0;
+                min-width: 0;
+                margin: 0 6px;
             }
             .rail,
             .chosen {
                 position: absolute;
-                top: 13px;
+                top: 14px;
                 height: 4px;
-                display: flex;
-                overflow: hidden;
                 border-radius: 2px;
             }
             .rail {
-                left: 0;
-                right: 0;
-                opacity: 0.3;
+                inset-inline: 0;
+                background: color-mix(in srgb, var(--secondary-text-color) 24%, transparent);
             }
-            .past {
-                background: var(--state-icon-color, var(--primary-color));
+            .chosen {
+                background: var(--line);
             }
-            .ahead {
-                flex: 1;
-                background: var(--mtc-forecast);
-            }
-            .chosen .ahead {
-                background: repeating-linear-gradient(
-                    90deg,
-                    var(--mtc-forecast) 0 6px,
-                    color-mix(in srgb, var(--mtc-forecast) 45%, transparent) 6px 9px
-                );
+            /* Striped rather than in a colour of its own, as a theme's accent can be its primary colour too. */
+            .chosen.ahead {
+                background: repeating-linear-gradient(90deg, var(--line) 0 5px, transparent 5px 9px);
             }
             .now-tick {
                 position: absolute;
-                top: 8px;
+                top: 9px;
                 width: 2px;
                 height: 14px;
                 margin-left: -1px;
                 background: var(--primary-text-color);
             }
+            .mark {
+                position: absolute;
+                top: 2px;
+                width: 3px;
+                height: 6px;
+                margin-left: -1.5px;
+                border-radius: 1px;
+                background: var(--point-color, var(--primary-color));
+            }
             .handle {
                 position: absolute;
-                top: 6px;
-                width: 10px;
-                height: 18px;
-                margin-left: -5px;
+                top: 8px;
+                width: 6px;
+                height: 16px;
+                margin-left: -3px;
                 border-radius: 3px;
-                background: var(--primary-text-color);
+                background: var(--line);
                 cursor: ew-resize;
+            }
+            /* Wide enough for a finger. */
+            .handle::before {
+                content: "";
+                position: absolute;
+                inset: -8px -10px;
             }
             .knob {
                 position: absolute;
-                top: 8px;
+                top: 9px;
                 width: 14px;
                 height: 14px;
                 margin-left: -7px;
                 border-radius: 50%;
-                background: var(--primary-text-color);
+                background: var(--primary-color);
                 box-shadow: 0 0 3px rgb(0 0 0 / 50%);
                 pointer-events: none;
             }
-            .label {
-                position: absolute;
-                top: 22px;
-                font-size: 10px;
-                color: var(--secondary-text-color);
-            }
-            .label.last {
-                right: 0;
-            }
-            .chips {
+            .axis {
+                container-type: inline-size;
+                position: relative;
                 display: flex;
-                gap: 6px;
-                overflow-x: auto;
-                padding: 4px 12px 10px;
-                scrollbar-width: none;
-            }
-            .chips.empty {
-                font-size: 13px;
+                justify-content: space-between;
+                height: 15px;
+                font-size: 10.5px;
+                line-height: 15px;
                 color: var(--secondary-text-color);
             }
-            .chip {
-                display: inline-flex;
-                align-items: center;
-                gap: 4px;
-                flex: none;
-                padding: 3px 10px 3px 7px;
-                border: 1px solid var(--divider-color);
-                border-radius: 16px;
-                background: none;
-                font-size: 13px;
-                white-space: nowrap;
-                --mdc-icon-size: 16px;
+            .axis .now {
+                position: absolute;
+                transform: translateX(-50%);
             }
-            .chip.on {
-                border-color: var(--primary-color);
-                background: color-mix(in srgb, var(--primary-color) 35%, transparent);
+            /* Narrower than this, it can run into the times at the ends. */
+            @container (max-width: 260px) {
+                .axis .now {
+                    display: none;
+                }
             }
-            .chip .note {
-                margin-left: 2px;
-                font-size: 12px;
-                color: var(--secondary-text-color);
+            :is(.round, .handle, .knob):focus-visible {
+                outline: 2px solid var(--primary-color);
+                outline-offset: 1px;
             }
-            .chip.warn {
-                border-color: var(--warning-color, #ffa600);
-            }
-            .chip.warn .note,
-            .chip.warn ha-icon {
-                color: var(--warning-color, #ffa600);
-            }
-            .maplibregl-ctrl-attrib {
-                font-size: 11px;
+            @media (hover: hover) {
+                .round:not(.on, :disabled):hover {
+                    color: var(--primary-text-color);
+                }
+                .round:not(:disabled):hover {
+                    background: var(--tint);
+                }
+                .handle:hover {
+                    background: var(--primary-text-color);
+                }
+                .maplibregl-ctrl-attrib-button:hover::before {
+                    background: var(--primary-text-color);
+                }
             }
         `,
     ];
+}
+
+function ends({ times }: Timeline): [number, number] {
+    return [times[0], times[times.length - 1]];
+}
+
+/** Where a time is along the timeline, as a share of its width. */
+function scale(timeline: Timeline): (time: number) => string {
+    const [first, last] = ends(timeline);
+    return (time) => `${(Math.min(Math.max((time - first) / Math.max(1, last - first), 0), 1) * 100).toFixed(3)}%`;
 }
 
 function previousOf(times: number[], time: number): number {

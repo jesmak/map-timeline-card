@@ -34,12 +34,24 @@ describe("an error", () => {
 describe("the card's options", () => {
     it("fills in what is left out", () => {
         const options = parseOptions({ sources: [] });
-        expect(options).toMatchObject({ zone: "", zoom: 8, regionZoom: 5, mapStyle: "default", mapHeight: 440, speed: 10 });
+        expect(options).toMatchObject({ zone: "", zoom: 8, regionZoom: 5, mapStyle: "default", mapRows: 5, mapHeight: null, speed: 10 });
+        expect(options).toMatchObject({ layout: "full", title: "", icon: "" });
     });
 
-    it("takes a map no lower than the card can show its bar, chips and some map in", () => {
-        expect(() => parseOptions({ sources: [], map_height: 259 })).toThrow();
-        expect(parseOptions({ sources: [], map_height: "260" }).mapHeight).toBe(260);
+    it("gives the compact layout's map fewer rows", () => {
+        expect(parseOptions({ sources: [], layout: "compact" }).mapRows).toBe(4);
+        expect(() => parseOptions({ sources: [], layout: "tiny" })).toThrow();
+    });
+
+    it("takes the map's height in whole rows, or in pixels down to what its buttons need", () => {
+        expect(() => parseOptions({ sources: [], map_rows: 2 })).toThrow();
+        expect(() => parseOptions({ sources: [], map_rows: 4.5 })).toThrow();
+        expect(() => parseOptions({ sources: [], map_height: 179 })).toThrow();
+        expect(parseOptions({ sources: [], map_height: "180" }).mapHeight).toBe(180);
+    });
+
+    it("names the options of 1.x that are gone", () => {
+        expect(() => parseOptions({ sources: [], row_step: "half" })).toThrow(/row_step/);
     });
 
     it("refuses a zone that isn't a zone entity", () => {
