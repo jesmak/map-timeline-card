@@ -34775,6 +34775,29 @@ async function fetchText(url, cache = "default") {
   return response.text();
 }
 
+// src/visibility.ts
+var NEAR_VIEW = "200px";
+var SETTLE_MS = 200;
+function whenNearView(element, onNear) {
+  let settling;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      clearTimeout(settling);
+      if (!entries[entries.length - 1].isIntersecting) return;
+      settling = setTimeout(() => {
+        observer.disconnect();
+        onNear();
+      }, SETTLE_MS);
+    },
+    { rootMargin: NEAR_VIEW }
+  );
+  observer.observe(element);
+  return () => {
+    clearTimeout(settling);
+    observer.disconnect();
+  };
+}
+
 // src/map-timeline-card.ts
 var DEFAULT_PRIMARY = "#03a9f4";
 var NARROW_PX = 400;
@@ -34816,6 +34839,8 @@ var MapTimelineCard = class extends i4 {
     this.updatedAt = 0;
     this.config = {};
     this.mapStarting = false;
+    /** Whether the card has been in view, or nearly, since it was put on the page. Its map starts only then. */
+    this.seen = false;
     this.sourcesKey = "";
     /** The next read of each source, by its place, and the sources being read now. Replaced when the sources change. */
     this.timers = /* @__PURE__ */ new Map();
@@ -34925,6 +34950,10 @@ var MapTimelineCard = class extends i4 {
       this.narrow = width > 0 && width < NARROW_PX;
     });
     this.resizer.observe(this);
+    this.stopWaiting = whenNearView(this, () => {
+      this.seen = true;
+      this.requestUpdate();
+    });
     this.mapError = "";
     this.requestUpdate();
     if (this.hass && this.options) this.startSources();
@@ -34933,6 +34962,8 @@ var MapTimelineCard = class extends i4 {
     super.disconnectedCallback();
     clearInterval(this.ticker);
     this.resizer?.disconnect();
+    this.stopWaiting?.();
+    this.seen = false;
     this.stopSources();
     this.pause();
     this.map?.destroy();
@@ -34945,7 +34976,9 @@ var MapTimelineCard = class extends i4 {
   }
   updated(changed) {
     if (changed.has("hass") && this.hass && !changed.get("hass")) this.startSources();
-    if (this.hass && !this.map && !this.mapStarting && !this.mapError && this.renderRoot.querySelector(".map")) void this.startMap();
+    if (this.hass && this.seen && !this.map && !this.mapStarting && !this.mapError && this.renderRoot.querySelector(".map")) {
+      void this.startMap();
+    }
     if (changed.has("hass")) this.styleMap();
     this.draw();
   }

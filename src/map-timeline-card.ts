@@ -22,6 +22,7 @@ import { invalid, isFeatureSource, parseOptions, type CardOptions, type SourceOp
 import { COMPACT_PLAYER_PX, hasHeader, HEADER_PX, minimumRows, naturalHeight, PLAYER_PX } from "./size";
 import { advanced, loadSource, readKey, type LoadedSource } from "./sources";
 import { clock, frameAt, frameFor, isStale, MIN_STEP, playedWindow, sourcesTimeline, type Timeline } from "./time";
+import { whenNearView } from "./visibility";
 
 /** Replaced at build time with the version in package.json. */
 declare const __CARD_VERSION__: string;
@@ -98,6 +99,9 @@ export class MapTimelineCard extends LitElement {
     private resizer?: ResizeObserver;
     private map?: TimelineMap;
     private mapStarting = false;
+    /** Whether the card has been in view, or nearly, since it was put on the page. Its map starts only then. */
+    private seen = false;
+    private stopWaiting?: () => void;
     private ticker?: ReturnType<typeof setInterval>;
     private player?: ReturnType<typeof setInterval>;
     private theme?: { key: string; colors: Record<string, string> | null };
@@ -173,6 +177,10 @@ export class MapTimelineCard extends LitElement {
             this.narrow = width > 0 && width < NARROW_PX;
         });
         this.resizer.observe(this);
+        this.stopWaiting = whenNearView(this, () => {
+            this.seen = true;
+            this.requestUpdate();
+        });
         // A card moved on the page lost its map, and shouldUpdate would wait for a change before drawing it again.
         this.mapError = "";
         this.requestUpdate();
@@ -183,6 +191,8 @@ export class MapTimelineCard extends LitElement {
         super.disconnectedCallback();
         clearInterval(this.ticker);
         this.resizer?.disconnect();
+        this.stopWaiting?.();
+        this.seen = false;
         this.stopSources();
         this.pause();
         this.map?.destroy();
@@ -205,7 +215,9 @@ export class MapTimelineCard extends LitElement {
 
     protected updated(changed: PropertyValues): void {
         if (changed.has("hass") && this.hass && !changed.get("hass")) this.startSources();
-        if (this.hass && !this.map && !this.mapStarting && !this.mapError && this.renderRoot.querySelector(".map")) void this.startMap();
+        if (this.hass && this.seen && !this.map && !this.mapStarting && !this.mapError && this.renderRoot.querySelector(".map")) {
+            void this.startMap();
+        }
         if (changed.has("hass")) this.styleMap();
         this.draw();
     }
