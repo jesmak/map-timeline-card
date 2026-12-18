@@ -127,6 +127,9 @@ look half over, and are drawn in their own simplestyle colours (`fill`, `fill-op
 points over everything. The base map's borders and place names stay on top of the layers, so the view can be told even
 under clouds or rain.
 
+The map is loaded once the card is nearly in view, so a card further down the dashboard doesn't slow the page's
+opening.
+
 ## Sizes
 
 The full layout takes a sections view's whole width by default and needs 6 of a section's 12 columns. The compact layout
@@ -460,6 +463,7 @@ a RainViewer-style server, and `docs/screenshots.json` is the plan the screensho
 | `src/map.ts`                                             | The map, its frames, points, lines and areas                |
 | `src/map-tiles.ts`                                       | Home Assistant's map tiles and styles                       |
 | `src/map-theme.ts`                                       | Home Assistant's map colours and themes                     |
+| `src/visibility.ts`                                      | Waiting until the card is nearly in view                    |
 | `src/hass.ts`                                            | The parts of Home Assistant's objects the card uses         |
 | `src/localize/languages/`                                | The card's texts, one JSON file per language                |
 | `scripts/screenshot-rain.mjs`                            | The made-up rain of the screenshots                         |

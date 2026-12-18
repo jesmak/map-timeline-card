@@ -14,7 +14,7 @@ import { eventOpacity, geoChanged, geoEvents } from "./geolocation";
 import type { HomeAssistant } from "./hass";
 import { gridRows, heightStyle, rowsHeight, validHeight, validRows, type SizeConfig } from "./list-size";
 import { browserLanguage, translate } from "./localize/localize";
-import { lookHeader, lookPills } from "./look";
+import { lookHeader, lookMessage, lookPills, lookScroll, markBar, problem } from "./look";
 import { frameKey, TimelineMap, type DrawnFrame, type DrawnPoint, type DrawnShape, type MapView } from "./map";
 import { ensureToken, MapError } from "./map-tiles";
 import { readThemeColors } from "./map-theme";
@@ -91,7 +91,7 @@ export class MapTimelineCard extends LitElement {
     @state() private narrow = false;
     @state() private legendOpen = false;
     @state() private region = false;
-    @state() private mapError = "";
+    @state() private mapError: MapError["reason"] | "" = "";
     /** When a source was last read, in milliseconds. */
     @state() private updatedAt = 0;
 
@@ -215,16 +215,18 @@ export class MapTimelineCard extends LitElement {
 
     protected updated(changed: PropertyValues): void {
         if (changed.has("hass") && this.hass && !changed.get("hass")) this.startSources();
-        if (this.hass && this.seen && !this.map && !this.mapStarting && !this.mapError && this.renderRoot.querySelector(".map")) {
+        if (this.hass && this.options?.sources.length && this.seen && !this.map && !this.mapStarting && !this.mapError) {
             void this.startMap();
         }
         if (changed.has("hass")) this.styleMap();
+        if (this.legendOpen) markBar(this, this.renderRoot.querySelector<HTMLElement>(".look-scroll"));
         this.draw();
     }
 
     protected render(): TemplateResult | typeof nothing {
         if (!this.options || !this.hass) return nothing;
         const { layout, title, icon } = this.options;
+        const blocked = this.blockedMessage();
         const height = heightStyle(this.config, this.layout) || `height: ${naturalHeight(this.options, this.layout)}px`;
         return html`
             <ha-card class=${classMap({ [layout]: true, narrow: this.narrow })} style=${height}>
@@ -237,14 +239,24 @@ export class MapTimelineCard extends LitElement {
                         : nothing
                 }
                 <div class="map-wrap">
-                    <div class="map"></div>
-                    ${this.map || this.mapError ? nothing : html`<div class="map-text">${this.text("map.loading")}</div>`} ${this.toggles()}
-                    ${this.controls()} ${layout === "compact" ? this.playerPart() : nothing}
-                    ${this.mapError ? html`<div class="map-text">${this.mapError}</div>` : nothing}
+                    <div class="map" ?inert=${blocked !== null}></div>
+                    ${
+                        blocked
+                            ? html`<div class="map-text blocked">${blocked}</div>`
+                            : html`${this.map ? nothing : html`<div class="map-text">${this.text("map.loading")}</div>`} ${this.toggles()}
+                              ${this.controls()} ${layout === "compact" ? this.playerPart() : nothing}`
+                    }
                 </div>
-                ${layout === "full" ? this.playerPart() : nothing}
+                ${layout === "full" && !blocked ? this.playerPart() : nothing}
             </ha-card>
         `;
+    }
+
+    /** What keeps the card from showing anything: no sources, or a map that can't be drawn. */
+    private blockedMessage(): TemplateResult | null {
+        if (!this.options!.sources.length) return problem("setup", this.text("bar.no_sources"));
+        if (!this.mapError) return null;
+        return problem(this.mapError === "webgl" ? "missing" : "unavailable", this.text(`map_error.${this.mapError}`));
     }
 
     /* ---------------- over the map ---------------- */
@@ -292,11 +304,13 @@ export class MapTimelineCard extends LitElement {
             ${
                 this.legendOpen && legends.length
                     ? html`<div class="legends">
-                          ${legends.map(
-                              (entry) =>
-                                  html`<h4>${entry.name}</h4>
-                                      <img src=${entry.image} alt="" />`,
-                          )}
+                          <div class="look-scroll">
+                              ${legends.map(
+                                  (entry) =>
+                                      html`<h4>${entry.name}</h4>
+                                          <img src=${entry.image} alt="" />`,
+                              )}
+                          </div>
                       </div>`
                     : nothing
             }`;
@@ -304,7 +318,6 @@ export class MapTimelineCard extends LitElement {
 
     private toggles(): TemplateResult {
         const { sources } = this.options!;
-        if (!sources.length) return html`<div class="toggles"><div class="note">${this.text("bar.no_sources")}</div></div>`;
         const now = Date.now() / 1000;
         return html`<div class="toggles look-pills">
             ${sources.map((source, i) => {
@@ -742,7 +755,9 @@ export class MapTimelineCard extends LitElement {
             this.requestUpdate();
         } catch (error) {
             map.destroy();
-            this.mapError = this.text(`map_error.${error instanceof MapError ? error.reason : "style"}`);
+            this.mapError = error instanceof MapError ? error.reason : "style";
+            // The player goes with the map.
+            this.pause();
             console.error("map-timeline-card:", error);
         } finally {
             this.mapStarting = false;
@@ -816,6 +831,8 @@ export class MapTimelineCard extends LitElement {
         unsafeCSS(maplibreCss),
         lookHeader,
         lookPills,
+        lookScroll,
+        lookMessage,
         css`
             :host {
                 display: block;
@@ -862,6 +879,10 @@ export class MapTimelineCard extends LitElement {
                 font-size: 13px;
                 color: var(--secondary-text-color);
                 background: var(--card-background-color);
+            }
+            /* Over a map drawn before its sources were removed, MapLibre's own controls included. */
+            .map-text.blocked {
+                z-index: 3;
             }
             .home-marker {
                 color: var(--primary-text-color);
@@ -921,14 +942,6 @@ export class MapTimelineCard extends LitElement {
             .toggle.warn :is(ha-icon, .age) {
                 color: var(--warning-color, #ffa600);
             }
-            .note {
-                padding: 4px 8px;
-                border-radius: 3px;
-                font-size: 13px;
-                line-height: 18px;
-                color: var(--secondary-text-color);
-                background: var(--plate);
-            }
             .controls {
                 position: absolute;
                 top: ${MAP_EDGE_PX}px;
@@ -972,17 +985,23 @@ export class MapTimelineCard extends LitElement {
                 box-sizing: border-box;
                 max-width: calc(100% - 62px);
                 max-height: calc(100% - ${2 * MAP_EDGE_PX}px);
-                overflow: auto;
-                padding: 8px 10px;
+                display: flex;
+                flex-direction: column;
+                --look-pad: 12px;
+                padding: 8px var(--look-pad);
                 border-radius: 8px;
-                /* Servers draw their legends for a white page. */
+                /* Servers draw their legends for a white page, so the scrollbar's colour is for one too. */
                 background: #fff;
                 color: #212121;
+                --secondary-text-color: #616161;
                 font-size: 12px;
             }
             .compact .legends {
                 bottom: ${COMPACT_PLAYER_PX + MAP_EDGE_PX}px;
                 max-height: calc(100% - ${COMPACT_PLAYER_PX + 2 * MAP_EDGE_PX}px);
+            }
+            .legends .look-scroll {
+                min-height: 0;
             }
             .legends h4 {
                 margin: 6px 0 4px;

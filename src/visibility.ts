@@ -3,8 +3,8 @@
  * a closed section or behind a condition starts only when it is about to be seen.
  */
 
-/** How far outside the window a card counts as nearly in view, so its map is there when it scrolls in. */
-export const NEAR_VIEW = "200px";
+// How far outside the window a card counts as nearly in view, so its map is there when it scrolls in.
+const NEAR_VIEW = "200px";
 /**
  * How long a card has to stay there. A sections view places its cards before those above them have their height, so
  * every card is at the top of the window for a moment as the page loads.
