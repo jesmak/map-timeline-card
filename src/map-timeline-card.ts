@@ -22,7 +22,7 @@ import { invalid, isFeatureSource, parseOptions, type CardOptions, type SourceOp
 import { COMPACT_PLAYER_PX, hasHeader, HEADER_PX, minimumRows, naturalHeight, PLAYER_PX } from "./size";
 import { advanced, loadSource, readKey, type LoadedSource } from "./sources";
 import { clock, frameAt, frameFor, isStale, MIN_STEP, playedWindow, sourcesTimeline, type Timeline } from "./time";
-import { whenNearView } from "./visibility";
+import { watchView, whenNearView } from "./visibility";
 
 /** Replaced at build time with the version in package.json. */
 declare const __CARD_VERSION__: string;
@@ -102,6 +102,9 @@ export class MapTimelineCard extends LitElement {
     /** Whether the card has been in view, or nearly, since it was put on the page. Its map starts only then. */
     private seen = false;
     private stopWaiting?: () => void;
+    /** Whether any of the card is in the window. A map playing out of sight stands still until it is back. */
+    private inView = true;
+    private stopWatching?: () => void;
     private ticker?: ReturnType<typeof setInterval>;
     private player?: ReturnType<typeof setInterval>;
     private theme?: { key: string; colors: Record<string, string> | null };
@@ -181,6 +184,7 @@ export class MapTimelineCard extends LitElement {
             this.seen = true;
             this.requestUpdate();
         });
+        this.stopWatching = watchView(this, (inView) => (this.inView = inView));
         // A card moved on the page lost its map, and shouldUpdate would wait for a change before drawing it again.
         this.mapError = "";
         this.requestUpdate();
@@ -192,6 +196,7 @@ export class MapTimelineCard extends LitElement {
         clearInterval(this.ticker);
         this.resizer?.disconnect();
         this.stopWaiting?.();
+        this.stopWatching?.();
         this.seen = false;
         this.stopSources();
         this.pause();
@@ -476,6 +481,7 @@ export class MapTimelineCard extends LitElement {
         // A step of the timeline takes as long as the speed gives it: at 10 minutes a second, a five minute step half a second.
         const ms = (timeline.step / (this.options!.speed * 60)) * 1000;
         this.player = setInterval(() => {
+            if (!this.inView) return;
             const current = this.timeline();
             if (!current) return;
             const [start, end] = this.window(current);

@@ -35,11 +35,15 @@ vi.mock("../src/map", async () => {
     };
 });
 // In view at once, unless a test keeps the card waiting.
-const near = vi.hoisted(() => ({ waiting: false, show: () => {} }));
+const near = vi.hoisted(() => ({ waiting: false, show: () => {}, view: (() => {}) as (inView: boolean) => void }));
 vi.mock("../src/visibility", () => ({
     whenNearView: (_: Element, onNear: () => void) => {
         near.show = onNear;
         if (!near.waiting) onNear();
+        return () => {};
+    },
+    watchView: (_: Element, onChange: (inView: boolean) => void) => {
+        near.view = onChange;
         return () => {};
     },
 }));
@@ -130,6 +134,43 @@ describe("map-timeline-card", () => {
         await settle(card);
         expect(blocked(card)).toBeNull();
         expect(drawn.starts).toBe(2);
+    });
+
+    it("stands still while playing out of view, and plays on once it is back", async () => {
+        const card = await mount({ sources: [{ ...LIGHTNING, step_minutes: 5 }] });
+        const strike = (minutes: number) => ({
+            entity_id: `geo_location.strike_${minutes}`,
+            state: "10",
+            attributes: {
+                latitude: 61,
+                longitude: 25,
+                source: "blitzortung",
+                publication_date: new Date(Date.now() - minutes * 60_000).toISOString(),
+            },
+        });
+        const strikes = [50, 40, 30, 20, 10].map(strike);
+        card.hass = { ...card.hass!, states: Object.fromEntries(strikes.map((state) => [state.entity_id, state])) };
+        await settle(card);
+
+        vi.useFakeTimers();
+        try {
+            card.shadowRoot!.querySelector<HTMLButtonElement>(".play")!.click();
+            const at = () => (card as unknown as { at: number }).at;
+            const start = at();
+            vi.advanceTimersByTime(1000);
+            const played = at();
+            expect(played).toBeGreaterThan(start);
+
+            near.view(false);
+            vi.advanceTimersByTime(5000);
+            expect(at()).toBe(played);
+
+            near.view(true);
+            vi.advanceTimersByTime(1000);
+            expect(at()).toBeGreaterThan(played);
+        } finally {
+            vi.useRealTimers();
+        }
     });
 
     it("starts its map only once it is nearly in view", async () => {

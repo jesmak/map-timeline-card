@@ -32,3 +32,10 @@ export function whenNearView(element: Element, onNear: () => void): () => void {
         observer.disconnect();
     };
 }
+
+/** Calls `onChange` whenever `element` comes into the window or leaves it, and returns what stops the watching. */
+export function watchView(element: Element, onChange: (inView: boolean) => void): () => void {
+    const observer = new IntersectionObserver((entries) => onChange(entries[entries.length - 1].isIntersecting));
+    observer.observe(element);
+    return () => observer.disconnect();
+}

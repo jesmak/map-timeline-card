@@ -18,14 +18,39 @@ export interface GeoEvent {
 /** How faint a point is at the end of its visibility, fading to it linearly from its time. */
 export const FADED_OPACITY = 0.25;
 
+type States = Record<string, HassEntity | undefined>;
+
+/**
+ * What has been read from a states object, kept as long as the object is. Home Assistant hands the card a new one on
+ * every state change in the house, so each is gone through once, not on every look.
+ */
+const read = new WeakMap<States, { entities: [string, HassEntity][]; events: Map<string, GeoEvent[]> }>();
+
+function readOf(states: States): { entities: [string, HassEntity][]; events: Map<string, GeoEvent[]> } {
+    let found = read.get(states);
+    if (!found) {
+        const entities: [string, HassEntity][] = [];
+        for (const id in states) {
+            const state = states[id];
+            if (state && id.startsWith("geo_location.")) entities.push([id, state]);
+        }
+        found = { entities, events: new Map() };
+        read.set(states, found);
+    }
+    return found;
+}
+
 /**
  * The geo_location entities of a source: all of them, or those whose `source` attribute is `source`. An entity without
  * a position is left out.
  */
-export function geoEvents(states: Record<string, HassEntity | undefined>, source: string, timeAttribute: string): GeoEvent[] {
+export function geoEvents(states: States, source: string, timeAttribute: string): GeoEvent[] {
+    const { entities, events: bySource } = readOf(states);
+    const key = `${source}\n${timeAttribute}`;
+    const cached = bySource.get(key);
+    if (cached) return cached;
     const events: GeoEvent[] = [];
-    for (const [id, state] of Object.entries(states)) {
-        if (!id.startsWith("geo_location.") || !state) continue;
+    for (const [id, state] of entities) {
         const { latitude, longitude } = state.attributes;
         if (typeof latitude !== "number" || typeof longitude !== "number") continue;
         if (source && state.attributes.source !== source) continue;
@@ -33,6 +58,7 @@ export function geoEvents(states: Record<string, HassEntity | undefined>, source
         const time = typeof raw === "string" ? parseTime(raw) : typeof raw === "number" ? raw : null;
         events.push({ key: id, position: [longitude, latitude], time, color: "" });
     }
+    bySource.set(key, events);
     return events;
 }
 
@@ -51,8 +77,9 @@ export function eventOpacity(event: { time: number | null }, at: number, visible
 }
 
 /** Whether any geo_location entity came, went or changed between two sets of states. */
-export function geoChanged(before: Record<string, HassEntity | undefined>, after: Record<string, HassEntity | undefined>): boolean {
+export function geoChanged(before: States, after: States): boolean {
     if (before === after) return false;
-    const differs = (a: typeof before, b: typeof before) => Object.keys(a).some((id) => id.startsWith("geo_location.") && a[id] !== b[id]);
-    return differs(after, before) || differs(before, after);
+    const a = readOf(before).entities;
+    const b = readOf(after).entities;
+    return a.length !== b.length || a.some(([id, state], i) => b[i][0] !== id || b[i][1] !== state);
 }

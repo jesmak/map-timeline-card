@@ -2200,10 +2200,28 @@ if (!customElements.get("map-timeline-card-editor")) customElements.define("map-
 
 // src/geolocation.ts
 var FADED_OPACITY = 0.25;
+var read2 = /* @__PURE__ */ new WeakMap();
+function readOf(states) {
+  let found = read2.get(states);
+  if (!found) {
+    const entities = [];
+    for (const id2 in states) {
+      const state = states[id2];
+      if (state && id2.startsWith("geo_location.")) entities.push([id2, state]);
+    }
+    found = { entities, events: /* @__PURE__ */ new Map() };
+    read2.set(states, found);
+  }
+  return found;
+}
 function geoEvents(states, source, timeAttribute) {
+  const { entities, events: bySource } = readOf(states);
+  const key = `${source}
+${timeAttribute}`;
+  const cached2 = bySource.get(key);
+  if (cached2) return cached2;
   const events = [];
-  for (const [id2, state] of Object.entries(states)) {
-    if (!id2.startsWith("geo_location.") || !state) continue;
+  for (const [id2, state] of entities) {
     const { latitude, longitude } = state.attributes;
     if (typeof latitude !== "number" || typeof longitude !== "number") continue;
     if (source && state.attributes.source !== source) continue;
@@ -2211,6 +2229,7 @@ function geoEvents(states, source, timeAttribute) {
     const time = typeof raw === "string" ? parseTime(raw) : typeof raw === "number" ? raw : null;
     events.push({ key: id2, position: [longitude, latitude], time, color: "" });
   }
+  bySource.set(key, events);
   return events;
 }
 function eventOpacity(event, at3, visibleFor, live, timed2 = true) {
@@ -2222,8 +2241,9 @@ function eventOpacity(event, at3, visibleFor, live, timed2 = true) {
 }
 function geoChanged(before, after) {
   if (before === after) return false;
-  const differs = (a4, b4) => Object.keys(a4).some((id2) => id2.startsWith("geo_location.") && a4[id2] !== b4[id2]);
-  return differs(after, before) || differs(before, after);
+  const a4 = readOf(before).entities;
+  const b4 = readOf(after).entities;
+  return a4.length !== b4.length || a4.some(([id2, state], i7) => b4[i7][0] !== id2 || b4[i7][1] !== state);
 }
 
 // src/look.ts
@@ -34391,6 +34411,15 @@ var TimelineMap = class {
     this.drawnShapes = [];
     /** The frames last asked to be shown, some of which may still be loading. */
     this.wanted = [];
+    /** The frames last asked to be had ready, loaded but not shown. */
+    this.ahead = [];
+    /**
+     * The frames whose layers are visible: those shown, wanted and ahead. MapLibre loads a layer's tiles at opacity 0 too,
+     * on every pan and zoom, so every other frame's layer has visibility none, which it loads nothing for.
+     */
+    this.visible = /* @__PURE__ */ new Set();
+    /** Frames made visible since MapLibre last rendered. Until it does, it still calls their sources loaded, as unused. */
+    this.waking = /* @__PURE__ */ new Set();
     this.styleRequest = 0;
     this.styleFailed = false;
     this.refused = false;
@@ -34453,10 +34482,12 @@ var TimelineMap = class {
         this.addPoints();
         for (const { frame } of this.frames.values()) this.addFrame(frame);
         this.shown = /* @__PURE__ */ new Set();
+        this.visible = /* @__PURE__ */ new Set();
         this.apply();
         resolve();
       });
     });
+    map.on("render", () => this.waking.clear());
     map.on("sourcedata", (event) => {
       if (event.isSourceLoaded && this.wanted.some((frame) => frame.key === event.sourceId)) this.apply();
     });
@@ -34511,6 +34542,7 @@ var TimelineMap = class {
       if (this.styleReady) this.addFrame(frame);
     }
     this.wanted = frames;
+    this.ahead = ahead;
     this.apply();
     this.dropUnused();
   }
@@ -34522,7 +34554,9 @@ var TimelineMap = class {
     }
     this.frames.clear();
     this.shown = /* @__PURE__ */ new Set();
+    this.visible = /* @__PURE__ */ new Set();
     this.wanted = [];
+    this.ahead = [];
   }
   /**
    * Shows the frames wanted, each once its tiles have loaded. Until then its source's frame shown before stays, so a
@@ -34531,16 +34565,27 @@ var TimelineMap = class {
   apply() {
     const map = this.map;
     if (!map) return;
+    const loading = new Set([...this.wanted, ...this.ahead].map((frame) => frame.key));
+    for (const key of loading) {
+      if (this.visible.has(key) || !map.getLayer(key)) continue;
+      map.setLayoutProperty(key, "visibility", "visible");
+      this.visible.add(key);
+      this.waking.add(key);
+    }
     const shown = /* @__PURE__ */ new Set();
     for (const frame of this.wanted) {
       const before = [...this.shown].find((key) => this.frames.get(key)?.frame.source === frame.source);
-      const ready = map.getSource(frame.key) !== void 0 && map.isSourceLoaded(frame.key);
+      const ready = !this.waking.has(frame.key) && map.getSource(frame.key) !== void 0 && map.isSourceLoaded(frame.key);
       shown.add(ready || !before ? frame.key : before);
     }
     for (const [key, { frame }] of this.frames) {
+      if (!map.getLayer(key)) continue;
       const visible = shown.has(key);
-      if (!visible && !this.shown.has(key)) continue;
-      if (map.getLayer(key)) map.setPaintProperty(key, "raster-opacity", visible ? frame.opacity : 0);
+      if (visible || this.shown.has(key)) map.setPaintProperty(key, "raster-opacity", visible ? frame.opacity : 0);
+      if (!visible && !loading.has(key) && this.visible.has(key)) {
+        map.setLayoutProperty(key, "visibility", "none");
+        this.visible.delete(key);
+      }
     }
     this.shown = shown;
   }
@@ -34717,6 +34762,8 @@ var TimelineMap = class {
         id: frame.key,
         type: "raster",
         source: frame.key,
+        // Added hidden and loading nothing: apply() makes it visible while it is wanted or ahead.
+        layout: { visibility: "none" },
         paint: {
           // Added hidden: apply() shows it, once its tiles are in or when there is nothing to hold until then.
           "raster-opacity": 0,
@@ -34744,6 +34791,7 @@ var TimelineMap = class {
       if (this.map?.getLayer(key)) this.map.removeLayer(key);
       if (this.map?.getSource(key)) this.map.removeSource(key);
       this.frames.delete(key);
+      this.visible.delete(key);
     }
   }
 };
@@ -35034,6 +35082,11 @@ function whenNearView(element, onNear) {
     observer.disconnect();
   };
 }
+function watchView(element, onChange) {
+  const observer = new IntersectionObserver((entries) => onChange(entries[entries.length - 1].isIntersecting));
+  observer.observe(element);
+  return () => observer.disconnect();
+}
 
 // src/map-timeline-card.ts
 var DEFAULT_PRIMARY = "#03a9f4";
@@ -35078,6 +35131,8 @@ var MapTimelineCard = class extends i4 {
     this.mapStarting = false;
     /** Whether the card has been in view, or nearly, since it was put on the page. Its map starts only then. */
     this.seen = false;
+    /** Whether any of the card is in the window. A map playing out of sight stands still until it is back. */
+    this.inView = true;
     this.sourcesKey = "";
     /** The next read of each source, by its place, and the sources being read now. Replaced when the sources change. */
     this.timers = /* @__PURE__ */ new Map();
@@ -35191,6 +35246,7 @@ var MapTimelineCard = class extends i4 {
       this.seen = true;
       this.requestUpdate();
     });
+    this.stopWatching = watchView(this, (inView) => this.inView = inView);
     this.mapError = "";
     this.requestUpdate();
     if (this.hass && this.options) this.startSources();
@@ -35200,6 +35256,7 @@ var MapTimelineCard = class extends i4 {
     clearInterval(this.ticker);
     this.resizer?.disconnect();
     this.stopWaiting?.();
+    this.stopWatching?.();
     this.seen = false;
     this.stopSources();
     this.pause();
@@ -35417,6 +35474,7 @@ var MapTimelineCard = class extends i4 {
     if (!timeline) return;
     const ms2 = timeline.step / (this.options.speed * 60) * 1e3;
     this.player = setInterval(() => {
+      if (!this.inView) return;
       const current = this.timeline();
       if (!current) return;
       const [start, end] = this.window(current);

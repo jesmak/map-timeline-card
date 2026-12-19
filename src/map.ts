@@ -97,6 +97,15 @@ export class TimelineMap {
     private drawnShapes: DrawnShape[] = [];
     /** The frames last asked to be shown, some of which may still be loading. */
     private wanted: DrawnFrame[] = [];
+    /** The frames last asked to be had ready, loaded but not shown. */
+    private ahead: DrawnFrame[] = [];
+    /**
+     * The frames whose layers are visible: those shown, wanted and ahead. MapLibre loads a layer's tiles at opacity 0 too,
+     * on every pan and zoom, so every other frame's layer has visibility none, which it loads nothing for.
+     */
+    private visible = new Set<string>();
+    /** Frames made visible since MapLibre last rendered. Until it does, it still calls their sources loaded, as unused. */
+    private readonly waking = new Set<string>();
     private attribution?: AttributionControl;
     /** Undefined until the control is first added, so a map with no credits of its sources still gets the base map's. */
     private attributionText?: string;
@@ -190,11 +199,13 @@ export class TimelineMap {
                 for (const { frame } of this.frames.values()) this.addFrame(frame);
                 // They come back hidden, and what is shown is decided again rather than waiting for their tiles' events.
                 this.shown = new Set();
+                this.visible = new Set();
                 this.apply();
                 resolve();
             });
         });
         // A frame waiting for its tiles is shown once they are in.
+        map.on("render", () => this.waking.clear());
         map.on("sourcedata", (event) => {
             if (event.isSourceLoaded && this.wanted.some((frame) => frame.key === event.sourceId)) this.apply();
         });
@@ -256,6 +267,7 @@ export class TimelineMap {
             if (this.styleReady) this.addFrame(frame);
         }
         this.wanted = frames;
+        this.ahead = ahead;
         this.apply();
         this.dropUnused();
     }
@@ -268,7 +280,9 @@ export class TimelineMap {
         }
         this.frames.clear();
         this.shown = new Set();
+        this.visible = new Set();
         this.wanted = [];
+        this.ahead = [];
     }
 
     /**
@@ -278,16 +292,27 @@ export class TimelineMap {
     private apply(): void {
         const map = this.map;
         if (!map) return;
+        const loading = new Set([...this.wanted, ...this.ahead].map((frame) => frame.key));
+        for (const key of loading) {
+            if (this.visible.has(key) || !map.getLayer(key)) continue;
+            map.setLayoutProperty(key, "visibility", "visible");
+            this.visible.add(key);
+            this.waking.add(key);
+        }
         const shown = new Set<string>();
         for (const frame of this.wanted) {
             const before = [...this.shown].find((key) => this.frames.get(key)?.frame.source === frame.source);
-            const ready = map.getSource(frame.key) !== undefined && map.isSourceLoaded(frame.key);
+            const ready = !this.waking.has(frame.key) && map.getSource(frame.key) !== undefined && map.isSourceLoaded(frame.key);
             shown.add(ready || !before ? frame.key : before);
         }
         for (const [key, { frame }] of this.frames) {
+            if (!map.getLayer(key)) continue;
             const visible = shown.has(key);
-            if (!visible && !this.shown.has(key)) continue;
-            if (map.getLayer(key)) map.setPaintProperty(key, "raster-opacity", visible ? frame.opacity : 0);
+            if (visible || this.shown.has(key)) map.setPaintProperty(key, "raster-opacity", visible ? frame.opacity : 0);
+            if (!visible && !loading.has(key) && this.visible.has(key)) {
+                map.setLayoutProperty(key, "visibility", "none");
+                this.visible.delete(key);
+            }
         }
         this.shown = shown;
     }
@@ -481,6 +506,8 @@ export class TimelineMap {
                 id: frame.key,
                 type: "raster",
                 source: frame.key,
+                // Added hidden and loading nothing: apply() makes it visible while it is wanted or ahead.
+                layout: { visibility: "none" },
                 paint: {
                     // Added hidden: apply() shows it, once its tiles are in or when there is nothing to hold until then.
                     "raster-opacity": 0,
@@ -513,6 +540,7 @@ export class TimelineMap {
             if (this.map?.getLayer(key)) this.map.removeLayer(key);
             if (this.map?.getSource(key)) this.map.removeSource(key);
             this.frames.delete(key);
+            this.visible.delete(key);
         }
     }
 }

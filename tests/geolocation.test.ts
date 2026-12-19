@@ -37,6 +37,16 @@ describe("geoEvents", () => {
     it("reads the time from the attribute set, as seconds too", () => {
         expect(geoEvents(states, "usgs_earthquakes_feed", "time")[0].time).toBe(1795100000);
     });
+
+    it("reads a new set of states again, and each source of the same set on its own", () => {
+        const moved = { ...states, "geo_location.quake": entity("geo_location.quake", { latitude: 11, longitude: 21, time: 1795100000 }) };
+        expect(geoEvents(states, "", "time").find((event) => event.key === "geo_location.quake")?.position).toEqual([20, 10]);
+        expect(geoEvents(moved, "", "time").find((event) => event.key === "geo_location.quake")?.position).toEqual([21, 11]);
+        expect(geoEvents(moved, "blitzortung", "time").map((event) => event.key)).toEqual([
+            "geo_location.strike_1",
+            "geo_location.no_time",
+        ]);
+    });
 });
 
 describe("eventOpacity", () => {
