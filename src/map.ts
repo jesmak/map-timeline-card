@@ -67,8 +67,8 @@ export function frameKey(source: number, time: number): string {
 /** How many frames' layers are kept, shown or not. A loop of three hours in five minute steps of two sources fits. */
 const KEPT_FRAMES = 80;
 
-/** After a refused tile, how long before another refusal may ask for a new token again. */
-const RECOVERY_THROTTLE_MS = 30_000;
+/** How long after a refused tile a new token may be asked for again, and after a style that couldn't be loaded the style. */
+const RETRY_MS = 30_000;
 
 let workerReady = false;
 
@@ -114,7 +114,8 @@ export class TimelineMap {
     private dark: boolean;
     private theme: Record<string, string> | null;
     private styleRequest = 0;
-    private styleFailed = false;
+    /** When the style couldn't be loaded, or 0 when it could. */
+    private styleFailedAt = 0;
     private refused = false;
     private lastRecovery = 0;
     private unsubscribe?: () => void;
@@ -178,8 +179,11 @@ export class TimelineMap {
             const sourceId = (event as { sourceId?: string }).sourceId;
             if (sourceId && FRAME_KEY.test(sourceId)) return;
             const status = (event.error as { status?: number } | undefined)?.status;
-            if (status !== undefined && status !== 403 && status !== 404) return;
-            if (Date.now() - this.lastRecovery < RECOVERY_THROTTLE_MS) return;
+            const recovers = status === undefined || status === 403 || status === 404;
+            if (recovers && Date.now() - this.lastRecovery < RETRY_MS) return;
+            // MapLibre logs its errors itself only while nothing listens for them.
+            console.warn("map-timeline-card: the map reported an error", event.error);
+            if (!recovers) return;
             this.lastRecovery = Date.now();
             this.refused = true;
             void refreshToken();
@@ -224,22 +228,22 @@ export class TimelineMap {
     }
 
     async setStyle(style: MapStyle, dark: boolean, theme: Record<string, string> | null, force = false): Promise<void> {
-        const same =
-            !this.styleFailed && style === this.style && dark === this.dark && JSON.stringify(theme) === JSON.stringify(this.theme);
-        if (!this.map || (!force && same)) return;
+        const same = style === this.style && dark === this.dark && JSON.stringify(theme) === JSON.stringify(this.theme);
+        const retry = this.styleFailedAt > 0 && Date.now() - this.styleFailedAt >= RETRY_MS;
+        if (!this.map || (same && !force && !retry)) return;
         delete this.container.dataset.mapReady;
         this.style = style;
         this.dark = dark;
         this.theme = theme;
         const request = ++this.styleRequest;
-        this.styleFailed = false;
+        this.styleFailedAt = 0;
         let loaded: StyleSpecification;
         try {
             loaded = await loadStyle(style, dark, theme);
         } catch (error) {
-            // The map keeps the style it has, and the next update asks for this one again.
+            // The map keeps the style it has, and an update after a while asks for this one again.
             if (request === this.styleRequest) {
-                this.styleFailed = true;
+                this.styleFailedAt = Date.now();
                 this.container.dataset.mapReady = "";
             }
             console.warn(`map-timeline-card: the ${style} map style couldn't be loaded`, error);

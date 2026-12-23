@@ -1,6 +1,6 @@
 {
     "name": "map-timeline-card",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "description": "Home Assistant dashboard card that plays map layers on one timeline: radar, its forecast, clouds, lightning and anything else in a standard format, on Home Assistant's own map",
     "keywords": [
         "home-assistant",
@@ -32,7 +32,7 @@
         "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build"
     },
     "dependencies": {
-        "@versatiles/style": "^7.1.0",
+        "@versatiles/style": "^9.1.3",
         "lit": "^3.3.3",
         "maplibre-gl": "^6.20.0"
     },

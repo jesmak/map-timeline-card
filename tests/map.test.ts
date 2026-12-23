@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { DrawnFrame, TimelineMap } from "../src/map";
 
@@ -11,7 +11,9 @@ class FakeMap {
     static last: FakeMap;
     readonly layers: { id: string; source: string; visibility: string; opacity: number }[] = [];
     readonly sources = new Map<string, { used: boolean; loaded: boolean }>();
-    private readonly handlers = new Map<string, (() => void)[]>();
+    private readonly handlers = new Map<string, ((event?: unknown) => void)[]>();
+    /** How many styles it was given to draw after its first. */
+    styles = 0;
     readonly touchZoomRotate = { disableRotation: () => {} };
     readonly keyboard = { disableRotation: () => {} };
 
@@ -20,12 +22,16 @@ class FakeMap {
         setTimeout(() => this.fire("style.load"));
     }
 
-    on(event: string, handler: () => void): void {
+    on(event: string, handler: (event?: unknown) => void): void {
         this.handlers.set(event, [...(this.handlers.get(event) ?? []), handler]);
     }
 
-    fire(event: string): void {
-        for (const handler of this.handlers.get(event) ?? []) handler();
+    fire(event: string, detail?: unknown): void {
+        for (const handler of this.handlers.get(event) ?? []) handler(detail);
+    }
+
+    setStyle(): void {
+        this.styles += 1;
     }
 
     render(): void {
@@ -104,11 +110,14 @@ vi.mock("maplibre-gl", () => ({
     setWorkerUrl: () => {},
 }));
 vi.mock("maplibre-gl/dist/maplibre-gl-worker.mjs?raw", () => ({ default: "" }));
+const tiles = vi.hoisted(() => ({
+    loadStyle: vi.fn(async () => ({ version: 8, sources: {}, layers: [] })),
+    refreshToken: vi.fn(async () => {}),
+}));
 vi.mock("../src/map-tiles", () => ({
-    loadStyle: async () => ({ version: 8, sources: {}, layers: [] }),
+    ...tiles,
     MapError: class extends Error {},
     onTokenChange: () => () => {},
-    refreshToken: async () => {},
     transformRequest: (url: string) => ({ url }),
 }));
 
@@ -165,5 +174,56 @@ describe("TimelineMap's frames", () => {
         expect(fake.layer("s0-1")!.opacity).toBe(0.8);
         expect(fake.layer("s0-5")!.opacity).toBe(0);
         expect(fake.layer("s0-5")!.visibility).toBe("none");
+    });
+});
+
+describe("TimelineMap's base map", () => {
+    let map: TimelineMap;
+    let fake: FakeMap;
+
+    beforeEach(async () => {
+        HTMLCanvasElement.prototype.getContext = (() => ({})) as never;
+        URL.createObjectURL ??= () => "blob:worker";
+        vi.spyOn(console, "warn").mockImplementation(() => {});
+        vi.useFakeTimers({ toFake: ["Date"] });
+        map = new Timeline(document.createElement("div"), "light" as never, false, null, {}, { center: [25, 61], zoom: 6 }, 0);
+        await map.init();
+        fake = FakeMap.last;
+        tiles.refreshToken.mockClear();
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.restoreAllMocks();
+    });
+
+    /** Half a minute later, when what failed may be tried again. */
+    const later = () => vi.setSystemTime(Date.now() + 30_000);
+
+    it("asks for a style that couldn't be loaded again after a while, and not on every update", async () => {
+        tiles.loadStyle.mockRejectedValueOnce(new Error("offline"));
+        await map.setStyle("colorful", true, null);
+        await map.setStyle("colorful", true, null);
+        expect(fake.styles).toBe(0);
+        later();
+        await map.setStyle("colorful", true, null);
+        expect(fake.styles).toBe(1);
+        later();
+        await map.setStyle("colorful", true, null);
+        expect(fake.styles).toBe(1);
+    });
+
+    it("logs its own errors, not a source's refused frames, and asks for a new token at most every half a minute", () => {
+        const refuse = (status?: number, sourceId = "versatiles-shortbread") => fake.fire("error", { error: { status }, sourceId });
+        const counts = () => [vi.mocked(console.warn).mock.calls.length, tiles.refreshToken.mock.calls.length];
+        for (const status of [403, 500]) refuse(status, "s0-1");
+        expect(counts()).toEqual([0, 0]);
+        refuse(500);
+        expect(counts()).toEqual([1, 0]);
+        for (const status of [403, 404, undefined]) refuse(status);
+        expect(counts()).toEqual([2, 1]);
+        later();
+        refuse(403);
+        expect(counts()).toEqual([3, 2]);
     });
 });
